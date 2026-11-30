@@ -1,0 +1,1 @@
+Footprint snapshots are from the official KiCad 10.0.8 libraries. See https://www.kicad.org/libraries/license/ for license terms.
