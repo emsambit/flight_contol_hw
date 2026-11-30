@@ -1,0 +1,66 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-11-30T23:54:00",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5",
+            "violations": []
+        },
+        {
+            "path": "/Inertial measurements/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/35743710-d8a8-4824-b0e3-64207148dfa8",
+            "violations": []
+        },
+        {
+            "path": "/Magnetic field measurements/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/eaf9108b-9515-4cfc-9acf-555876318558",
+            "violations": []
+        },
+        {
+            "path": "/Atmospheric pressure measurements/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/19614b12-4705-4d52-a5fe-f79c79e038af",
+            "violations": []
+        },
+        {
+            "path": "/ESP32-C3 local diagnostics/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/0360ff61-7130-4298-ac0d-b9b3d73c265c",
+            "violations": []
+        },
+        {
+            "path": "/Bench power and regulation/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/b02d2191-71a1-447e-8fa3-739f05bc6cb1",
+            "violations": []
+        },
+        {
+            "path": "/Reset and boot recovery/",
+            "uuid_path": "/fac028cd-c0f3-4fe9-ae07-85b39bb297f5/1a0f769c-6b5b-4e23-8192-f47bc6fcdc02",
+            "violations": []
+        }
+    ],
+    "source": "FC01-RevA.kicad_sch"
+}

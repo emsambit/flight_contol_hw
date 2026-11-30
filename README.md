@@ -17,3 +17,7 @@ kicad-cli pcb drc --format json --schematic-parity --exit-code-violations -o drc
 ```
 
 No board has been built or physically tested.
+
+## Updated prototype candidate
+
+The [prototype review package](prototype-review/README.md) contains the revised KiCad design and final automated checks. Its [assembly release review](prototype-review/validation/release-review.md) records the remaining USB, power, fabrication, and bench validation gates.
