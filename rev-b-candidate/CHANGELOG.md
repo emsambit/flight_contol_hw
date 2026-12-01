@@ -4,9 +4,22 @@ Edited directly in the KiCad text files; NOT opened in KiCad. Verified only by m
 (tools/exact_check.py, tools/verify.py): no shorts, and no new/changed object closer than 0.195 mm to other-net copper.
 
 ## MUST DO before trusting this board
-1. Open in KiCad 10, Edit > Fill All Zones (B). Zone fills were stripped on purpose.
-2. Run ERC and DRC; Tools > Update PCB from Schematic should report no changes (R19, R20, C30, C31 are in both).
-3. Re-run the package's simulations / reliability checks; none were re-run.
+1. ~~Open in KiCad 10, Edit > Fill All Zones (B). Zone fills were stripped on purpose.~~ Done 2026-12-01 (see below).
+2. ~~Run ERC and DRC; Tools > Update PCB from Schematic should report no changes.~~ Done 2026-12-01: ERC 0, DRC 0, parity 0.
+3. Re-run the package's simulations / reliability checks. Power path done (`sim/power_path`); thermal not re-run.
+
+## KiCad 10.0.8 check and fixes (2026-12-01)
+First kicad-cli run on Rev B, after the zone refill: 0 unconnected items and 0 parity issues, but **6 DRC errors and 4 ERC warnings, all new in Rev B**. The prototype-review Rev A board gives 0 violations with the same checks. Fixed as follows:
+- `libraries/` added. The lib tables point to `../libraries`, which did not exist for Rev B; it is a copy of `prototype-review/hardware/libraries`.
+- ERC `lib_symbol_issues` for R19, R20, C30, C31: their symbols were added to `libraries/FC01.kicad_sym` from the schematic cache (`tools/add_lib_symbols.py`).
+- Courtyard overlaps with U10 (`tools/fix_drc_revb.py`):
+  - **R20** moved 0.6 mm down to (43.4, 13.55), with its 3V3 and GPIO8 stubs re-routed.
+  - **R19 moved to the bottom side (B.Cu)** at the same XY, connected through two new 0.6/0.3 mm vias: GPIO2 strap at (33.975, 5.35) and 3V3 at (33.975, 8.75). There was no free top-side spot next to the 3V3 trunk. **This adds one bottom-side 0603 to the assembly.**
+- Four clearances of 0.196–0.199 mm (rule 0.200 mm):
+  - The GND via at (26.0, 33.0) moved 15 µm.
+  - VDD_3V3 segments narrowed: 0.25→0.23 mm at C21, 0.50→0.48 mm at U9, 0.30→0.28 mm at C29 (all short local feeds).
+- Zones refilled and saved in the board.
+- Result: `kicad-cli sch erc` 0 violations, and `kicad-cli pcb drc --schematic-parity --refill-zones` gives 0 violations, 0 unconnected, 0 parity issues.
 
 ## Changes
 - Ground: ~100 GND vias + short stubs added next to ground pads that were 2-25 mm of 0.2 mm trace from a plane (J5 return, buck, VCAP/VDD caps, ESD part, sensors). Buck/J5 pads get 2 vias.
