@@ -21,6 +21,22 @@ First kicad-cli run on Rev B, after the zone refill: 0 unconnected items and 0 p
 - Zones refilled and saved in the board.
 - Result: `kicad-cli sch erc` 0 violations, and `kicad-cli pcb drc --schematic-parity --refill-zones` gives 0 violations, 0 unconnected, 0 parity issues.
 
+## Rev B finish (2026-12-01, second pass)
+- **VIN_5V RC snubber added**, from the `sim/power_path` damping study:
+  - C32 is 22 µF 16 V X5R 1206 and R33 is 0.47 Ω 1206, both on the bottom side under C12.
+  - C32 is fed from the existing VIN_5V via at (38.8, 29.1). R33 returns to the existing GND via at (34.8, 36.0).
+  - Net SNUB_MID was added in `power.kicad_sch`.
+  - Simulated hot-plug peak: 7.7 V → 5.4 V (5.5 V supply, 2 µH leads). Regulation is unchanged. Done by `tools/add_snubber.py`.
+- **Mounting holes:** 4× M2 NPTH (KiCad `MountingHole_2.2mm_M2`, board-only) at H1 (3, 3), H2 (53, 3), H3 (53.6, 48.6) and H4 (30, 49.2).
+  - The bottom-left corner has no free space (SW1, NRST routing), so this is **not a standard pattern. Confirm it against the enclosure.**
+  - Done by `tools/add_mounting_holes.py`. The silkscreen title moved clear of H4 and now reads "FC-01 REV B".
+- **Board outline:** confirmed at 56 × 52 mm, the same as prototype-review. The 35 × 35 mm in `documentation/design-notes.md` describes the original `hardware/` Rev A board, not this one.
+- **BOM:** `bom/rev-b-bom.md` proposes part numbers for every passive, the LEDs and J2, rated for voltage and DC bias. Stock has not been checked, and they are not yet in the schematic MPN fields. It also lists the 22 bottom-side parts.
+- Checks after this pass: ERC 0; DRC 0 violations, 0 unconnected, 0 schematic-parity issues (zones refilled and saved).
+- **Deferred to Rev C** (layout work that needs the interactive router):
+  - Sensor interrupt/alert lines. The MMC5983MA INT, BMP390 INT, INA226 ALERT and TMP117 ALERT are still unconnected. Firmware can poll them.
+  - The USB D+/D− pair re-route.
+
 ## Changes
 - Ground: ~100 GND vias + short stubs added next to ground pads that were 2-25 mm of 0.2 mm trace from a plane (J5 return, buck, VCAP/VDD caps, ESD part, sensors). Buck/J5 pads get 2 vias.
 - 5 V input: inner-layer 0.2 mm detour removed; new 0.6 mm outer-layer path (via to B.Cu and back) from shunt to C12/U3. J5->F1 and D3->shunt rerouted at 1.0 mm. Other 5 V / 3V3 traces widened where clearance allowed.
@@ -31,6 +47,6 @@ First kicad-cli run on Rev B, after the zone refill: 0 unconnected items and 0 p
 ## NOT fixed (needs your decision or KiCad)
 - C8 pad 2 (VCAP2 cap) ground still ~5.3 mm of trace; consider moving C8.
 - U9 pin 5, U1 pin 49, U7 pin 9 ground pads: no clean via spot found (unchanged from Rev A).
-- USB ESD part U2 still ~11 mm from J1 on the back side (only its ground path was shortened).
-- D3 (SS34) headroom, capacitor voltage/dielectric/DC-bias ratings, 2.2 uH vs 3.9 uH inductor: part choices, untouched.
+- USB ESD part U2 still ~11 mm from J1 on the back side (only its ground path was shortened). USB D+/D- pair still fails the release-review routing gate (deferred to Rev C).
+- D3 (SS34) headroom and the 2.2 uH vs 3.9 uH inductor are still untouched. Capacitor voltage/dielectric choices are now proposed in bom/rev-b-bom.md.
 - Magnetometer CAP capacitor placement, J3 silkscreen labelling.

@@ -53,7 +53,7 @@ The `hp55_*` / `hp50_*` scenarios compare fixes (full table in `out/results.md`)
 | SMAJ5.0A TVS | 7.06 V | 6.26 V (does not clamp low enough) |
 | 47 µF electrolytic at J5 instead | 6.05 V | 5.08 V (worse: D3 holds the peak downstream) |
 
-**Recommended: the RC snubber**, placed next to C12/U3. Its resistor dissipates about 0.2 mJ per plug-in, so use 0805 for pulse margin.
+**Recommended: the RC snubber**, placed next to C12/U3. **It is now on the board as C32/R33.** The `none` scenarios still model the board without it, for comparison. Its resistor dissipates about 0.2 mJ per plug-in, so use 0805 for pulse margin.
 
 - With the snubber, nominal, worst-case and brown-out regulation are unchanged (`*_rc22` scenarios).
 - It also gives about 30 mV more VIN headroom during bursts.

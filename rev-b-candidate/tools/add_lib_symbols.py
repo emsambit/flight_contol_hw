@@ -2,9 +2,12 @@
 Used for R19, R20, C30, C31 which Rev B added to wireless.kicad_sch without library entries (ERC lib_symbol_issues)."""
 import re, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
-sch = os.path.join(here, "..", "kicad", "wireless.kicad_sch")
+args = sys.argv[1:]
+sheet = args.pop(args.index("--sheet") + 1) if "--sheet" in args else "wireless.kicad_sch"
+if "--sheet" in args: args.remove("--sheet")
+sch = os.path.join(here, "..", "kicad", sheet)
 lib = os.path.join(here, "..", "libraries", "FC01.kicad_sym")
-names = sys.argv[1:] or ["R19", "R20", "C30", "C31"]
+names = args or ["R19", "R20", "C30", "C31"]
 
 def block(txt, start):
     depth = 0; i = start; instr = False
