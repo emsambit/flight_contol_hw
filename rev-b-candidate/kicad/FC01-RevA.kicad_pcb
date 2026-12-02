@@ -4823,7 +4823,7 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../../mechanical/models/ESP32-C3-MINI-1.STEP"
+		(model "${KIPRJMOD}/../../prototype-review/mechanical/models/ESP32-C3-MINI-1.STEP"
 			(offset
 				(xyz -6.6 -8.37 0)
 			)
