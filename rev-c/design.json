@@ -305,6 +305,96 @@
   },
   "value": "10 uF 25 V"
  },
+ "C40": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R61A105KE15D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "1 uF"
+ },
+ "C41": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C42": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C43": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C44": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C45": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R61A104KA01D",
+  "pins": {
+   "1": "RF_DCOUPL",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C46": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H270JA01D",
+  "pins": {
+   "1": "RF_XQ1",
+   "2": "GND"
+  },
+  "value": "27 pF"
+ },
+ "C47": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H270JA01D",
+  "pins": {
+   "1": "RF_XQ2",
+   "2": "GND"
+  },
+  "value": "27 pF"
+ },
+ "C48": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H101JA01D",
+  "pins": {
+   "1": "RF_P",
+   "2": "RF_P1"
+  },
+  "value": "100 pF"
+ },
+ "C49": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H1R0CA01D",
+  "pins": {
+   "1": "RF_P1",
+   "2": "GND"
+  },
+  "value": "1.0 pF"
+ },
  "C5": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61E106KA73L",
@@ -313,6 +403,42 @@
    "2": "GND"
   },
   "value": "10 uF 25 V"
+ },
+ "C50": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H101JA01D",
+  "pins": {
+   "1": "RF_N",
+   "2": "RF_N1"
+  },
+  "value": "100 pF"
+ },
+ "C51": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H1R0CA01D",
+  "pins": {
+   "1": "RF_N1",
+   "2": "RF_J"
+  },
+  "value": "1.0 pF"
+ },
+ "C52": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H1R8CA01D",
+  "pins": {
+   "1": "RF_J",
+   "2": "GND"
+  },
+  "value": "1.8 pF"
+ },
+ "C53": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H1R5CA01D",
+  "pins": {
+   "1": "RF_ANT",
+   "2": "GND"
+  },
+  "value": "1.5 pF"
  },
  "C6": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
@@ -480,6 +606,15 @@
   },
   "value": "BUZZER"
  },
+ "J16": {
+  "fp": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+  "mpn": "U.FL-R-SMT-1(10)",
+  "pins": {
+   "1": "RF_ANT",
+   "2": "GND"
+  },
+  "value": "ANT u.FL"
+ },
  "J2": {
   "fp": "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal",
   "mpn": "SM08B-SRSS-TB",
@@ -605,12 +740,39 @@
  },
  "L2": {
   "fp": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
-  "mpn": "XAL4020-222MEC",
+  "mpn": "XAL4020-392MEC",
   "pins": {
    "1": "BUCK_SW",
    "2": "+3V3"
   },
-  "value": "2.2 uH"
+  "value": "3.9 uH"
+ },
+ "L3": {
+  "fp": "Inductor_SMD:L_0402_1005Metric",
+  "mpn": "LQG15HS1N2S02D",
+  "pins": {
+   "1": "RF_P1",
+   "2": "RF_J"
+  },
+  "value": "1.2 nH"
+ },
+ "L4": {
+  "fp": "Inductor_SMD:L_0402_1005Metric",
+  "mpn": "LQG15HS1N2S02D",
+  "pins": {
+   "1": "RF_N1",
+   "2": "GND"
+  },
+  "value": "1.2 nH"
+ },
+ "L5": {
+  "fp": "Inductor_SMD:L_0402_1005Metric",
+  "mpn": "LQG15HS1N2S02D",
+  "pins": {
+   "1": "RF_J",
+   "2": "RF_ANT"
+  },
+  "value": "1.2 nH"
  },
  "Q1": {
   "fp": "Package_TO_SOT_SMD:SOT-23",
@@ -839,6 +1001,33 @@
   },
   "value": "20 k 1%"
  },
+ "R30": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "BLM15PX121SN1D",
+  "pins": {
+   "1": "+3V3",
+   "2": "RF_3V3"
+  },
+  "value": "Ferrite 120R@100MHz"
+ },
+ "R31": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-0756KL",
+  "pins": {
+   "1": "RF_RBIAS",
+   "2": "GND"
+  },
+  "value": "56 k 1%"
+ },
+ "R32": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-0710KL",
+  "pins": {
+   "1": "+3V3",
+   "2": "RF_CS"
+  },
+  "value": "10 k"
+ },
  "R4": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
@@ -938,7 +1127,7 @@
   "fp": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
   "mpn": "STM32H743VIT6",
   "pins": {
-   "1": null,
+   "1": "RF_SCK",
    "10": "GND",
    "100": "+3V3",
    "11": "+3V3",
@@ -950,7 +1139,7 @@
    "17": null,
    "18": null,
    "19": "GND",
-   "2": null,
+   "2": "RF_GDO0",
    "20": "VDDA",
    "21": "VDDA",
    "22": "STATUS",
@@ -961,7 +1150,7 @@
    "27": "+3V3",
    "28": "FLASH_CS",
    "29": "FLASH_SCK",
-   "3": null,
+   "3": "RF_CS",
    "30": "FLASH_MISO",
    "31": "FLASH_MOSI",
    "32": "IMU_INT",
@@ -972,18 +1161,18 @@
    "37": "ESC_TLM",
    "38": null,
    "39": "M1",
-   "4": null,
+   "4": "RF_MISO",
    "40": "MAG_INT",
    "41": "M2",
    "42": "BARO_INT",
    "43": "M3",
    "44": "M4",
-   "45": null,
+   "45": "RF_GDO2",
    "46": "I2C2_SCL",
    "47": "I2C2_SDA",
    "48": "VCORE",
    "49": "GND",
-   "5": null,
+   "5": "RF_MOSI",
    "50": "+3V3",
    "51": "IMU_CS",
    "52": "IMU_SCK",
@@ -1058,6 +1247,34 @@
    "9": "+5V"
   },
   "value": "TPS63061DSCR"
+ },
+ "U11": {
+  "fp": "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm",
+  "mpn": "CC2500RGPR",
+  "pins": {
+   "1": "RF_SCK",
+   "10": "RF_XQ2",
+   "11": "RF_3V3",
+   "12": "RF_P",
+   "13": "RF_N",
+   "14": "RF_3V3",
+   "15": "RF_3V3",
+   "16": "GND",
+   "17": "RF_RBIAS",
+   "18": "RF_3V3",
+   "19": "GND",
+   "2": "RF_MISO",
+   "20": "RF_MOSI",
+   "21": "GND",
+   "3": "RF_GDO2",
+   "4": "RF_3V3",
+   "5": "RF_DCOUPL",
+   "6": "RF_GDO0",
+   "7": "RF_CS",
+   "8": "RF_XQ1",
+   "9": "RF_3V3"
+  },
+  "value": "CC2500RGPR"
  },
  "U2": {
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
@@ -1185,5 +1402,16 @@
    "4": "GND"
   },
   "value": "8 MHz"
+ },
+ "Y2": {
+  "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "mpn": "26 MHz 3225 +-10 ppm, CL to suit 27 pF caps (VERIFY)",
+  "pins": {
+   "1": "RF_XQ1",
+   "2": "GND",
+   "3": "RF_XQ2",
+   "4": "GND"
+  },
+  "value": "26 MHz"
  }
 }

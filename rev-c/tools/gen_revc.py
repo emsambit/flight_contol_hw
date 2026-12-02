@@ -61,6 +61,7 @@ SYMS = {
     "Conn_01x06_MountingPin": ("Connector_Generic_MountingPin", "Conn_01x06_MountingPin"),
     "Conn_01x08_MountingPin": ("Connector_Generic_MountingPin", "Conn_01x08_MountingPin"),
     "PWR_FLAG": ("power", "PWR_FLAG"),
+    "CC2500": ("RF", "CC2500"), "Conn_Coaxial": ("Connector", "Conn_Coaxial"),
 }
 _libcache = {}
 def libtext(src):
@@ -100,7 +101,9 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "Package_TO_SOT_SMD": [("SOT-23-6", "revb"), ("SOT-23", "stock")],
     "Connector_USB": [("USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", "revb")],
     "LED_SMD": [("LED_0603_1608Metric", "revb")],
-    "Inductor_SMD": [("L_Coilcraft_XAL4020-XXX", "revb"), ("L_Coilcraft_XxL4020", "stock")],
+    "Inductor_SMD": [("L_Coilcraft_XAL4020-XXX", "revb"), ("L_Coilcraft_XxL4020", "stock"), ("L_0402_1005Metric", "stock")],
+    "Package_DFN_QFN": [("Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm", "stock")],
+    "Connector_Coaxial": [("U.FL_Hirose_U.FL-R-SMT-1_Vertical", "stock")],
     "Capacitor_SMD": [("C_0402_1005Metric", "stock"), ("C_0603_1608Metric", "revb"), ("C_0805_2012Metric", "revb"), ("C_1206_3216Metric", "stock")],
     "Resistor_SMD": [("R_0402_1005Metric", "stock"), ("R_0603_1608Metric", "revb")],
     "TestPoint": [("TestPoint_Pad_D1.0mm", "stock")],
@@ -195,7 +198,7 @@ def design():
     part("U3", "AP63203WU-7", "AP63203WU-7", "Package_TO_SOT_SMD:SOT-23-6", "AP63203WU-7",
          {"1": "+3V3", "2": "+5V", "3": "+5V", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
     cap("BUCK_BST", "BUCK_SW", *C100N, "3v3")
-    part("L2", "L", "2.2 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-222MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")
+    part("L2", "L", "3.9 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-392MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # AP63203 DS41326 Table 2: 3.3 V -> 3.9 uH
     cap("+5V", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
     # ---- servo rail selector: JP1 default VBAT (pads 1-2 bridged), cut and bridge 2-3 for 5 V
     part("JP1", "SolderJumper_3_Bridged12", "SERVO: VBAT|5V", "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", "",
@@ -211,6 +214,8 @@ def design():
            "PD0": "GPS_RX", "PD1": "GPS_TX", "PD11": "BUZZER", "PD12": "M5", "PD13": "M6", "PD14": "M7", "PD15": "M8",
            "PE0": "UART8_RX", "PE1": "UART8_TX", "PE7": "ESC_TLM", "PE9": "M1", "PE11": "M2", "PE13": "M3", "PE14": "M4",
            "PE10": "MAG_INT", "PE12": "BARO_INT", "PH0": "HSE_IN", "PH1": "HSE_OUT",
+           # CC2500 SPI receiver on SPI4 (AF5: PE2 SCK, PE5 MISO, PE6 MOSI; PE4 CS as GPIO), GDO0 -> PE3 (EXTI), GDO2 -> PE15
+           "PE2": "RF_SCK", "PE5": "RF_MISO", "PE6": "RF_MOSI", "PE4": "RF_CS", "PE3": "RF_GDO0", "PE15": "RF_GDO2",
            "VDD": "+3V3", "VBAT": "+3V3", "VSS": G, "VSSA": G, "VDDA": "VDDA", "VREF+": "VDDA", "VCAP1": "VCORE", "VCAP2": "VCORE",
            "NRST": "NRST", "BOOT0": "BOOT0"}
     part("U1", "STM32H743VIT6", "STM32H743VIT6", "Package_QFP:LQFP-100_14x14mm_P0.5mm", "STM32H743VIT6", {"@names": mcu}, "mcu")
@@ -284,11 +289,38 @@ def design():
     part("Q2", "Q_NMOS_GSD", "2N7002", "Package_TO_SOT_SMD:SOT-23", "2N7002", {"1": "BUZZ_G", "2": G, "3": "BUZZ_N"}, "outputs")
     res("BUZZER", "BUZZ_G", "100 R", "R0402", "RC0402FR-07100RL", "outputs"); res("BUZZ_G", G, "100 k", "R0402", "RC0402FR-07100KL", "outputs")
     part("D5", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
+    # ---- on-board 2.4 GHz RC receiver: TI CC2500 (Betaflight "SPI RX": FrSky D8/D16, SFHSS, Redpine)
+    # Circuit and values exactly per CC2500 datasheet SWRS040C Figure 3 + Table 15 (CC2500EM reference). No PA/LNA in this pass.
+    part("U11", "CC2500", "CC2500RGPR", "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm", "CC2500RGPR",
+         {"1": "RF_SCK", "2": "RF_MISO", "3": "RF_GDO2", "4": "RF_3V3", "5": "RF_DCOUPL", "6": "RF_GDO0", "7": "RF_CS", "8": "RF_XQ1",
+          "9": "RF_3V3", "10": "RF_XQ2", "11": "RF_3V3", "12": "RF_P", "13": "RF_N", "14": "RF_3V3", "15": "RF_3V3", "16": G,
+          "17": "RF_RBIAS", "18": "RF_3V3", "19": G, "20": "RF_MOSI", "21": G}, "radio")
+    res("+3V3", "RF_3V3", "Ferrite 120R@100MHz", "R0402", "BLM15PX121SN1D", "radio")          # keep switcher noise off the radio
+    cap("RF_3V3", G, *C1U, "radio")
+    for _ in range(4): cap("RF_3V3", G, *C100N, "radio")                                         # pins 4 (DVDD), 9/11, 14/15 (AVDD), 18 (DGUARD)
+    cap("RF_DCOUPL", G, "100 nF", "C0402", "GRM155R61A104KA01D", "radio")                     # C51 (1.8 V core regulator)
+    res("RF_RBIAS", G, "56 k 1%", "R0402", "RC0402FR-0756KL", "radio")                        # R171
+    res("+3V3", "RF_CS", "10 k", "R0402", "RC0402FR-0710KL", "radio")                         # radio deselected while the MCU boots
+    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "26 MHz 3225 +-10 ppm, CL to suit 27 pF caps (VERIFY)",
+         {"1": "RF_XQ1", "2": G, "3": "RF_XQ2", "4": G}, "radio")
+    cap("RF_XQ1", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio"); cap("RF_XQ2", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio")  # C81, C101
+    # balun + LC filter (Figure 3): RF_P -C121- P1 (C122 to GND) -L121- J ; RF_N -C131- N1 (L131 to GND) -C132- J ; J (C123) -L122- ANT (C124)
+    cap("RF_P", "RF_P1", "100 pF", "C0402", "GRM1555C1H101JA01D", "radio")                    # C121 DC block
+    cap("RF_P1", G, "1.0 pF", "C0402", "GRM1555C1H1R0CA01D", "radio")                         # C122
+    part("L3", "L", "1.2 nH", "Inductor_SMD:L_0402_1005Metric", "LQG15HS1N2S02D", {"1": "RF_P1", "2": "RF_J"}, "radio")    # L121
+    cap("RF_N", "RF_N1", "100 pF", "C0402", "GRM1555C1H101JA01D", "radio")                    # C131 DC block
+    part("L4", "L", "1.2 nH", "Inductor_SMD:L_0402_1005Metric", "LQG15HS1N2S02D", {"1": "RF_N1", "2": G}, "radio")        # L131
+    cap("RF_N1", "RF_J", "1.0 pF", "C0402", "GRM1555C1H1R0CA01D", "radio")                    # C132
+    cap("RF_J", G, "1.8 pF", "C0402", "GRM1555C1H1R8CA01D", "radio")                          # C123
+    part("L5", "L", "1.2 nH", "Inductor_SMD:L_0402_1005Metric", "LQG15HS1N2S02D", {"1": "RF_J", "2": "RF_ANT"}, "radio")  # L122
+    cap("RF_ANT", G, "1.5 pF", "C0402", "GRM1555C1H1R5CA01D", "radio")                        # C124
+    part("J16", "Conn_Coaxial", "ANT u.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", "U.FL-R-SMT-1(10)",
+         {"1": "RF_ANT", "2": G}, "radio")
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
     # ---- power flags (ERC: nets fed only by passive/power_in pins)
-    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V")):   # VCORE is driven by the MCU VCAP pins
+    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3")):   # VCORE is driven by the MCU VCAP pins
         part(f"#FLG0{i + 1}", "PWR_FLAG", "PWR_FLAG", "", "", {"1": n}, "flags")
 
 # ----------------------------------------------------------------------------------------------- schematic writer
@@ -311,7 +343,7 @@ def fmt(v): return ("%.3f" % v).rstrip("0").rstrip(".")
 def schematic(libsyms):
     pins_of = {k: sym_pins(v) for k, v in libsyms.items()}
     items = []; x_cursor = 30.0; y_cursor = 40.0; row_h = 0.0; W = 800.0
-    order = ["power", "5v", "3v3", "outputs", "mcu", "usb", "debug", "sensors", "logging", "ports", "test", "flags"]
+    order = ["power", "5v", "3v3", "outputs", "mcu", "usb", "debug", "sensors", "logging", "ports", "radio", "test", "flags"]
     nets_used = {}
     for grp in order:
         for p in [q for q in PARTS if q["group"] == grp]:
@@ -401,7 +433,7 @@ def pcb():
         f.SetBoardOnly(True); f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
         f.Reference().SetVisible(False); f.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); b.Add(f)
     # parts placed by group in columns to the right of the outline (placement is done interactively)
-    col_x = {"power": 55, "5v": 72, "3v3": 87, "outputs": 102, "mcu": 122, "usb": 147, "debug": 157, "sensors": 172, "logging": 192, "ports": 212, "test": 227}
+    col_x = {"power": 55, "5v": 72, "3v3": 87, "outputs": 102, "mcu": 122, "usb": 147, "debug": 157, "sensors": 172, "logging": 192, "ports": 212, "radio": 227, "test": 242}
     cur_y = {}
     for p in PARTS:
         if p["ref"].startswith("#"): continue

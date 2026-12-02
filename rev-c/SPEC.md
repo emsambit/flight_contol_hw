@@ -77,7 +77,8 @@ Every function below was checked against the STM32H743 datasheet (DS12110 Rev 11
 | Buzzer | PD11 | GPIO → N-MOSFET low-side driver | 5 V passive or active buzzer |
 | USB | PA11 DM, PA12 DP, PA9 VBUS sense | OTG_FS | Unchanged |
 | SWD | PA13, PA14, PB3 SWO | | Unchanged |
-| Status LED | PA0 | | Unchanged; add a second LED on PE3 if space allows |
+| Status LED | PA0 | | Unchanged |
+| **On-board RC receiver (CC2500)** | PE2 SCK, PE5 MISO, PE6 MOSI, PE4 CS, PE3 GDO0 (EXTI), PE15 GDO2 | SPI4 (AF5) | Betaflight `RX_SPI` (FrSky D8/D16, SFHSS, Redpine). PE2 = SPI4_SCK checked in DS12110 Table 9 |
 | HSE / LSE | PH0/PH1, PC14/PC15 | | 8 MHz crystal; 32.768 kHz optional |
 
 There are about 20 unused pins left for expansion (e.g. PA8, PA15, PB0, PB1, PB4, PB5, PE2–PE6).
@@ -105,6 +106,29 @@ There are about 20 unused pins left for expansion (e.g. PA8, PA15, PB0, PB1, PB4
    - J10: M1–M4 + GND (M1–M4 are also on the ESC connector J2).
    - J11–J14: M5–M8, each as SIG / SERVO_V / GND.
    - J3: battery leads. J5: debug UART. J15: buzzer.
+
+## 6a. On-board 2.4 GHz receiver (added 2026-12-02)
+
+**TI CC2500** (U11) on SPI4, replacing the need for a separate receiver. The RC UART (J7) stays as an alternative for ELRS/CRSF.
+
+- **Circuit:** exactly the CC2500 datasheet (SWRS040C) Figure 3 / Table 15 reference.
+  - **Balun:** C121/C131 100 pF DC blocks; C122/C132 1.0 pF; L121/L131 1.2 nH.
+  - **LC filter:** C123 1.8 pF, L122 1.2 nH, C124 1.5 pF.
+  - **Crystal and bias:** 26 MHz crystal with 27 pF load caps, R171 56 k, C51 100 nF on DCOUPL.
+  - Netlist checked node by node against the figure.
+- **Supply:** a ferrite plus 1 µF + 4 × 100 nF form an isolated RF_3V3 rail. CS has a 10 k pull-up so the radio stays deselected during MCU boot.
+- **Antenna:** u.FL (J16), for a 2.4 GHz dipole/whip pigtail.
+- **Range:** with no PA/LNA (CC2500 alone, about +1 dBm output) expect roughly park-flyer range, typically a few hundred metres line-of-sight. That suits a sub-250 g heli flown nearby.
+- **PA/LNA (RFX2401C) not added:** its datasheet couldn't be retrieved, so no unverified pinout was put in the design. Adding it later means:
+  - a TXEN/RXEN pair on two spare GPIOs (Betaflight `RX_SPI_CC2500_TX_EN` / `LNA_EN`);
+  - the PA placed between the balun output (RF_ANT) and the u.FL.
+- **Layout rules for this block (critical):**
+  - CC2500 exposed pad stitched to ground with vias.
+  - Balun and filter parts compact and symmetric, right at RF_P/RF_N.
+  - 50 Ω coplanar-waveguide-with-ground feed to the u.FL.
+  - No other traces under the RF section; ground-via fence around it.
+  - Crystal next to pins 8/10.
+- **VERIFY:** the crystal's load capacitance (CL) must suit the 27 pF caps (the TI reference used an NDK AT-41CD2); frequency tolerance should be ≤ ±10 ppm for FrSky protocols.
 
 ## 7. Next steps
 
