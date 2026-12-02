@@ -21,11 +21,11 @@ Model: `ap63203_behav.lib` is a behavioural model built from the AP63203 datashe
 | nominal | 3.3 | 5.038 | 3.274 | 3.267 | 4.514 | 6.264 | 7.487 | - | - |
 | worst | 3.3 | 6.428 | 3.269 | 3.266 | 4.05 | 5.442 | 4.768 | - | - |
 | brownout | 3.3 | 5.038 | - | - | - | 6.264 | 7.487 | 4.033 | 3.473 |
-| nominal_rc22 | 3.3 | 5.037 | 3.274 | 3.267 | 4.537 | 4.769 | 8.341 | - | - |
+| nominal_rc22 | 3.3 | 6.968 | 3.273 | 3.266 | 4.539 | 4.771 | 8.341 | - | - |
 | nominal_el47 | 3.3 | 6.367 | 3.274 | 3.268 | 4.538 | 4.755 | 8.612 | - | - |
-| worst_rc22 | 3.3 | 6.644 | 3.27 | 3.267 | 4.084 | 4.521 | 5.38 | - | - |
+| worst_rc22 | 3.3 | 6.241 | 3.268 | 3.266 | 4.085 | 4.519 | 5.38 | - | - |
 | worst_el47 | 3.3 | 6.981 | 3.27 | 3.267 | 4.085 | 4.502 | 5.589 | - | - |
-| brownout_rc22 | 3.3 | 5.037 | - | - | - | 4.769 | 8.341 | 4.031 | 3.471 |
+| brownout_rc22 | 3.3 | 6.968 | - | - | - | 4.771 | 8.341 | 4.031 | 3.471 |
 | brownout_el47 | 3.3 | 6.367 | - | - | - | 4.755 | 8.612 | 4.026 | 3.466 |
 
 ## nominal: 5.00 V bench hot-plugged, typical loads, two Wi-Fi TX bursts
@@ -380,43 +380,43 @@ Model: `ap63203_behav.lib` is a behavioural model built from the AP63203 datashe
 | quantity | value |
 |---|---|
 | buck_enable_ms | 0.0169 |
-| v33_reach_3.27_ms | 3.981 |
-| vin_peak_V | 4.769 |
+| v33_reach_3.27_ms | 3.982 |
+| vin_peak_V | 4.771 |
 | ibench_peak_A | 8.341 |
-| il_peak_A | 0.7757 |
-| v33_overshoot_V | 3.303 |
+| il_peak_A | 0.6602 |
+| v33_overshoot_V | 3.302 |
 | buck_3v3_mean_V | 3.3 |
-| buck_3v3_ripple_mVpp | 5.037 |
-| mcu_3v3_mean_V | 3.297 |
-| mcu_3v3_ripple_mVpp | 4.422 |
+| buck_3v3_ripple_mVpp | 6.968 |
+| mcu_3v3_mean_V | 3.298 |
+| mcu_3v3_ripple_mVpp | 6.621 |
 | esp_3v3_mean_V | 3.298 |
-| esp_3v3_ripple_mVpp | 4.167 |
+| esp_3v3_ripple_mVpp | 6.465 |
 | vin_5v_mean_V | 4.62 |
-| ibench_mean_A | 0.1997 |
+| ibench_mean_A | 0.1995 |
 | d3_drop_V | 0.3379 |
-| shunt_mV | 9.986 |
-| il_ripple_mApp | 381.3 |
-| esp_3v3_min_burst_V | 3.267 |
-| mcu_3v3_min_burst_V | 3.274 |
+| shunt_mV | 9.977 |
+| il_ripple_mApp | 259.1 |
+| esp_3v3_min_burst_V | 3.266 |
+| mcu_3v3_min_burst_V | 3.273 |
 | v33_max_burst_V | 3.322 |
-| vin_5v_min_burst_V | 4.537 |
-| ibench_burst_A | 0.4118 |
-| shunt_mV_burst_peak | 20.59 |
+| vin_5v_min_burst_V | 4.539 |
+| ibench_burst_A | 0.4107 |
+| shunt_mV_burst_peak | 20.53 |
 | recovery_after_TX_edge_us | 0 |
 
 | check | value | limit | result | basis |
 |---|---|---|---|---|
 | buck_3v3_mean_V | 3.3 | 3.27..3.33 | PASS | AP63203 VOUT spec (CCM) |
-| mcu_3v3_min_burst_V | 3.274 | >= 3.2 | PASS | 3V3 -3 % during Wi-Fi TX (design target) |
-| esp_3v3_min_burst_V | 3.267 | >= 3.0 | PASS | ESP32-C3 VDD min 3.0 V |
-| v33_overshoot_V | 3.303 | <= 3.4 | PASS | start-up overshoot (design target) |
+| mcu_3v3_min_burst_V | 3.273 | >= 3.2 | PASS | 3V3 -3 % during Wi-Fi TX (design target) |
+| esp_3v3_min_burst_V | 3.266 | >= 3.0 | PASS | ESP32-C3 VDD min 3.0 V |
+| v33_overshoot_V | 3.302 | <= 3.4 | PASS | start-up overshoot (design target) |
 | v33_max_burst_V | 3.322 | <= 3.4 | PASS | load-release overshoot (design target) |
-| vin_5v_min_burst_V | 4.537 | >= 3.8 | PASS | AP63203 recommended VIN min 3.8 V |
-| il_peak_A | 0.7757 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
-| ibench_mean_A | 0.1997 | <= 1.1 | PASS | F1 hold current 1.1 A |
-| ibench_burst_A | 0.4118 | <= 1.1 | PASS | F1 hold current 1.1 A |
-| shunt_mV_burst_peak | 20.59 | <= 81.92 | PASS | INA226 shunt full scale 81.92 mV |
-| vin_peak_V | 4.769 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
+| vin_5v_min_burst_V | 4.539 | >= 3.8 | PASS | AP63203 recommended VIN min 3.8 V |
+| il_peak_A | 0.6602 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
+| ibench_mean_A | 0.1995 | <= 1.1 | PASS | F1 hold current 1.1 A |
+| ibench_burst_A | 0.4107 | <= 1.1 | PASS | F1 hold current 1.1 A |
+| shunt_mV_burst_peak | 20.53 | <= 81.92 | PASS | INA226 shunt full scale 81.92 mV |
+| vin_peak_V | 4.771 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
 
 ![nominal_rc22](nominal_rc22.svg)
 
@@ -470,43 +470,43 @@ Model: `ap63203_behav.lib` is a behavioural model built from the AP63203 datashe
 | quantity | value |
 |---|---|
 | buck_enable_ms | 0.02627 |
-| v33_reach_3.27_ms | 3.989 |
-| vin_peak_V | 4.521 |
+| v33_reach_3.27_ms | 3.991 |
+| vin_peak_V | 4.519 |
 | ibench_peak_A | 5.38 |
-| il_peak_A | 0.9321 |
-| v33_overshoot_V | 3.303 |
+| il_peak_A | 0.88 |
+| v33_overshoot_V | 3.302 |
 | buck_3v3_mean_V | 3.3 |
-| buck_3v3_ripple_mVpp | 6.644 |
+| buck_3v3_ripple_mVpp | 6.241 |
 | mcu_3v3_mean_V | 3.294 |
-| mcu_3v3_ripple_mVpp | 6.191 |
+| mcu_3v3_ripple_mVpp | 5.984 |
 | esp_3v3_mean_V | 3.298 |
-| esp_3v3_ripple_mVpp | 5.951 |
-| vin_5v_mean_V | 4.216 |
-| ibench_mean_A | 0.4234 |
+| esp_3v3_ripple_mVpp | 5.847 |
+| vin_5v_mean_V | 4.217 |
+| ibench_mean_A | 0.4233 |
 | d3_drop_V | 0.3656 |
-| shunt_mV | 21.17 |
-| il_ripple_mApp | 311 |
-| esp_3v3_min_burst_V | 3.267 |
-| mcu_3v3_min_burst_V | 3.27 |
-| v33_max_burst_V | 3.322 |
-| vin_5v_min_burst_V | 4.084 |
-| ibench_burst_A | 0.6692 |
-| shunt_mV_burst_peak | 33.46 |
+| shunt_mV | 21.16 |
+| il_ripple_mApp | 176.5 |
+| esp_3v3_min_burst_V | 3.266 |
+| mcu_3v3_min_burst_V | 3.268 |
+| v33_max_burst_V | 3.323 |
+| vin_5v_min_burst_V | 4.085 |
+| ibench_burst_A | 0.6698 |
+| shunt_mV_burst_peak | 33.49 |
 | recovery_after_TX_edge_us | 0 |
 
 | check | value | limit | result | basis |
 |---|---|---|---|---|
 | buck_3v3_mean_V | 3.3 | 3.27..3.33 | PASS | AP63203 VOUT spec (CCM) |
-| mcu_3v3_min_burst_V | 3.27 | >= 3.2 | PASS | 3V3 -3 % during Wi-Fi TX (design target) |
-| esp_3v3_min_burst_V | 3.267 | >= 3.0 | PASS | ESP32-C3 VDD min 3.0 V |
-| v33_overshoot_V | 3.303 | <= 3.4 | PASS | start-up overshoot (design target) |
-| v33_max_burst_V | 3.322 | <= 3.4 | PASS | load-release overshoot (design target) |
-| vin_5v_min_burst_V | 4.084 | >= 3.8 | PASS | AP63203 recommended VIN min 3.8 V |
-| il_peak_A | 0.9321 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
-| ibench_mean_A | 0.4234 | <= 1.1 | PASS | F1 hold current 1.1 A |
-| ibench_burst_A | 0.6692 | <= 1.1 | PASS | F1 hold current 1.1 A |
-| shunt_mV_burst_peak | 33.46 | <= 81.92 | PASS | INA226 shunt full scale 81.92 mV |
-| vin_peak_V | 4.521 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
+| mcu_3v3_min_burst_V | 3.268 | >= 3.2 | PASS | 3V3 -3 % during Wi-Fi TX (design target) |
+| esp_3v3_min_burst_V | 3.266 | >= 3.0 | PASS | ESP32-C3 VDD min 3.0 V |
+| v33_overshoot_V | 3.302 | <= 3.4 | PASS | start-up overshoot (design target) |
+| v33_max_burst_V | 3.323 | <= 3.4 | PASS | load-release overshoot (design target) |
+| vin_5v_min_burst_V | 4.085 | >= 3.8 | PASS | AP63203 recommended VIN min 3.8 V |
+| il_peak_A | 0.88 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
+| ibench_mean_A | 0.4233 | <= 1.1 | PASS | F1 hold current 1.1 A |
+| ibench_burst_A | 0.6698 | <= 1.1 | PASS | F1 hold current 1.1 A |
+| shunt_mV_burst_peak | 33.49 | <= 81.92 | PASS | INA226 shunt full scale 81.92 mV |
+| vin_peak_V | 4.519 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
 
 ![worst_rc22](worst_rc22.svg)
 
@@ -560,34 +560,34 @@ Model: `ap63203_behav.lib` is a behavioural model built from the AP63203 datashe
 | quantity | value |
 |---|---|
 | buck_enable_ms | 0.0169 |
-| v33_reach_3.27_ms | 3.981 |
-| vin_peak_V | 4.769 |
+| v33_reach_3.27_ms | 3.982 |
+| vin_peak_V | 4.771 |
 | ibench_peak_A | 8.341 |
-| il_peak_A | 0.7757 |
-| v33_overshoot_V | 3.303 |
+| il_peak_A | 0.6024 |
+| v33_overshoot_V | 3.302 |
 | buck_3v3_mean_V | 3.3 |
-| buck_3v3_ripple_mVpp | 5.037 |
-| mcu_3v3_mean_V | 3.297 |
-| mcu_3v3_ripple_mVpp | 4.422 |
+| buck_3v3_ripple_mVpp | 6.968 |
+| mcu_3v3_mean_V | 3.298 |
+| mcu_3v3_ripple_mVpp | 6.621 |
 | esp_3v3_mean_V | 3.298 |
-| esp_3v3_ripple_mVpp | 4.167 |
+| esp_3v3_ripple_mVpp | 6.465 |
 | vin_5v_mean_V | 4.62 |
-| ibench_mean_A | 0.1997 |
+| ibench_mean_A | 0.1995 |
 | d3_drop_V | 0.3379 |
-| shunt_mV | 9.986 |
-| il_ripple_mApp | 381.3 |
+| shunt_mV | 9.977 |
+| il_ripple_mApp | 259.1 |
 | bench_V_at_3v3_minus3pct | 4.031 |
 | vin_5v_at_3v3_minus3pct | 3.633 |
 | bench_V_at_uvlo_off | 3.471 |
-| vin_5v_at_uvlo_off | 3.083 |
+| vin_5v_at_uvlo_off | 3.086 |
 
 | check | value | limit | result | basis |
 |---|---|---|---|---|
 | buck_3v3_mean_V | 3.3 | 3.27..3.33 | PASS | AP63203 VOUT spec (CCM) |
-| v33_overshoot_V | 3.303 | <= 3.4 | PASS | start-up overshoot (design target) |
-| il_peak_A | 0.7757 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
-| ibench_mean_A | 0.1997 | <= 1.1 | PASS | F1 hold current 1.1 A |
-| vin_peak_V | 4.769 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
+| v33_overshoot_V | 3.302 | <= 3.4 | PASS | start-up overshoot (design target) |
+| il_peak_A | 0.6024 | <= 2.5 | PASS | below AP63203 HS current limit min 2.5 A |
+| ibench_mean_A | 0.1995 | <= 1.1 | PASS | F1 hold current 1.1 A |
+| vin_peak_V | 4.771 | <= 6.3 | PASS | C12 rating if 6.3 V part (check BOM) |
 
 ![brownout_rc22](brownout_rc22.svg)
 

@@ -21,6 +21,19 @@ First kicad-cli run on Rev B, after the zone refill: 0 unconnected items and 0 p
 - Zones refilled and saved in the board.
 - Result: `kicad-cli sch erc` 0 violations, and `kicad-cli pcb drc --schematic-parity --refill-zones` gives 0 violations, 0 unconnected, 0 parity issues.
 
+## Design-review fixes (2026-12-02)
+- **L1 2.2 µH → 3.9 µH (XAL4020-392MEC, same footprint).** The AP63203 datasheet (DS41326 Table 2) specifies 3.9 µH for 3.3 V out. Its slope compensation is internal, and with VIN_5V ≈ 4.1–4.6 V the buck runs at 72–80 % duty. Below the recommended inductance that risks subharmonic oscillation.
+- **R1 0 Ω → ferrite BLM18PG121SN1D** (VDD_3V3 → VDDA): keeps switcher and radio noise out of the ADC reference.
+- **U1 PC5 disconnected from BMP_CSB.** A low on CSB latches the BMP390 into SPI mode until power-cycle. The R16 pull-up still holds CSB high. The PC5 copper branch (9 track/via items) was removed.
+- **STM32 control of the ESP32-C3:**
+  - **PC8 → ESP_EN, PC7 → ESP_BOOT** (newly routed, 0.2 mm). PA8/PA10 were boxed in by a GND via and the USB pair.
+  - ESP_EN/ESP_BOOT are now global labels.
+  - **Firmware must drive both pins open-drain:** ESP_EN has the 10 k / 1 µF reset network, and GPIO9 has its 10 k pull-up.
+- **D4 B5819WS (SOD-323, top side, (24.5, 41.0)): USB VBUS → VIN_5V.** USB alone now powers the board for bring-up and configuration. It is a diode-OR with the bench input after D3. **USB current bypasses the INA226 shunt.** The board's 0.3–0.6 A peaks are near the 0.5 A USB 2.0 limit, so use the bench input for Wi-Fi/full-load work.
+- Re-checked: ERC 0; DRC 0 violations, 0 unconnected, 0 schematic-parity issues (zones refilled).
+  - Scripts: `tools/fix_review_sch.py`, `tools/fix_review_pcb.py`, and `tools/route_lite.py` (a small grid router; KiCad DRC is the judge).
+- **Not changed:** the IMU stays on I²C (moved to SPI in Rev C), there is still no crystal (added in Rev C), and the USB pair routing is unchanged.
+
 ## Rev B finish (2026-12-01, second pass)
 - **VIN_5V RC snubber added**, from the `sim/power_path` damping study:
   - C32 is 22 µF 16 V X5R 1206 and R33 is 0.47 Ω 1206, both on the bottom side under C12.

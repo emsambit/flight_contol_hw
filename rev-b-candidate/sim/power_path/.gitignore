@@ -8,3 +8,4 @@ out/*_rc22.svg
 out/*_el47.svg
 
 __pycache__/
+out/run_log*.txt

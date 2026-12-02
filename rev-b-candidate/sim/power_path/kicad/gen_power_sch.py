@@ -89,7 +89,7 @@ def design():
               {"Sim.Device": "SUBCKT", "Sim.Library": "../ap63203_behav.lib", "Sim.Name": "AP63203",
                "Sim.Pins": "1=VIN 2=EN 3=SW 4=GND 5=VOUT 6=BST"}, "behavioural buck"))
     C("C29", "BST", "SW", "100n", "bootstrap")
-    L("L2", "SW", "L1_2", "2.2u", "L1 XAL4020-222"); R("R8", "L1_2", "VDD_3V3", "35m", "L1 DCR")
+    L("L2", "SW", "L1_2", "3.9u", "L1 XAL4020-392"); R("R8", "L1_2", "VDD_3V3", "35m", "L1 DCR")
     C("C13", "VDD_3V3", "C13_E", "11u", "22 uF derated"); R("R9", "C13_E", G, "3m", "ESR")
     C("C28", "VDD_3V3", "C28_E", "11u", "22 uF derated"); R("R11", "C28_E", G, "3m", "ESR")
     R("R12", "VDD_3V3", "MCU_3V3", "15m", "3V3 to MCU (est.)")
