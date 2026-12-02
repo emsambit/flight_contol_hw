@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FC-01 Design Report: Circuit Diagrams and Explanation</title>
+<style>
+  @page { size: A4 portrait; margin: 16mm 15mm 16mm 15mm; }
+  @page sch { size: A3 landscape; margin: 8mm; }
+  :root { --ink:#1b1f24; --mute:#5b6470; --line:#d5dbe3; --accent:#0b5cad; --soft:#f3f6fa; --ok:#1e7d3a; --warn:#a15c00; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.45; margin: 0; }
+  h1 { font-size: 22pt; margin: 0 0 4mm; letter-spacing: -0.3px; }
+  h2 { font-size: 15pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2px solid var(--accent); color: var(--accent); }
+  h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.2mm; }
+  ul { margin: 0 0 2.5mm; padding-left: 5mm; }
+  li { margin: 0.6mm 0; }
+  table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3.5mm; font-size: 9pt; }
+  th, td { border: 1px solid var(--line); padding: 1.3mm 2mm; text-align: left; vertical-align: top; }
+  th { background: var(--soft); font-weight: 600; }
+  td.num { text-align: right; white-space: nowrap; }
+  code { font-family: Consolas, monospace; font-size: 8.8pt; background: var(--soft); padding: 0 1mm; border-radius: 2px; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .sch { page: sch; page-break-after: always; break-after: page; display: flex; flex-direction: column; height: 279mm; }
+  .sch .cap { font-size: 11pt; font-weight: 600; margin: 0 0 2mm; color: var(--accent); }
+  .sch .cap span { font-weight: 400; color: var(--mute); }
+  .sch img { flex: 1; width: 100%; height: 0; min-height: 0; object-fit: contain; border: 1px solid var(--line); }
+  .cover { display: flex; flex-direction: column; height: 263mm; }
+  .cover .kicker { color: var(--accent); font-weight: 600; letter-spacing: 1.5px; font-size: 9pt; text-transform: uppercase; margin-bottom: 3mm; }
+  .cover .sub { font-size: 12pt; color: var(--mute); margin-bottom: 6mm; }
+  .cover .hero { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .cover .hero img { max-width: 100%; max-height: 135mm; }
+  .meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3mm; margin-top: 4mm; }
+  .meta div { background: var(--soft); border-radius: 2mm; padding: 2.5mm 3mm; }
+  .meta b { display: block; font-size: 8pt; color: var(--mute); font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; }
+  .note { background: #fff7e6; border-left: 3px solid var(--warn); padding: 2mm 3mm; margin: 2mm 0 3mm; font-size: 9.2pt; }
+  .good { background: #eaf6ee; border-left: 3px solid var(--ok); padding: 2mm 3mm; margin: 2mm 0 3mm; font-size: 9.2pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .fig { text-align: center; margin: 2mm 0 3mm; }
+  .fig img, .fig svg { max-width: 100%; }
+  .figcap { font-size: 8.5pt; color: var(--mute); margin-top: 1mm; }
+  .toc li { margin: 1.2mm 0; }
+  svg text { font-family: "Segoe UI", Arial, sans-serif; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<section class="page cover">
+  <div class="kicker">GAGANBOT · FC-01 hardware</div>
+  <h1>FC-01 Design Report</h1>
+  <div class="sub">Circuit diagrams and explanation: Rev B bench sensor &amp; diagnostics board, and Rev C 1S–2S flight controller</div>
+  <div class="hero"><img src="../../rev-b-candidate/images/render-iso.png" alt="3D render of the assembled FC-01 Rev B board"></div>
+  <div class="meta">
+    <div><b>Rev B status</b>ERC 0 · DRC 0 · schematic-parity 0. Not yet fabricated.</div>
+    <div><b>Rev C status</b>Schematic complete (ERC 0, parity 0). PCB layout not started.</div>
+    <div><b>Date / tools</b>2 December 2026 · KiCad 10.0.8 · ngspice (KiCad)</div>
+  </div>
+  <p style="margin-top:4mm;color:var(--mute);font-size:8.8pt">No board has been built or bench-tested. Everything in this report is design and simulation data. Part numbers marked "proposed" still need stock and rating confirmation with the assembler.</p>
+</section>
+
+<!-- ============================== CONTENTS ============================== -->
+<section class="page">
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><b>Rev B overview</b>: what the board does and its block diagram</li>
+    <li><b>Rev B circuit explanation</b>: power path, microcontroller, USB, sensors, logging, ESP32-C3 radio</li>
+    <li><b>Rev B pin map and bus addresses</b></li>
+    <li><b>Rev B simulation results</b>: power path in KiCad ngspice</li>
+    <li><b>Rev B verification and open items</b></li>
+    <li><b>Rev B circuit diagrams</b>: all 7 schematic sheets</li>
+    <li><b>Rev B assembled board</b>: 3D views</li>
+    <li><b>Rev C overview</b>: 1S–2S helicopter / multirotor flight controller</li>
+    <li><b>Rev C circuit explanation</b>, including the on-board CC2500 2.4 GHz receiver</li>
+    <li><b>Rev C circuit diagram</b></li>
+  </ol>
+  <h3>How to read the diagrams</h3>
+  <ul>
+    <li>Wires end in <b>net labels</b>: two pins with the same label are connected, even on different sheets (global labels).</li>
+    <li>Rev B is a hierarchical design: the top sheet holds the MCU, USB, debug, flash, temperature and current monitors, and sub-sheets hold power, IMU, magnetometer, barometer, reset/boot and the ESP32-C3.</li>
+    <li>Rev C is one flat sheet produced by <code>rev-c/tools/gen_revc.py</code>. Every used pin has a short stub and a label; every unused pin has a no-connect flag (×).</li>
+    <li>The schematic pages are vector graphics: zoom in on the PDF to read pin names.</li>
+  </ul>
+  <h3>Board summary</h3>
+  <table>
+    <tr><th></th><th>Rev B (bench board)</th><th>Rev C (flight controller)</th></tr>
+    <tr><td>Purpose</td><td>Sensor logging, power/temperature monitoring, Wi-Fi diagnostics on the bench</td><td>Flight control for a sub-250 g helicopter or multirotor</td></tr>
+    <tr><td>Input</td><td>Regulated 5 V bench supply (J5) or USB-C</td><td>1S–2S LiPo (2.8–9.0 V) or USB-C for setup</td></tr>
+    <tr><td>MCU</td><td colspan="2">STM32H743VIT6, Arm Cortex-M7, up to 480 MHz, LQFP-100</td></tr>
+    <tr><td>Size</td><td>56 × 52 mm, 6 layers, 4× M2</td><td>36 × 36 mm, 6 layers, 4× M3 on 30.5 mm</td></tr>
+    <tr><td>Radio</td><td>ESP32-C3 Wi-Fi / Bluetooth LE</td><td>TI CC2500 2.4 GHz RC receiver (+ UART for ELRS)</td></tr>
+    <tr><td>Status</td><td>Routed, checks clean</td><td>Schematic done, layout pending</td></tr>
+  </table>
+</section>
+
+<!-- ============================== REV B OVERVIEW ============================== -->
+<section class="page">
+  <h2>1. Rev B overview</h2>
+  <p>FC-01 Rev B is a 56 × 52 mm, 6-layer bench board built around an STM32H743 microcontroller. It reads a 6-axis IMU, a magnetometer, a barometer and a precision temperature sensor. It measures its own supply voltage and current, logs to 16 MB of flash, and offers USB, UART, SWD and Wi-Fi/BLE (ESP32-C3) links. Power comes from a regulated 5 V bench supply or from USB.</p>
+  <div class="fig">
+    <svg viewBox="0 0 720 390" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6470"/></marker></defs>
+      <style>.b{fill:#f3f6fa;stroke:#0b5cad;stroke-width:1.4;rx:6}.p{fill:#fff7e6;stroke:#a15c00;stroke-width:1.4}.t{font-size:12px;fill:#1b1f24}.s{font-size:10px;fill:#5b6470}.l{stroke:#5b6470;stroke-width:1.4;fill:none;marker-end:url(#a)}</style>
+      <!-- power -->
+      <rect class="p" x="10" y="20" width="110" height="46" rx="6"/><text class="t" x="20" y="40">J5 bench 5 V</text><text class="s" x="20" y="56">header</text>
+      <rect class="p" x="10" y="90" width="110" height="46" rx="6"/><text class="t" x="20" y="110">J1 USB-C</text><text class="s" x="20" y="126">VBUS, D+/D−</text>
+      <rect class="p" x="150" y="20" width="150" height="46" rx="6"/><text class="t" x="160" y="38">F1 → D3 → R10</text><text class="s" x="160" y="54">fuse, reverse block, shunt</text>
+      <rect class="p" x="330" y="20" width="130" height="46" rx="6"/><text class="t" x="340" y="38">VIN_5V</text><text class="s" x="340" y="54">C12 + C32/R33 snubber</text>
+      <rect class="p" x="490" y="20" width="110" height="46" rx="6"/><text class="t" x="500" y="38">U3 AP63203</text><text class="s" x="500" y="54">buck → 3.3 V, 3.9 µH</text>
+      <rect class="p" x="630" y="20" width="80" height="46" rx="6"/><text class="t" x="640" y="38">VDD_3V3</text><text class="s" x="640" y="54">all logic</text>
+      <path class="l" d="M120,43 L150,43"/><path class="l" d="M300,43 L330,43"/><path class="l" d="M460,43 L490,43"/><path class="l" d="M600,43 L630,43"/>
+      <path class="l" d="M120,105 L395,105 L395,66"/><text class="s" x="200" y="100">D4 Schottky (USB powers board)</text>
+      <!-- mcu -->
+      <rect class="b" x="250" y="170" width="200" height="110"/><text class="t" x="262" y="195" font-weight="600">U1 STM32H743VIT6</text>
+      <text class="s" x="262" y="214">Cortex-M7 · 2 MB flash · 1 MB RAM</text><text class="s" x="262" y="230">VCAP 2×2.2 µF · VDDA ferrite</text><text class="s" x="262" y="246">reset SW1 · BOOT SW2</text><text class="s" x="262" y="262">internal clocks (HSI, HSI48)</text>
+      <path class="l" d="M120,120 L230,190 L250,200"/><text class="s" x="132" y="150">USB FS + USBLC6 ESD</text>
+      <!-- sensors -->
+      <rect class="b" x="10" y="180" width="170" height="120"/><text class="t" x="20" y="200" font-weight="600">I²C1 sensors</text>
+      <text class="s" x="20" y="218">U7 ICM-42688-P IMU (0x68)</text><text class="s" x="20" y="234">U8 MMC5983MA mag (0x30)</text><text class="s" x="20" y="250">U9 BMP390 baro (0x76)</text><text class="s" x="20" y="266">U4 TMP117 temp (0x48)</text><text class="s" x="20" y="282">U5 INA226 power (0x41)</text>
+      <path class="l" d="M250,240 L180,240"/><path class="l" d="M180,240 L250,240"/>
+      <rect class="b" x="520" y="170" width="190" height="50"/><text class="t" x="530" y="190">U6 W25Q128 16 MB flash</text><text class="s" x="530" y="206">SPI1 (PA4–PA7)</text>
+      <path class="l" d="M450,195 L520,195"/>
+      <rect class="b" x="520" y="240" width="190" height="62"/><text class="t" x="530" y="260">U10 ESP32-C3-MINI-1</text><text class="s" x="530" y="276">USART3 PD8/PD9 · Wi-Fi/BLE</text><text class="s" x="530" y="292">EN ← PC8, BOOT ← PC7</text>
+      <path class="l" d="M450,265 L520,265"/>
+      <rect class="b" x="250" y="320" width="200" height="56"/><text class="t" x="262" y="340">Debug &amp; status</text><text class="s" x="262" y="356">J2 SWD+SWO · J3 UART (PA2/PA3)</text><text class="s" x="262" y="370">LEDs D1 power, D2 status (PA0)</text>
+      <path class="l" d="M350,280 L350,320"/>
+      <rect class="b" x="520" y="322" width="190" height="54"/><text class="t" x="530" y="342">J4 ESP programming</text><text class="s" x="530" y="358">UART0, EN, BOOT</text>
+      <path class="l" d="M615,302 L615,322"/>
+    </svg>
+    <div class="figcap">Figure 1: Rev B block diagram. Orange = power path, blue = signal blocks.</div>
+  </div>
+  <h3>Key numbers</h3>
+  <table>
+    <tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+    <tr><td>Input</td><td>5 V bench (4.0–5.5 V usable) or USB VBUS</td><td>Brown-out simulation; D4</td></tr>
+    <tr><td>3.3 V rail</td><td>3.300 V, ≈ 6 mV ripple, ≥ 3.266 V during 350 mA Wi-Fi bursts</td><td>Simulation (KiCad ngspice)</td></tr>
+    <tr><td>Bench current</td><td>0.20 A typical, 0.42 A worst-case (85 °C MCU)</td><td>Simulation</td></tr>
+    <tr><td>Input protection</td><td>1.1 A PPTC fuse, reverse-polarity Schottky, hot-plug snubber</td><td>Schematic</td></tr>
+    <tr><td>Current sense range</td><td>50 mΩ shunt → INA226 full scale 1.64 A</td><td>81.92 mV / 50 mΩ</td></tr>
+  </table>
+</section>
+
+<!-- ============================== REV B EXPLANATION ============================== -->
+<section class="page">
+  <h2>2. Rev B circuit explanation</h2>
+  <h3>2.1 Power path (sheet "Bench power and regulation" + top sheet)</h3>
+  <ul>
+    <li><b>J5</b> takes a regulated 5 V bench supply. <b>F1</b> (Bourns MF-MSMF110, 1.1 A hold / 2.2 A trip) limits fault current.</li>
+    <li><b>D3</b> (SS34 Schottky) blocks reverse polarity. It drops ≈ 0.34 V at 0.2 A.</li>
+    <li><b>R10</b> (50 mΩ, 1 %) is the current shunt. <b>U5 INA226</b> measures the shunt voltage with Kelvin traces to the R10 pads, plus the bus voltage on VIN_5V.</li>
+    <li><b>VIN_5V</b> is held by <b>C12</b> 10 µF and an <b>RC snubber C32 22 µF + R33 0.47 Ω</b>. The snubber damps the ringing between the supply leads and C12 when a live supply is plugged in. Simulated peak: 7.7 V without it, 5.4 V with it (5.5 V supply, 2 µH leads).</li>
+    <li><b>D4</b> (B5819WS) lets USB VBUS feed VIN_5V. USB alone then powers the board for setup. USB current bypasses the INA226 shunt.</li>
+    <li><b>U3 AP63203</b> is a 1.1 MHz synchronous buck with a fixed 3.3 V output (2 A).
+      <ul>
+        <li><b>L1 = 3.9 µH</b> (XAL4020-392), the datasheet Table 2 value. The buck runs at 72–80 % duty, and the internal slope compensation is sized for this inductance.</li>
+        <li><b>C13/C28</b> 22 µF output, <b>C29</b> 100 nF bootstrap. EN is tied to VIN, so undervoltage lockout (UVLO) is internal: on at 3.5 V, off at about 3.06 V.</li>
+      </ul>
+    </li>
+  </ul>
+  <h3>2.2 Microcontroller (top sheet)</h3>
+  <ul>
+    <li><b>U1 STM32H743VIT6</b> uses its internal LDO. The core rail VCORE is decoupled by <b>C7/C8</b> 2.2 µF on VCAP1/VCAP2.</li>
+    <li>Each VDD pin has 100 nF (C1–C5) plus 10 µF bulk (C6). <b>VDDA/VREF+</b> are fed through ferrite <b>R1</b> (BLM18PG121) with 100 nF + 1 µF, which keeps switching noise out of the ADC. VBAT is tied to 3.3 V.</li>
+    <li><b>Reset:</b> NRST has a 10 k pull-up (R3), 100 nF (C11) and button <b>SW1</b>.
+      <b>Boot:</b> BOOT0 has a 10 k pull-down (R2) and button <b>SW2</b> to 3.3 V, for the ROM bootloader (DFU over USB).</li>
+    <li><b>No crystal.</b> The core runs from the internal HSI oscillator. USB uses the HSI48 clock locked to USB start-of-frame (CRS).</li>
+  </ul>
+  <h3>2.3 USB, debug and indicators</h3>
+  <ul>
+    <li><b>J1</b> USB-C (GCT USB4105) is a USB 2.0 full-speed device.
+      <ul>
+        <li><b>R6/R7</b> 5.1 k mark it as a sink. <b>U2 USBLC6-2SC6</b> protects D+/D− and VBUS from ESD.</li>
+        <li><b>R8/R9</b> (15 k / 22 k) scale VBUS to 2.97 V on PA9 for plug detection.</li>
+      </ul>
+    </li>
+    <li><b>J2</b> 10-pin Cortex SWD header (SWDIO PA13, SWCLK PA14, SWO PB3, NRST). <b>J3</b> 3.3 V UART (USART2 PA2/PA3).</li>
+    <li><b>D1</b> green = 3.3 V present. <b>D2</b> amber = firmware status on PA0.</li>
+  </ul>
+  <h3>2.4 Sensors and logging (I²C1 and SPI1)</h3>
+  <ul>
+    <li><b>I²C1</b> (PB6 SCL / PB7 SDA, 4.7 k pull-ups R11/R12) carries all five sensors (addresses in §3):
+      <ul>
+        <li><b>U7 ICM-42688-P</b> 6-axis IMU. Its interrupt INT1 goes to PC4. On I²C its practical sample rate is about 1–1.5 kHz; Rev C moves it to SPI.</li>
+        <li><b>U8 MMC5983MA</b> magnetometer, with the required 10 µF on its CAP pin.</li>
+        <li><b>U9 BMP390</b> barometer. CSB is pulled high (R16) only. It is no longer driven by the MCU, because a low on CSB would latch the sensor into SPI mode.</li>
+        <li><b>U4 TMP117</b> precision temperature sensor, ±0.1 °C class.</li>
+        <li><b>U5 INA226</b> power monitor.</li>
+      </ul>
+    </li>
+    <li><b>U6 W25Q128JV</b> 16 MB flash on SPI1 (PA4 CS, PA5 SCK, PA6 MISO, PA7 MOSI) for data logs. WP/HOLD are tied high, and CS has a 10 k pull-up (R13).</li>
+  </ul>
+  <h3>2.5 ESP32-C3 radio (sheet "ESP32-C3 local diagnostics")</h3>
+  <ul>
+    <li><b>U10 ESP32-C3-MINI-1</b> gives Wi-Fi and Bluetooth LE for wireless diagnostics. It links to the STM32 over <b>USART3</b> (PD8 → GPIO4, GPIO5 → PD9).</li>
+    <li><b>Reset network:</b> EN has a 10 k pull-up + 1 µF delay (R17/C25).</li>
+    <li><b>Strapping:</b> GPIO9 (BOOT, R18), GPIO2 (R19) and GPIO8 (R20) all have 10 k pull-ups, which selects a normal SPI-flash boot.</li>
+    <li><b>The STM32 controls the ESP32:</b> <b>PC8 → EN</b> and <b>PC7 → GPIO9/BOOT</b>, so firmware can reset it or enter its ROM bootloader. Drive both pins open-drain.</li>
+    <li><b>J4</b> programming header: UART0, EN, BOOT. Decoupling: C26/C30 100 nF, C27/C31 10 µF. The antenna overhangs the board edge.</li>
+  </ul>
+</section>
+
+<!-- ============================== REV B PIN MAP ============================== -->
+<section class="page">
+  <h2>3. Rev B pin map and bus addresses</h2>
+  <div class="two">
+    <div>
+      <table>
+        <tr><th>STM32 pin</th><th>Net</th><th>Function</th></tr>
+        <tr><td>PA0</td><td>STATUS</td><td>Status LED D2</td></tr>
+        <tr><td>PA2 / PA3</td><td>UART_TX / RX</td><td>USART2 → J3</td></tr>
+        <tr><td>PA4–PA7</td><td>FLASH_*</td><td>SPI1 → W25Q128</td></tr>
+        <tr><td>PA9</td><td>USB_VBUS_SENSE</td><td>VBUS detect (divider)</td></tr>
+        <tr><td>PA11 / PA12</td><td>USB_DM / DP</td><td>USB OTG FS</td></tr>
+        <tr><td>PA13 / PA14</td><td>SWDIO / SWCLK</td><td>SWD → J2</td></tr>
+        <tr><td>PB3</td><td>SWO</td><td>Trace output</td></tr>
+        <tr><td>PB6 / PB7</td><td>I2C_SCL / SDA</td><td>I2C1 sensors</td></tr>
+        <tr><td>PC4</td><td>IMU_INT</td><td>ICM-42688 INT1</td></tr>
+        <tr><td>PC7</td><td>ESP_BOOT</td><td>ESP32 GPIO9 (open-drain)</td></tr>
+        <tr><td>PC8</td><td>ESP_EN</td><td>ESP32 EN (open-drain)</td></tr>
+        <tr><td>PD8 / PD9</td><td>ESP_RX / ESP_TX</td><td>USART3 ↔ ESP32</td></tr>
+        <tr><td>NRST / BOOT0</td><td>NRST / BOOT0</td><td>SW1 / SW2</td></tr>
+      </table>
+      <p style="font-size:8.8pt;color:var(--mute)">All 100 symbol pins were checked against the LQFP-100 column of the STM32H743 datasheet (DS12110 Table 9 and Figure 5).</p>
+    </div>
+    <div>
+      <table>
+        <tr><th>Device</th><th>Bus</th><th>Address</th></tr>
+        <tr><td>ICM-42688-P (U7)</td><td>I2C1</td><td>0x68</td></tr>
+        <tr><td>MMC5983MA (U8)</td><td>I2C1</td><td>0x30</td></tr>
+        <tr><td>BMP390 (U9)</td><td>I2C1</td><td>0x76</td></tr>
+        <tr><td>TMP117 (U4)</td><td>I2C1</td><td>0x48</td></tr>
+        <tr><td>INA226 (U5)</td><td>I2C1</td><td>0x41</td></tr>
+        <tr><td>W25Q128JV (U6)</td><td>SPI1</td><td>CS = PA4</td></tr>
+        <tr><td>ESP32-C3 (U10)</td><td>USART3</td><td>PD8/PD9</td></tr>
+      </table>
+      <h3>Connectors</h3>
+      <table>
+        <tr><th>Ref</th><th>Purpose</th></tr>
+        <tr><td>J1</td><td>USB-C, USB 2.0 FS device, powers board via D4</td></tr>
+        <tr><td>J2</td><td>SWD 2×5 1.27 mm (Cortex pinout)</td></tr>
+        <tr><td>J3</td><td>3.3 V UART: GND, TX, RX</td></tr>
+        <tr><td>J4</td><td>ESP32 programming: GND, TX, RX, EN, BOOT</td></tr>
+        <tr><td>J5</td><td>Bench 5 V input: 5 V, GND</td></tr>
+        <tr><td>TP1–TP9</td><td>GND, VBUS, VIN_5V, 3V3, VCORE, NRST, BOOT0, SCL, SDA</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== REV B SIMULATION ============================== -->
+<section class="page">
+  <h2>4. Rev B simulation results</h2>
+  <p>The power path (bench supply and leads → F1 → D3 → R10 → snubber → AP63203 → 3.3 V loads) was simulated in KiCad's ngspice engine. The AP63203 is a behavioural model built from its datasheet (DS41326). Loads use the STM32H743 and ESP32-C3 datasheet currents, including 350 mA Wi-Fi transmit bursts. The same circuit also exists as a KiCad simulation schematic (<code>rev-b-candidate/sim/power_path/kicad/</code>), which matches the netlist run within about 1 %.</p>
+  <table>
+    <tr><th>Check</th><th>Nominal (5.0 V, typical loads)</th><th>Worst case (4.75 V, MCU at 85 °C)</th><th>Limit</th><th>Result</th></tr>
+    <tr><td>3.3 V regulation</td><td class="num">3.300 V</td><td class="num">3.300 V</td><td>3.27–3.33 V</td><td>PASS</td></tr>
+    <tr><td>3.3 V ripple</td><td class="num">≈ 7 mV p-p</td><td class="num">≈ 6 mV p-p</td><td>—</td><td>—</td></tr>
+    <tr><td>ESP32 rail, minimum in TX burst</td><td class="num">3.267 V</td><td class="num">3.266 V</td><td>≥ 3.0 V</td><td>PASS</td></tr>
+    <tr><td>MCU rail, minimum in TX burst</td><td class="num">3.273 V</td><td class="num">3.269 V</td><td>≥ 3.20 V</td><td>PASS</td></tr>
+    <tr><td>Start-up overshoot</td><td class="num">3.302 V</td><td class="num">3.302 V</td><td>≤ 3.40 V</td><td>PASS</td></tr>
+    <tr><td>Buck input minimum (VIN_5V)</td><td class="num">4.54 V</td><td class="num">4.08 V</td><td>≥ 3.8 V</td><td>PASS</td></tr>
+    <tr><td>Bench current, steady / in burst</td><td class="num">0.20 / 0.41 A</td><td class="num">0.42 / 0.67 A</td><td>F1 hold 1.1 A</td><td>PASS</td></tr>
+    <tr><td>Inductor peak current</td><td class="num">0.66 A</td><td class="num">0.88 A</td><td>&lt; 2.5 A limit</td><td>PASS</td></tr>
+    <tr><td>INA226 shunt voltage, peak</td><td class="num">20.5 mV</td><td class="num">33.5 mV</td><td>≤ 81.92 mV</td><td>PASS</td></tr>
+  </table>
+  <div class="two">
+    <div>
+      <h3>Brown-out</h3>
+      <p>The 3.3 V rail stays within 3 % down to a <b>4.03 V</b> bench supply (VIN_5V 3.63 V). The buck shuts off at a <b>3.47 V</b> bench supply (UVLO, VIN_5V 3.09 V).</p>
+    </div>
+    <div>
+      <h3>Hot-plug (input snubber study)</h3>
+      <table>
+        <tr><th>Case</th><th>VIN_5V peak</th></tr>
+        <tr><td>5.5 V, 2 µH leads, no snubber</td><td class="num">7.71 V</td></tr>
+        <tr><td>5.5 V, 2 µH leads, with C32/R33</td><td class="num">5.44 V</td></tr>
+        <tr><td>5.0 V, 1 µH leads, with C32/R33</td><td class="num">4.77 V</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="fig"><img src="../../rev-b-candidate/sim/power_path/out/kicad_sch_nominal.svg" style="max-height:120mm" alt="Simulated waveforms">
+    <div class="figcap">Figure 2: Simulated waveforms from the KiCad simulation schematic: bench input, input current, inductor current, 3.3 V rails during two Wi-Fi bursts, and load profile.</div></div>
+  <div class="note">The behavioural AP63203 model uses estimated internal compensation, so it shows regulation and load behaviour but cannot prove loop stability. Confirm stability with a scope on the switch node at 4.2 V input and full load.</div>
+</section>
+
+<!-- ============================== REV B VERIFICATION ============================== -->
+<section class="page">
+  <h2>5. Rev B verification and open items</h2>
+  <div class="good"><b>Automated checks (KiCad 10.0.8):</b> ERC 0 violations; DRC 0 violations, 0 unconnected items, 0 schematic-parity issues (zones refilled).</div>
+  <h3>Changes made during this review</h3>
+  <table>
+    <tr><th>Change</th><th>Reason</th></tr>
+    <tr><td>Added the C32 22 µF + R33 0.47 Ω snubber on VIN_5V</td><td>Hot-plug overshoot reached 7.7 V</td></tr>
+    <tr><td>L1 2.2 µH → 3.9 µH</td><td>AP63203 datasheet value; high duty cycle with internal slope compensation</td></tr>
+    <tr><td>R1 0 Ω → ferrite</td><td>Quieter analog reference (VDDA)</td></tr>
+    <tr><td>PC5 disconnected from BMP390 CSB</td><td>A CSB glitch would lock the sensor into SPI mode</td></tr>
+    <tr><td>PC8/PC7 → ESP32 EN/BOOT</td><td>STM32 can reset and reflash the ESP32</td></tr>
+    <tr><td>D4 USB VBUS → VIN_5V</td><td>Board works from USB alone</td></tr>
+    <tr><td>R19 to bottom side, R20 moved, 4 clearance fixes, zones refilled</td><td>DRC errors from the Rev B text edits</td></tr>
+    <tr><td>Added 4× M2 holes and the missing libraries; fixed the ESP32 3D model path</td><td>Mechanical, library and documentation gaps</td></tr>
+  </table>
+  <h3>Open items before fabrication</h3>
+  <ul>
+    <li><b>USB D+/D− pair</b>: its routing still fails the release review (different layers and lengths). Re-route it as a 90 Ω differential pair, and move U2 next to J1.</li>
+    <li><b>Visual review in the KiCad GUI.</b> In particular, look at the new routes (ESP control lines, D4) and the bottom-side R19.</li>
+    <li><b>BOM</b>: confirm the proposed part numbers (<code>bom/rev-b-bom.md</code>) and choose the J3/J4/J5 connectors. 22 parts are on the bottom side.</li>
+    <li><b>Fab and assembler review</b>: 6-layer stack-up, LGA stencils (U7/U8/U9), double-sided assembly. Check the M2 hole positions against the enclosure.</li>
+    <li><b>Bring-up tests</b> (<code>prototype-review/documentation/bring-up.md</code>): current-limited first power-up, rails, SWD, sensors, flash, ESP32.</li>
+  </ul>
+  <h3>Known limitations (by design)</h3>
+  <ul>
+    <li>The IMU is on the shared I²C bus (≈ 1–1.5 kHz); use Rev C for flight control.</li>
+    <li>There is no crystal: timestamps drift about 1 % over temperature.</li>
+    <li>Sensor interrupt/alert lines other than the IMU's are not connected, so firmware polls those sensors.</li>
+    <li>The board does not run from a battery directly. There are no motor, servo or RC-receiver outputs.</li>
+  </ul>
+</section>
+
+<!-- ============================== REV B SCHEMATICS ============================== -->
+<section class="sch"><div class="cap">6.1 Rev B top sheet <span>MCU, USB-C, SWD/UART, flash, TMP117, INA226, shunt, LEDs, test points, sub-sheet links</span></div><img src="img/revb/FC01-RevA.svg" alt="Rev B top sheet"></section>
+<section class="sch"><div class="cap">6.2 Bench power and regulation <span>J5, SS34, AP63203 buck, L1 3.9 µH, output caps, C32/R33 snubber</span></div><img src="img/revb/FC01-RevA-Bench power and regulation.svg" alt="Power sheet"></section>
+<section class="sch"><div class="cap">6.3 Inertial measurements <span>ICM-42688-P IMU on I²C1, INT1 → PC4</span></div><img src="img/revb/FC01-RevA-Inertial measurements.svg" alt="IMU sheet"></section>
+<section class="sch"><div class="cap">6.4 Magnetic field measurements <span>MMC5983MA magnetometer, 10 µF CAP</span></div><img src="img/revb/FC01-RevA-Magnetic field measurements.svg" alt="Magnetometer sheet"></section>
+<section class="sch"><div class="cap">6.5 Atmospheric pressure measurements <span>BMP390 barometer, CSB pull-up only</span></div><img src="img/revb/FC01-RevA-Atmospheric pressure measurements.svg" alt="Barometer sheet"></section>
+<section class="sch"><div class="cap">6.6 Reset and boot recovery <span>SW1 reset, SW2 BOOT0</span></div><img src="img/revb/FC01-RevA-Reset and boot recovery.svg" alt="Reset and boot sheet"></section>
+<section class="sch"><div class="cap">6.7 ESP32-C3 local diagnostics <span>ESP32-C3-MINI-1, EN/BOOT/strap network, J4, decoupling</span></div><img src="img/revb/FC01-RevA-ESP32-C3 local diagnostics.svg" alt="ESP32-C3 sheet"></section>
+
+<!-- ============================== REV B 3D ============================== -->
+<section class="page">
+  <h2>7. Rev B assembled board</h2>
+  <div class="fig"><img src="../../rev-b-candidate/images/render-top.png" style="max-height:128mm" alt="Top view"><div class="figcap">Figure 3: Top side, KiCad 3D render. The STM32H743 is in the centre, USB-C at the top, the ESP32-C3 at the top right and the power stage at the right/bottom right.</div></div>
+  <div class="fig"><img src="../../rev-b-candidate/images/render-iso-bottom.png" style="max-height:110mm" alt="Bottom view"><div class="figcap">Figure 4: Bottom side: W25Q128 flash, USBLC6 ESD, decoupling, C32/R33 snubber (22 parts on this side).</div></div>
+</section>
+
+<!-- ============================== REV C ============================== -->
+<section class="page">
+  <h2>8. Rev C overview: 1S–2S flight controller</h2>
+  <p>Rev C turns FC-01 into a flight controller for a <b>sub-250 g helicopter</b> (also quad/hex/octo). It keeps the STM32H743 and the sensor set, and adds:</p>
+  <ul>
+    <li>a battery power stage;</li>
+    <li>8 motor/servo outputs;</li>
+    <li>receiver, GPS, ESC and spare-UART ports;</li>
+    <li>microSD logging;</li>
+    <li>an on-board 2.4 GHz receiver.</li>
+  </ul>
+  <p>It fits the standard 30.5 × 30.5 mm mounting pattern on a 36 × 36 mm board.</p>
+  <div class="fig">
+    <svg viewBox="0 0 720 360" width="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs><marker id="c" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5b6470"/></marker></defs>
+      <style>.b{fill:#f3f6fa;stroke:#0b5cad;stroke-width:1.4}.p{fill:#fff7e6;stroke:#a15c00;stroke-width:1.4}.r{fill:#eef7ee;stroke:#1e7d3a;stroke-width:1.4}.t{font-size:12px;fill:#1b1f24}.s{font-size:10px;fill:#5b6470}.l{stroke:#5b6470;stroke-width:1.4;fill:none;marker-end:url(#c)}</style>
+      <rect class="p" x="10" y="15" width="120" height="50" rx="6"/><text class="t" x="20" y="35">1S–2S battery</text><text class="s" x="20" y="52">J2 ESC / J3 pads</text>
+      <rect class="p" x="150" y="15" width="130" height="50" rx="6"/><text class="t" x="160" y="35">Q1 P-FET + D1 TVS</text><text class="s" x="160" y="52">reverse block, snubber</text>
+      <rect class="p" x="300" y="15" width="130" height="50" rx="6"/><text class="t" x="310" y="35">U10 TPS63061</text><text class="s" x="310" y="52">buck-boost → 5 V</text>
+      <rect class="p" x="450" y="15" width="120" height="50" rx="6"/><text class="t" x="460" y="35">U3 AP63203</text><text class="s" x="460" y="52">→ 3.3 V (3.9 µH)</text>
+      <rect class="p" x="590" y="15" width="120" height="50" rx="6"/><text class="t" x="600" y="35">JP1 SERVO_V</text><text class="s" x="600" y="52">VBAT (default) or 5 V</text>
+      <path class="l" d="M130,40 L150,40"/><path class="l" d="M280,40 L300,40"/><path class="l" d="M430,40 L450,40"/>
+      <path class="l" d="M215,65 L215,80 L650,80 L650,65"/>
+      <rect class="b" x="260" y="120" width="200" height="110" rx="6"/><text class="t" x="272" y="143" font-weight="600">U1 STM32H743VIT6</text><text class="s" x="272" y="162">8 MHz crystal Y1</text><text class="s" x="272" y="178">USB-C (U2 ESD, D2 VBUS→5 V)</text><text class="s" x="272" y="194">Tag-Connect SWD · BOOT</text><text class="s" x="272" y="210">VBAT / current ADC (PC0/PC1)</text>
+      <rect class="b" x="10" y="110" width="200" height="74" rx="6"/><text class="t" x="20" y="130">SPI2: ICM-42688-P IMU</text><text class="s" x="20" y="148">I²C1: BMP390, MMC5983MA, TMP117</text><text class="s" x="20" y="164">INT: PC4 / PE12 / PE10</text>
+      <path class="l" d="M260,150 L210,150"/>
+      <rect class="b" x="10" y="200" width="200" height="56" rx="6"/><text class="t" x="20" y="220">Logging</text><text class="s" x="20" y="238">W25Q128 (SPI1) + microSD (SDMMC1)</text>
+      <path class="l" d="M260,220 L210,225"/>
+      <rect class="r" x="510" y="110" width="200" height="74" rx="6"/><text class="t" x="520" y="130">U11 CC2500 2.4 GHz RX</text><text class="s" x="520" y="148">SPI4 (PE2–PE6), GDO0 PE3</text><text class="s" x="520" y="164">TI balun + filter → u.FL J16</text>
+      <path class="l" d="M460,150 L510,150"/>
+      <rect class="b" x="510" y="200" width="200" height="74" rx="6"/><text class="t" x="520" y="220">Ports (JST-SH)</text><text class="s" x="520" y="238">RC RX USART6 · GPS UART4+I²C2</text><text class="s" x="520" y="254">UART8 spare · ESC TLM UART7</text>
+      <path class="l" d="M460,210 L510,230"/>
+      <rect class="b" x="200" y="270" width="320" height="76" rx="6"/><text class="t" x="212" y="292">Outputs: 8 × DShot / PWM</text><text class="s" x="212" y="310">M1–M4 TIM1 (PE9/11/13/14): ESC connector + pads</text><text class="s" x="212" y="326">M5–M8 TIM4 (PD12–PD15): servo pads SIG / SERVO_V / GND</text><text class="s" x="212" y="342">Buzzer driver Q2 (PD11)</text>
+      <path class="l" d="M360,230 L360,270"/>
+    </svg>
+    <div class="figcap">Figure 5: Rev C block diagram. Green = the new on-board radio.</div>
+  </div>
+  <table>
+    <tr><th>Requirement</th><th>Implementation</th></tr>
+    <tr><td>1S–2S battery (2.8–9.0 V)</td><td>TPS63061 buck-boost to 5 V (1S is below 5 V, 2S above). 1.3 A at 5 V when boosting (VIN &gt; 4 V), 2 A when bucking</td></tr>
+    <tr><td>8 outputs, bidirectional DShot</td><td>Two independent timers, so ESCs (DShot) and servos (50–333 Hz PWM) can run at different rates</td></tr>
+    <tr><td>Servo power</td><td>JP1 solder jumper: VBAT direct (default, for HV micro servos) or the 5 V regulator (light loads only on 1S)</td></tr>
+    <tr><td>RC link</td><td>On-board CC2500 (Betaflight <code>RX_SPI</code>: FrSky D8/D16, SFHSS, Redpine) or a UART receiver (ELRS/CRSF/SBUS)</td></tr>
+    <tr><td>GPS, telemetry, logging</td><td>GPS port with compass I²C, ESC telemetry/current input, spare UART, microSD + 16 MB flash</td></tr>
+    <tr><td>Mounting</td><td>36 × 36 mm, 4× M3 on 30.5 mm</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>9. Rev C circuit explanation</h2>
+  <h3>9.1 Power</h3>
+  <ul>
+    <li><b>Input:</b> battery via the ESC connector J2 (pin 1 VBAT) or the J3 solder pads.</li>
+    <li><b>Q1 AO3401A</b> P-FET is ideal-diode reverse protection: low drop at 1S, where a Schottky would waste ~0.3 V.</li>
+    <li><b>D1 SMF9.0CA</b> TVS and a 22 µF + 0.47 Ω snubber protect against transients.</li>
+    <li><b>VBAT sense:</b> a 20 k / 10 k divider into PC0 (9 V full scale). <b>ESC current</b> enters through 1 k + 10 nF into PC1.</li>
+    <li><b>U10 TPS63061</b> (fixed 5 V, 2.4 MHz) uses a 1.0 µH XFL4020 inductor, 2 × 10 µF input and 3 × 22 µF output. PS/SYNC is tied high (forced PWM) for low noise.</li>
+    <li><b>U3 AP63203</b> makes 3.3 V from 5 V with 3.9 µH and 2 × 22 µF, the same proven stage as Rev B.</li>
+    <li><b>D2</b> (Schottky) lets USB power the 5 V rail for setup without a battery.</li>
+  </ul>
+  <h3>9.2 MCU, sensors, logging</h3>
+  <ul>
+    <li><b>MCU:</b> STM32H743 with the same support network as Rev B, plus an <b>8 MHz crystal</b> (Y1, 12 pF caps) for accurate USB, timing and logs.</li>
+    <li><b>ICM-42688-P on dedicated SPI2</b> (PB12 CS, PB13–PB15), INT1 → PC4: a gyro rate of 8 kHz or more becomes possible.</li>
+    <li>BMP390 / MMC5983MA / TMP117 on I²C1, with the barometer and magnetometer interrupts wired (PE12, PE10).</li>
+    <li><b>Logging:</b> W25Q128 on SPI1, plus a <b>4-bit microSD</b> (Hirose DM3AT) on SDMMC1 (PC8–PC12, PD2) with card detect on PD3. 47 k pull-ups.</li>
+  </ul>
+  <h3>9.3 Outputs and ports</h3>
+  <ul>
+    <li><b>Motors:</b> M1–M4 on TIM1 (PE9/PE11/PE13/PE14), on the ESC connector and on pads. M5–M8 on TIM4 (PD12–PD15), as SIG/SERVO_V/GND pads.</li>
+    <li><b>JST-SH ports:</b>
+      <ul>
+        <li><b>RC receiver</b> USART6 (PC6/PC7; SBUS inversion is internal to the STM32).</li>
+        <li><b>GPS</b> UART4 (PD0/PD1) + I²C2 (PB10/PB11, 2.2 k pull-ups).</li>
+        <li><b>Spare</b> UART8 (PE0/PE1).</li>
+        <li><b>ESC telemetry</b> UART7 RX (PE7).</li>
+      </ul>
+    </li>
+    <li><b>Buzzer:</b> 2N7002 low-side driver with flyback diode (PD11). <b>Debug:</b> Tag-Connect TC2030 SWD and debug UART pads.</li>
+  </ul>
+  <h3>9.4 On-board 2.4 GHz receiver (U11 CC2500)</h3>
+  <ul>
+    <li><b>SPI4:</b> PE2 SCK, PE5 MISO, PE6 MOSI, PE4 CS (10 k pull-up). GDO0 → PE3 (packet interrupt), GDO2 → PE15.</li>
+    <li><b>RF network:</b> exactly the TI datasheet Figure 3 / Table 15 reference, checked net by net.
+      <ul>
+        <li>RF_P → C121 100 pF → [C122 1.0 pF to GND] → L121 1.2 nH → junction.</li>
+        <li>RF_N → C131 100 pF → [L131 1.2 nH to GND] → C132 1.0 pF → junction.</li>
+        <li>Junction → [C123 1.8 pF] → L122 1.2 nH → [C124 1.5 pF] → <b>u.FL J16</b> (50 Ω antenna).</li>
+      </ul>
+    </li>
+    <li><b>Support parts:</b> 26 MHz crystal with 27 pF load caps, R171 56 k bias, C51 100 nF on DCOUPL. The ferrite-isolated RF_3V3 rail has 1 µF + 4 × 100 nF.</li>
+  </ul>
+  <div class="note"><b>Range and layout:</b> no PA/LNA is fitted (CC2500 alone ≈ +1 dBm), giving typical park-flyer range. An RFX2401C PA/LNA can be added once its datasheet is in hand. The RF layout rules in <code>rev-c/SPEC.md</code> §6a are mandatory: exposed pad stitched to ground, compact symmetric balun, 50 Ω feed, ground-via fence.</div>
+  <h3>9.5 Status</h3>
+  <p>Schematic: <b>131 parts</b>, ERC 0, schematic parity 0. The starter PCB has the outline, layers and holes, with all footprints staged beside the board. <b>Placement and routing are not started.</b> To confirm: the ESC connector pinout against your ESC harness, and the crystal load capacitance for both crystals.</p>
+</section>
+
+<section class="sch"><div class="cap">10. Rev C circuit diagram <span>single generated sheet: power, MCU, sensors, logging, ports, outputs, CC2500 radio (zoom in to read pin labels)</span></div><img src="img/revc/FC01-RevC.svg" alt="Rev C schematic"></section>
+
+</body>
+</html>
