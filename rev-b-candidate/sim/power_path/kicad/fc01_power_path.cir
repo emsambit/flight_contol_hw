@@ -1,0 +1,54 @@
+.title KiCad schematic
+.include "C:/Personal/New folder/flight_contol_hw/rev-b-candidate/sim/power_path/ap63203_behav.lib"
+.model __D3 D
++           is=1u
++           rs=0.03
++           n=1.05
++           cjo=220p
++           vj=0.35
++           mj=0.45
++           bv=40
++           ibv=1m
+.tran 5n 6.4m 0 20n
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 method=gear maxord=2 itl4=50
+D3 D3_A SHUNT_HI __D3
+R5 SHUNT_HI R10_1 4.8m
+XU3 VIN_5V VIN_5V SW GND VDD_3V3 BST AP63203
+C29 BST SW 100n
+R12 VDD_3V3 MCU_3V3 15m
+C6 MCU_3V3 C6_E 5u
+R1 SRC LEAD 30m
+R6 R10_2 VIN_5V 24.7m
+L1 LEAD J5_1 1u
+R2 J5_1 BENCH_5V 8.1m
+R4 FUSED_5V D3_A 2.4m
+C12 VIN_5V C12_E 6u
+R33 SNUB_MID GND 0.47
+R7 C12_E GND 3m
+R3 BENCH_5V FUSED_5V 0.09
+C32 VIN_5V SNUB_MID 14u
+C28 VDD_3V3 C28_E 11u
+V1 SRC GND PWL( 0 0 10u 0 11u 5 ) 
+R10 R10_1 R10_2 0.05
+C13 VDD_3V3 C13_E 11u
+R9 C13_E GND 3m
+R14 VDD_3V3 ESP_3V3 25m
+C27 ESP_3V3 C27_E 5u
+R15 C27_E GND 5m
+B1 MCU_3V3 GND i=V(PMCU)*min(1,max(V(MCU_3V3),0)/2.8)
+V3 PESP GND PWL( 0 0.082 0.005 0.082 0.005001 0.35 0.0054 0.35 0.005401 0.082 0.0057 0.082 0.005701 0.35 0.0061 0.35 0.006101 0.082 ) 
+B2 ESP_3V3 GND i=V(PESP)*min(1,max(V(ESP_3V3),0)/2.8)
+L2 SW L1_2 2.2u
+R8 L1_2 VDD_3V3 35m
+R13 C6_E GND 5m
+C1 MCU_3V3 GND 0.8u
+C3 VDD_3V3 GND 2u
+V2 PMCU GND PWL( 0 0 0.0046 0 0.00462 0.16 ) 
+R11 C28_E GND 3m
+C31 ESP_3V3 C31_E 5u
+R16 C31_E GND 5m
+R17 PMCU GND 1Meg
+R18 PESP GND 1Meg
+B3 VDD_3V3 GND i=0.03*min(1,max(V(VDD_3V3),0)/2.8)
+C2 ESP_3V3 GND 0.2u
+.end
