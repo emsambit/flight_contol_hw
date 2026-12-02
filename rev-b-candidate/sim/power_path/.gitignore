@@ -1,0 +1,11 @@
+# raw waveforms are 10-200 MB each; regenerate with run_power_sim.py
+out/*.npz
+out/run_log.txt
+out/run_log_damp.txt
+# per-variant plots regenerate with run_power_sim.py; the four main scenario plots are kept
+out/hp*.svg
+out/*_rc22.svg
+out/*_el47.svg
+
+__pycache__/
+out/run_log*.txt
