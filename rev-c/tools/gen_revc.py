@@ -53,6 +53,7 @@ SYMS = {
     "L": ("revb", "L1"), "TestPoint": ("revb", "TP1"),
     "TPS63061": ("Regulator_Switching", "TPS63061"), "Micro_SD_Card_Det_Hirose_DM3AT": ("Connector", "Micro_SD_Card_Det_Hirose_DM3AT"),
     "Crystal_GND24": ("Device", "Crystal_GND24"), "D_TVS": ("Device", "D_TVS"), "D_Schottky": ("Device", "D_Schottky"),
+    "D_Zener": ("Device", "D_Zener"),
     "Q_PMOS_GSD": ("Transistor_FET", "Q_PMOS_GSD"), "Q_NMOS_GSD": ("Transistor_FET", "Q_NMOS_GSD"),
     "SolderJumper_3_Bridged12": ("Jumper", "SolderJumper_3_Bridged12"),
     "Conn_01x02": ("Connector_Generic", "Conn_01x02"), "Conn_01x03": ("Connector_Generic", "Conn_01x03"),
@@ -111,7 +112,6 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "Package_SON": [("Texas_S-PWSON-N10", "stock")],   # thermal vias are added during layout
     "Crystal": [("Crystal_SMD_3225-4Pin_3.2x2.5mm", "stock")],
     "Diode_SMD": [("D_SOD-123F", "stock"), ("D_SOD-323", "stock")],
-    "Jumper": [("SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", "stock")],
     "Connector_JST": [("JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", "stock"), ("JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal", "stock"),
                       ("JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal", "stock")],
     "Connector": [("Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical", "stock")],
@@ -139,6 +139,7 @@ def pad_fp(name, n, pitch, w, h, label):
 '''
 GEN_FP = {"FC01C_Pads": {
     "SolderPads_1x02_P3.0mm_2.2x3.0mm": (2, 3.0, 2.2, 3.0, "Battery leads"),
+    "SolderPads_1x03_P3.0mm_2.2x3.0mm": (3, 3.0, 2.2, 3.0, "Servo power: BAT+, SERVO+, GND"),
     "SolderPads_1x02_P1.5mm_1.0x1.8mm": (2, 1.5, 1.0, 1.8, "Buzzer"),
     "SolderPads_1x03_P1.5mm_1.0x1.8mm": (3, 1.5, 1.0, 1.8, "Servo output / debug UART"),
     "SolderPads_1x05_P1.5mm_1.0x1.8mm": (5, 1.5, 1.0, 1.8, "Motor outputs 1-4 + GND"),
@@ -181,11 +182,18 @@ def design():
     part("J3", "Conn_01x02", "BAT 1S-2S", "FC01C_Pads:SolderPads_1x02_P3.0mm_2.2x3.0mm", "", {"1": "VBAT_IN", "2": G}, "power")
     part("Q1", "Q_PMOS_GSD", "AO3401A", "Package_TO_SOT_SMD:SOT-23", "AO3401A", {"1": "PFET_G", "2": "VBAT", "3": "VBAT_IN"}, "power")
     res("PFET_G", G, "10 k", "R0402", "RC0402FR-0710KL", "power")
+    # Review 2026-12-03: clamp Q1 VGS. A VBAT spike up to the TVS clamp (~15.4 V) would exceed the AO3401A's +-12 V gate rating;
+    # the Zener holds |VGS| <= ~10 V (10 k above limits its current).
+    part("D7", "D_Zener", "BZT52C10S", "Diode_SMD:D_SOD-323", "BZT52C10S", {"1": "VBAT", "2": "PFET_G"}, "power")
     part("D1", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT", "2": G}, "power")
     cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RC0603FR-070R47L", "power")
     res("VBAT", "VBAT_SENSE", "20 k 1%", "R0402", "RC0402FR-0720KL", "power"); res("VBAT_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("VBAT_SENSE", G, *C100N, "power")
-    res("ESC_CUR", "CUR_SENSE", "1 k", "R0402", "RC0402FR-071KL", "power"); cap("CUR_SENSE", G, *C10N, "power")
+    # ESC current sense (review 2026-12-03): 5.6 k / 10 k divider (x0.641) so a 0-5 V ESC output stays <= 3.21 V, plus a Schottky
+    # clamp to 3V3 for faults and for an ESC that drives the line while the FC is unpowered (5.6 k limits that current).
+    res("ESC_CUR", "CUR_SENSE", "5.6 k 1%", "R0402", "RC0402FR-075K6L", "power"); res("CUR_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
+    cap("CUR_SENSE", G, *C10N, "power")
+    part("D9", "D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "BAT54WS", {"1": "+3V3", "2": "CUR_SENSE"}, "power")
     # ---- 5 V buck-boost (TPS63061, fixed 5 V: FB to VOUT), forced PWM
     part("U10", "TPS63061", "TPS63061DSCR", "Package_SON:Texas_S-PWSON-N10", "TPS63061DSCR",
          {"1": "BB_L1", "2": "VBAT", "3": "VBAT", "4": "VBAT", "5": None, "6": "BB_VAUX", "7": G, "8": "+5V", "9": "+5V", "10": "BB_L2", "11": G}, "5v")
@@ -193,17 +201,24 @@ def design():
     for _ in range(2): cap("VBAT", G, *C10U_25, "5v")
     for _ in range(3): cap("+5V", G, *C22U_10, "5v")
     cap("BB_VAUX", G, *C100N, "5v")
-    part("D2", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "+5V", "2": "USB_VBUS"}, "5v")   # USB powers 5 V rail on the bench
+    # USB power (review 2026-12-03): USB feeds ONLY the 3.3 V regulator input (diode-OR node REG3V3_IN), never +5V:
+    # no back-feed into U10's output, USB sees only C11 (10 uF) at attach, and the receiver/GPS/VTX ports stay unpowered on USB.
+    part("D2", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "USB_VBUS"}, "5v")
+    part("D8", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "+5V"}, "5v")
     # ---- 3.3 V buck (AP63203 from 5 V, as Rev B)
     part("U3", "AP63203WU-7", "AP63203WU-7", "Package_TO_SOT_SMD:SOT-23-6", "AP63203WU-7",
-         {"1": "+3V3", "2": "+5V", "3": "+5V", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
+         {"1": "+3V3", "2": "REG3V3_IN", "3": "REG3V3_IN", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
     cap("BUCK_BST", "BUCK_SW", *C100N, "3v3")
     part("L2", "L", "3.9 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-392MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # AP63203 DS41326 Table 2: 3.3 V -> 3.9 uH
-    cap("+5V", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
-    # ---- servo rail selector: JP1 default VBAT (pads 1-2 bridged), cut and bridge 2-3 for 5 V
-    part("JP1", "SolderJumper_3_Bridged12", "SERVO: VBAT|5V", "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm", "",
-         {"1": "VBAT", "2": "SERVO_V", "3": "+5V"}, "outputs")
-    cap("SERVO_V", G, *C22U_16, "outputs")
+    cap("REG3V3_IN", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
+    # ---- servo power (review 2026-12-03): own heavy path from the battery entry, NOT through Q1, JP1 or the JST-SH harness,
+    # so a servo stall cannot drop the flight electronics' supply. J17 = BAT+ (raw battery, same node as J3) / SERVO+ / GND.
+    # Ships unlinked (servos unpowered): link BAT+ -> SERVO+ with a short wire for HV servos on the battery, or feed an
+    # external servo BEC into SERVO+ / GND. Never 2S on standard (4.8-6 V) servos. The +5 V servo option is removed.
+    part("J17", "Conn_01x03", "SERVO PWR: BAT+ SERVO+ GND", "FC01C_Pads:SolderPads_1x03_P3.0mm_2.2x3.0mm", "",
+         {"1": "VBAT_IN", "2": "SERVO_V", "3": G}, "outputs")
+    cap("SERVO_V", G, *C22U_16, "outputs"); cap("SERVO_V", G, *C22U_16, "outputs")
+    part("D6", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "SERVO_V", "2": G}, "outputs")   # servo back-EMF / regen spikes
     # ---- MCU
     mcu = {"PA0": "STATUS", "PA2": "UART2_TX", "PA3": "UART2_RX", "PA4": "FLASH_CS", "PA5": "FLASH_SCK", "PA6": "FLASH_MISO", "PA7": "FLASH_MOSI",
            "PA9": "USB_VBUS_SENSE", "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO",
@@ -256,7 +271,8 @@ def design():
     part("U8", "MMC5983MA", "MMC5983MA", "FC01_Parts:MMC5983MA_LGA16", "MMC5983MA",
          {"1": "I2C1_SCL", "2": "+3V3", "4": "+3V3", "9": G, "10": "MAG_CAP", "11": G, "13": "+3V3", "16": "I2C1_SDA", "15": "MAG_INT",
           "3": None, "5": None, "6": None, "7": None, "8": None, "12": None, "14": None}, "sensors")
-    cap("MAG_CAP", G, "10 uF 10 V", "C0603", "GRM188R61A106KE69D", "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
+    # review 2026-12-03: CAP needs >= 10 uF *effective* -> 22 uF 0805 (about 11 uF after DC bias); 1 uF local VDD bypass added
+    cap("MAG_CAP", G, *C22U_10, "sensors"); cap("+3V3", G, *C1U, "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
     part("U9", "BMP390", "BMP390", "FC01_Parts:BMP390_LGA-10_2x2mm", "BMP390",
          {"1": "+3V3", "2": "I2C1_SCL", "3": G, "4": "I2C1_SDA", "5": G, "6": "BARO_CSB", "7": "BARO_INT", "8": G, "9": G, "10": "+3V3"}, "sensors")
     res("+3V3", "BARO_CSB", "10 k", "R0402", "RC0402FR-0710KL", "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
@@ -269,7 +285,8 @@ def design():
          {"1": "FLASH_CS", "2": "FLASH_MISO", "3": "+3V3", "4": G, "5": "FLASH_MOSI", "6": "FLASH_SCK", "7": "+3V3", "8": "+3V3"}, "logging")
     cap("+3V3", G, *C100N, "logging"); res("+3V3", "FLASH_CS", "10 k", "R0402", "RC0402FR-0710KL", "logging")
     part("J6", "Micro_SD_Card_Det_Hirose_DM3AT", "microSD", "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5", "DM3AT-SF-PEJM5",
-         {"1": "SD_D2", "2": "SD_D3", "3": "SD_CMD", "4": "+3V3", "5": "SD_CLK", "6": G, "7": "SD_D0", "8": "SD_D1", "9": G, "10": "SD_DETECT", "SH": G}, "logging")
+         {"1": "SD_D2", "2": "SD_D3", "3": "SD_CMD", "4": "+3V3", "5": "SD_CLK_CARD", "6": G, "7": "SD_D0", "8": "SD_D1", "9": G, "10": "SD_DETECT", "SH": G}, "logging")
+    res("SD_CLK", "SD_CLK_CARD", "22 R", "R0402", "RC0402FR-0722RL", "logging")   # source-series damping on SD clock (tune at bring-up)
     for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3", "SD_DETECT"): res("+3V3", n, "47 k", "R0402", "RC0402FR-0747KL", "logging")
     cap("+3V3", G, *C100N, "logging"); cap("+3V3", G, *C10U_6, "logging")
     # ---- peripheral connectors (JST-SH)
@@ -284,6 +301,7 @@ def design():
     part("J10", "Conn_01x05", "M1-M4", "FC01C_Pads:SolderPads_1x05_P1.5mm_1.0x1.8mm", "", {"1": "M1", "2": "M2", "3": "M3", "4": "M4", "5": G}, "outputs")
     for i, n in enumerate(("M5", "M6", "M7", "M8")):
         part(f"J{11 + i}", "Conn_01x03", f"OUT {n[1]}", "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm", "", {"1": n, "2": "SERVO_V", "3": G}, "outputs")
+        res(n, G, "100 k", "R0402", "RC0402FR-07100KL", "outputs")   # servo signal held low while the MCU is in reset (no twitch)
     # ---- buzzer (low-side N-FET, flyback diode)
     part("J15", "Conn_01x02", "BUZZER", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
     part("Q2", "Q_NMOS_GSD", "2N7002", "Package_TO_SOT_SMD:SOT-23", "2N7002", {"1": "BUZZ_G", "2": G, "3": "BUZZ_N"}, "outputs")
@@ -320,7 +338,7 @@ def design():
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
     # ---- power flags (ERC: nets fed only by passive/power_in pins)
-    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3")):   # VCORE is driven by the MCU VCAP pins
+    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3", "REG3V3_IN")):   # VCORE is driven by the MCU VCAP pins
         part(f"#FLG0{i + 1}", "PWR_FLAG", "PWR_FLAG", "", "", {"1": n}, "flags")
 
 # ----------------------------------------------------------------------------------------------- schematic writer

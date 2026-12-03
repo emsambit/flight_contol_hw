@@ -11,7 +11,6 @@
   (lib (name "FC01C_Pads") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01C_Pads.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "FC01_Parts") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01_Parts.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Inductor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Inductor_SMD.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
-  (lib (name "Jumper") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Jumper.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "LED_SMD") (type "KiCad") (uri "${KIPRJMOD}/../libraries/LED_SMD.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "MountingHole") (type "KiCad") (uri "${KIPRJMOD}/../libraries/MountingHole.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Package_DFN_QFN") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Package_DFN_QFN.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
