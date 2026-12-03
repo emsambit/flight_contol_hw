@@ -1,44 +1,16 @@
-# FC-01 Rev C power and stackup screening
+# Rev C STM32 HSE layout candidate
 
-## AP63203 buck
+Engineering review only. This candidate has three open connections. Do not use it for fabrication.
 
-Extracted from Git commit 4430915 using KiCad's PCB data. The U3 SW pad to L2 switch pad path measures 10.58 mm and has a 0.16 mm minimum width and zero vias. The path estimate uses nominal 35 µm outer copper, bulk copper resistivity 1.724 × 10⁻⁸ Ω·m at 20 °C, and a 0.00393/°C temperature coefficient.
+Y1, C28 and C29 are now on F.Cu with U1. The copper paths are 5.64 mm (OSC_IN to Y1), 5.71 mm (OSC_OUT to Y1), 7.44 mm (OSC_IN to C28), and 7.51 mm (OSC_OUT to C29). All four paths contain zero vias. Previously OSC_OUT to C29 was 21.53 mm with three vias.
 
-| Screening item | Result |
-|---|---:|
-| Copper DC series resistance at 20 °C | 22.0 mΩ |
-| Copper DC series resistance at 85 °C | 27.6 mΩ |
-| Trace drop and dissipation at 0.4 A, 85 °C | 11.0 mV, 4.4 mW |
-| Trace drop and dissipation at 1.0 A, 85 °C | 27.6 mV, 27.6 mW |
-| Ideal inductor ripple at 5 V in, 3.3 V out, 3.9 µH, 1.1 MHz | 0.262 A peak-to-peak |
-| VIN-to-C12 and GND-to-C12 pad separations | 3.60 mm, 3.50 mm |
+KiCad DRC found zero geometric errors, 65 warnings, zero schematic parity issues, and three opens. The opens are R20.1 (+3V3), J8.4 to U1.82 (GPS_TX), and J5.2 to U1.24 (UART2_TX). ERC found zero violations. Footprint identities and pad assignments were preserved. To create room, C7, C21, J5, J8, R3, R4, R6, R20, TP1 and TP2 moved in addition to the HSE parts. J5 moved to the back. Track and via geometry for USB D+/D-, RF_ANT, both RF crystal signals, BUCK_SW and BUCK_BST matched the starting PCB. USB and RF production impedance remain unverified.
 
-The DC estimate treats segments as rectangular and ignores spreading resistance, thickness tolerance, AC effects, inductance and thermal coupling. It does not validate the switching waveform or the 3.3 V rail. C12 is several millimetres from U3's VIN/GND pins, so examine whether a local input bypass can be placed across those pins. On an assembled prototype measure cold start, regulator input sag, switch-node overshoot/ringing, rail ripple, expected load steps and temperature. Use the actual battery and separate servo supply arrangement.
+## Crystal selection
 
-[AP63203 datasheet](https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf)
+The existing BOM does not specify the installed crystal. ECS-80-10-33-CHN-TR is a candidate with verified catalog specifications of 8 MHz, 10 pF load, 400 ohm maximum ESR and a 3.2 x 2.5 mm package. Its datasheet assigns pins 1 and 3 to the crystal and 2 and 4 to ground. Using 5 pF maximum shunt capacitance, the AN2867 critical-transconductance calculation gives approximately 0.91 mA/V at the rated load, below the H743 datasheet limit of 1.5 mA/V. This is a calculation at rated load. The 12 pF capacitors contribute 6 pF before stray capacitance, requiring approximately 4 pF of effective stray capacitance to achieve 10 pF. C28 and C29 values remain provisional pending measurement. Verify oscillator frequency, startup margin across voltage and temperature, and crystal drive level on hardware before approving the production BOM.
 
-## Impedance
-
-The KiCad board specifies 1.6 mm overall thickness and six signal layers, without a detailed material stackup. JLCPCB JLC06161H-3313 is one candidate to evaluate. Its listed outer copper is 35 µm and outer prepreg is 99.4 µm. No fabrication order or coupon was used. RF_ANT trace widths on the baseline are 0.125 mm. Width alone does not establish 50 Ω because the coplanar gap, solder mask and reference-plane geometry matter. Specify 90 Ω differential for the paired USB route and 50 Ω single-ended for the antenna feed, then have the selected vendor calculate width and gap for its actual construction. The current USB geometry cannot be evaluated as one uniform differential pair.
-
-[JLCPCB published stackups](https://jlcpcb.com/impedance) · [ST USB PCB guidelines](https://www.st.com/content/st_com/en/technical-documents/an4879-introduction-to-usb-hardware-and-pcb-guidelines-using-stm32-mcus-stmicroelectronics.html)
-
-## Reference-plane check
-
-KiCad's filled In1.Cu GND polygon covers all 91 centerline samples along the 4.53 mm RF_ANT feed at about 0.05 mm intervals on commit 4430915. That checks the plane immediately beneath the trace. It cannot validate slot-edge proximity, connector launch, component parasitics, impedance tolerance, or the matching network.
-
-## USB routing and final KiCad checks
-
-The revised board pairs USB D+ and D− from the receptacle to the MCU on F.Cu / In2.Cu / F.Cu, with matching layer transitions. The 0.15 mm traces have 0.35 mm edge spacing along the straight parallel runs. The two paths are approximately 14.68 mm and 15.68 mm. The D+ ESD branch still has an extra via and a different layer path. The In1 ground sampling found interruptions beneath USB geometry. The JLC06161H-3313 candidate puts In1 approximately 0.55 mm from the In2 trunk and places mixed-routing In3 substantially closer. Obtain a vendor-solved cross section and verify the reference-plane and ESD geometry before treating the route as controlled impedance.
-
-KiCad 10 DRC found zero errors, zero opens, zero schematic parity issues, and 27 warnings (24 track ends, one dangling via and two off-center track/via joins). ERC found zero violations. All 148 footprint placements and their pad-net assignments, the outline and the copper layer count match 4430915.
-
-## STM32 HSE
-
-Relocation was evaluated with the crystal beside U1. The local trials did not produce a clearance-clean placement and routing for both load capacitors, so the delivered board retains the existing oscillator. The HSE_IN and HSE_OUT nets contain 10.41 mm and 22.61 mm of aggregate track, with one and four vias respectively. Crystal relocation and oscillator startup margin remain open.
-
-[ST oscillator layout and margin guidance](https://www.st.com/resource/en/application_note/cd00221665.pdf)
-
-## Buck simulation results
-
-The ngspice fixed-duty model used the extracted 27.6 mΩ switch-trace resistance at 85 °C, a 3.9 µH inductor, 20 µF effective output capacitance and 5 mΩ capacitor ESR. Over the last five switching cycles the model produced about 3.2992–3.3010 V at 0.4 A and 1.0 A, with 0.260 A and 0.259 A peak-to-peak inductor ripple respectively. The model starts near steady state and uses an ideal switch waveform. Hardware measurements are still needed for actual regulator startup, loop response, switch-node ringing, and ripple.
+- [ECS exact part](https://ecsxtal.com/products/crystals/surface-mount-crystals/ecs-80-10-33-chn-tr/)
+- [ECS package and drive specifications](https://ecsxtal.com/store/pdf/ecx-32.pdf)
+- [STM32H743 datasheet](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf#page=125)
+- [ST AN2867 crystal selection and layout guidance](https://www.st.com/resource/en/application_note/an2867-guidelines-for-oscillator-design-on-stm8afals-and-stm32-mcusmpus-stmicroelectronics.pdf)
