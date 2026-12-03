@@ -1,10 +1,14 @@
-# Rev C STM32 HSE layout candidate
+# Rev C routing verification
 
-Engineering review only. This candidate has three open connections. Do not use it for fabrication.
+KiCad 10.0.8 reported zero open connections, zero DRC errors, zero schematic parity issues, and zero ERC violations. DRC records 69 warnings. The previously open R20.1 (+3V3), J8.4 to U1.82 (GPS_TX), and J5.2 to U1.24 (UART2_TX) are connected. R20 moved to (1.50, 13.80) mm to reconnect its pull-up while maintaining the board outline and pad assignments.
 
-Y1, C28 and C29 are now on F.Cu with U1. The copper paths are 5.64 mm (OSC_IN to Y1), 5.71 mm (OSC_OUT to Y1), 7.44 mm (OSC_IN to C28), and 7.51 mm (OSC_OUT to C29). All four paths contain zero vias. Previously OSC_OUT to C29 was 21.53 mm with three vias.
+The STM32 crystal and load capacitors remain on F.Cu. OSC_IN to Y1 is 5.64 mm, OSC_OUT to Y1 is 5.71 mm, OSC_IN to C28 is 7.44 mm, and OSC_OUT to C29 is 7.51 mm. These routes have zero vias. The USB pair, RF antenna and crystal routes, and buck switch and bootstrap routes retain their prior track and via geometry.
 
-KiCad DRC found zero geometric errors, 65 warnings, zero schematic parity issues, and three opens. The opens are R20.1 (+3V3), J8.4 to U1.82 (GPS_TX), and J5.2 to U1.24 (UART2_TX). ERC found zero violations. Footprint identities and pad assignments were preserved. To create room, C7, C21, J5, J8, R3, R4, R6, R20, TP1 and TP2 moved in addition to the HSE parts. J5 moved to the back. Track and via geometry for USB D+/D-, RF_ANT, both RF crystal signals, BUCK_SW and BUCK_BST matched the starting PCB. USB and RF production impedance remain unverified.
+## Fabrication status
+
+The UART2_TX through via at (8.625, 13.800) mm, in KiCad board coordinates, is inside the rear J5.2 solder pad. Specify epoxy fill and copper cap for this via and verify it in the fabricator's CAM review. An outside-pad routing trial did not close. USB and RF production impedance, oscillator hardware validation and buck bench validation remain open.
+
+[Fabricator via-in-pad guidance](https://jlcpcb.com/help/article/pcb-via-covering)
 
 ## Crystal selection
 
