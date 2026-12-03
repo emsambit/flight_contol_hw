@@ -152,8 +152,8 @@
         "min_silk_clearance": 0.0,
         "min_text_height": 0.8,
         "min_text_thickness": 0.08,
-        "min_through_hole_diameter": 0.3,
-        "min_track_width": 0.2,
+        "min_through_hole_diameter": 0.25,
+        "min_track_width": 0.16,
         "min_via_annular_width": 0.1,
         "min_via_diameter": 0.5,
         "solder_mask_to_copper_clearance": 0.0,
@@ -274,7 +274,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.2,
+        "clearance": 0.16,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -285,10 +285,67 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
+        "track_width": 0.16,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power branch",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.32,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Battery and servo",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Route first",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.16,
+        "tuning_profile": "",
+        "via_diameter": 0.5,
+        "via_drill": 0.25,
         "wire_width": 6
       }
     ],
@@ -297,7 +354,76 @@
     },
     "net_colors": {},
     "netclass_assignments": {},
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Power branch",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "+5V"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "BB_L1"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "BB_L2"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "BUCK_SW"
+      },
+      {
+        "netclass": "Battery and servo",
+        "pattern": "VBAT_IN"
+      },
+      {
+        "netclass": "Battery and servo",
+        "pattern": "SERVO_V"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "I2C1_SCL"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "I2C1_SDA"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "USB_VBUS"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "CC1"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "CC2"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "BARO_CSB"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "BARO_INT"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "SWCLK"
+      },
+      {
+        "netclass": "Route first",
+        "pattern": "SWO"
+      }
+    ]
   },
   "pcbnew": {
     "last_paths": {
@@ -316,8 +442,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "FC01-RevC.kicad_sch",
-        "name": "FC01-RevC",
+        "filename": "FC01-RevA.kicad_sch",
+        "name": "FC01-RevA",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]

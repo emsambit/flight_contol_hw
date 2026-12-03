@@ -24,7 +24,7 @@ def mcu_pins():
 # function -> (expected STM32 pin, expected net). The generator stops if the schematic disagrees.
 EXPECT = {
     "MOTOR1": ("PE9", "M1"), "MOTOR2": ("PE11", "M2"), "MOTOR3": ("PE13", "M3"), "MOTOR4": ("PE14", "M4"),
-    "MOTOR5": ("PD12", "M5"), "MOTOR6": ("PD13", "M6"), "MOTOR7": ("PD14", "M7"), "MOTOR8": ("PD15", "M8"),
+    "MOTOR5": ("PD12", "M5"), "MOTOR6": ("PD13", "M6"), "MOTOR7": ("PD14", "M7"), "MOTOR8": ("PA15", "M8"),
     "GYRO_CS": ("PB12", "IMU_CS"), "GYRO_SCK": ("PB13", "IMU_SCK"), "GYRO_MISO": ("PB14", "IMU_MISO"), "GYRO_MOSI": ("PB15", "IMU_MOSI"),
     "GYRO_EXTI": ("PC4", "IMU_INT"),
     "FLASH_CS": ("PA4", "FLASH_CS"), "FLASH_SCK": ("PA5", "FLASH_SCK"), "FLASH_MISO": ("PA6", "FLASH_MISO"), "FLASH_MOSI": ("PA7", "FLASH_MOSI"),
@@ -137,7 +137,7 @@ def main():
 #define USB_DETECT_PIN      {P['USB_DETECT']}         // VBUS via 15k/22k divider
 
 // ---- timers / DMA (H7 DMAMUX: one stream per motor) ----------------------------------------
-// M1-M4 on TIM1 (ESC group, DShot / bidirectional DShot), M5-M8 on TIM4 (servo group, own PWM rate)
+// M1-M4 on TIM1, M5-M7 on TIM4, M8 on TIM2 (independent tail PWM in Rotorflight)
 #define TIMER_PIN_MAPPING \\
 {tim}
 
@@ -167,7 +167,7 @@ def main():
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
 #define DEFAULT_VOLTAGE_METER_SCALE   30     // (20k + 10k) / 10k = 3 -> scale 30
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
-#define DEFAULT_CURRENT_METER_SCALE   256    // VERIFY: = ESC current-sensor mV/A x 0.641 (R5 5.6k / R6 10k divider). 256 = 400 mV/A ESC
+#define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 
 #define DEFAULT_DSHOT_BURST           DSHOT_DMAR_ON
 #define ESC_SENSOR_UART               SERIAL_PORT_UART7

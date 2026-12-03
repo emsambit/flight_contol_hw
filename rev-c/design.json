@@ -12,28 +12,28 @@
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
+   "1": "BB_VAUX",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C11": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
    "1": "BUCK_BST",
    "2": "BUCK_SW"
   },
   "value": "100 nF"
  },
- "C11": {
+ "C12": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61E106KA73L",
   "pins": {
-   "1": "REG3V3_IN",
+   "1": "+5V",
    "2": "GND"
   },
   "value": "10 uF 25 V"
- },
- "C12": {
-  "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61A226ME44L",
-  "pins": {
-   "1": "+3V3",
-   "2": "GND"
-  },
-  "value": "22 uF 10 V"
  },
  "C13": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
@@ -45,13 +45,13 @@
   "value": "22 uF 10 V"
  },
  "C14": {
-  "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61C226ME15L",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "GRM21BR61A226ME44L",
   "pins": {
-   "1": "SERVO_V",
+   "1": "+3V3",
    "2": "GND"
   },
-  "value": "22 uF 16 V"
+  "value": "22 uF 10 V"
  },
  "C15": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
@@ -63,13 +63,13 @@
   "value": "22 uF 16 V"
  },
  "C16": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R71C104KA88D",
+  "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "mpn": "GRM31CR61C226ME15L",
   "pins": {
-   "1": "+3V3",
+   "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "22 uF 16 V"
  },
  "C17": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -117,6 +117,15 @@
   "value": "100 nF"
  },
  "C21": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C22": {
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "mpn": "GRM188R61A106KE69D",
   "pins": {
@@ -124,15 +133,6 @@
    "2": "GND"
   },
   "value": "10 uF 10 V"
- },
- "C22": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R61A225KE95D",
-  "pins": {
-   "1": "VCORE",
-   "2": "GND"
-  },
-  "value": "2.2 uF"
  },
  "C23": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -145,6 +145,15 @@
  },
  "C24": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R61A225KE95D",
+  "pins": {
+   "1": "VCORE",
+   "2": "GND"
+  },
+  "value": "2.2 uF"
+ },
+ "C25": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "VDDA",
@@ -152,7 +161,7 @@
   },
   "value": "100 nF"
  },
- "C25": {
+ "C26": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
@@ -161,7 +170,7 @@
   },
   "value": "1 uF"
  },
- "C26": {
+ "C27": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
@@ -170,7 +179,7 @@
   },
   "value": "100 nF"
  },
- "C27": {
+ "C28": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H120JA01D",
   "pins": {
@@ -179,7 +188,7 @@
   },
   "value": "12 pF"
  },
- "C28": {
+ "C29": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H120JA01D",
   "pins": {
@@ -187,15 +196,6 @@
    "2": "GND"
   },
   "value": "12 pF"
- },
- "C29": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R71C104KA88D",
-  "pins": {
-   "1": "+3V3",
-   "2": "GND"
-  },
-  "value": "100 nF"
  },
  "C3": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -208,6 +208,15 @@
  },
  "C30": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C31": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R61A225KE95D",
   "pins": {
    "1": "+3V3",
@@ -215,7 +224,7 @@
   },
   "value": "2.2 uF"
  },
- "C31": {
+ "C32": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R71H103KA88D",
   "pins": {
@@ -224,7 +233,7 @@
   },
   "value": "10 nF"
  },
- "C32": {
+ "C33": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
@@ -233,7 +242,7 @@
   },
   "value": "22 uF 10 V"
  },
- "C33": {
+ "C34": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
@@ -241,15 +250,6 @@
    "2": "GND"
   },
   "value": "1 uF"
- },
- "C34": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R71C104KA88D",
-  "pins": {
-   "1": "+3V3",
-   "2": "GND"
-  },
-  "value": "100 nF"
  },
  "C35": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -297,13 +297,13 @@
   "value": "100 nF"
  },
  "C4": {
-  "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61E106KA73L",
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
   "pins": {
-   "1": "VBAT",
+   "1": "+3V3",
    "2": "GND"
   },
-  "value": "10 uF 25 V"
+  "value": "100 nF"
  },
  "C40": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -315,6 +315,15 @@
   "value": "100 nF"
  },
  "C41": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "+3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C42": {
   "fp": "Capacitor_SMD:C_0603_1608Metric",
   "mpn": "GRM188R61A106KE69D",
   "pins": {
@@ -323,7 +332,7 @@
   },
   "value": "10 uF 10 V"
  },
- "C42": {
+ "C43": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
@@ -331,15 +340,6 @@
    "2": "GND"
   },
   "value": "1 uF"
- },
- "C43": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R71C104KA88D",
-  "pins": {
-   "1": "RF_3V3",
-   "2": "GND"
-  },
-  "value": "100 nF"
  },
  "C44": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -370,6 +370,15 @@
  },
  "C47": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "RF_3V3",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C48": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM155R61A104KA01D",
   "pins": {
    "1": "RF_DCOUPL",
@@ -377,20 +386,11 @@
   },
   "value": "100 nF"
  },
- "C48": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H270JA01D",
-  "pins": {
-   "1": "RF_XQ1",
-   "2": "GND"
-  },
-  "value": "27 pF"
- },
  "C49": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H270JA01D",
   "pins": {
-   "1": "RF_XQ2",
+   "1": "RF_XQ1",
    "2": "GND"
   },
   "value": "27 pF"
@@ -406,6 +406,15 @@
  },
  "C50": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H270JA01D",
+  "pins": {
+   "1": "RF_XQ2",
+   "2": "GND"
+  },
+  "value": "27 pF"
+ },
+ "C51": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H101JA01D",
   "pins": {
    "1": "RF_P",
@@ -413,7 +422,7 @@
   },
   "value": "100 pF"
  },
- "C51": {
+ "C52": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H1R0CA01D",
   "pins": {
@@ -422,7 +431,7 @@
   },
   "value": "1.0 pF"
  },
- "C52": {
+ "C53": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H101JA01D",
   "pins": {
@@ -431,7 +440,7 @@
   },
   "value": "100 pF"
  },
- "C53": {
+ "C54": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H1R0CA01D",
   "pins": {
@@ -440,7 +449,7 @@
   },
   "value": "1.0 pF"
  },
- "C54": {
+ "C55": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H1R8CA01D",
   "pins": {
@@ -449,7 +458,7 @@
   },
   "value": "1.8 pF"
  },
- "C55": {
+ "C56": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
   "mpn": "GRM1555C1H1R5CA01D",
   "pins": {
@@ -460,12 +469,12 @@
  },
  "C6": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61A226ME44L",
+  "mpn": "GRM21BR61E106KA73L",
   "pins": {
-   "1": "+5V",
+   "1": "VBAT",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "10 uF 25 V"
  },
  "C7": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
@@ -486,13 +495,13 @@
   "value": "22 uF 10 V"
  },
  "C9": {
-  "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM155R71C104KA88D",
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "GRM21BR61A226ME44L",
   "pins": {
-   "1": "BB_VAUX",
+   "1": "+5V",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "22 uF 10 V"
  },
  "D1": {
   "fp": "Diode_SMD:D_SOD-123F",
@@ -502,15 +511,6 @@
    "2": "GND"
   },
   "value": "SMF9.0CA"
- },
- "D2": {
-  "fp": "Diode_SMD:D_SOD-323",
-  "mpn": "B5819WS",
-  "pins": {
-   "1": "REG3V3_IN",
-   "2": "USB_VBUS"
-  },
-  "value": "B5819WS"
  },
  "D3": {
   "fp": "LED_SMD:LED_0603_1608Metric",
@@ -557,21 +557,12 @@
   },
   "value": "BZT52C10S"
  },
- "D8": {
-  "fp": "Diode_SMD:D_SOD-323",
-  "mpn": "B5819WS",
-  "pins": {
-   "1": "REG3V3_IN",
-   "2": "+5V"
-  },
-  "value": "B5819WS"
- },
  "D9": {
   "fp": "Diode_SMD:D_SOD-323",
   "mpn": "BAT54WS",
   "pins": {
-   "1": "+3V3",
-   "2": "CUR_SENSE"
+   "1": "CUR_DIV",
+   "2": "GND"
   },
   "value": "BAT54WS"
  },
@@ -612,8 +603,8 @@
   "value": "M1-M4"
  },
  "J11": {
-  "fp": "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm",
-  "mpn": "",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M5",
    "2": "SERVO_V",
@@ -622,8 +613,8 @@
   "value": "OUT 5"
  },
  "J12": {
-  "fp": "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm",
-  "mpn": "",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M6",
    "2": "SERVO_V",
@@ -632,8 +623,8 @@
   "value": "OUT 6"
  },
  "J13": {
-  "fp": "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm",
-  "mpn": "",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M7",
    "2": "SERVO_V",
@@ -642,14 +633,14 @@
   "value": "OUT 7"
  },
  "J14": {
-  "fp": "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm",
-  "mpn": "",
+  "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M8",
    "2": "SERVO_V",
    "3": "GND"
   },
-  "value": "OUT 8"
+  "value": "OUT 8 / TAIL"
  },
  "J15": {
   "fp": "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm",
@@ -859,6 +850,15 @@
  },
  "R10": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-0710KL",
+  "pins": {
+   "1": "BOOT0",
+   "2": "GND"
+  },
+  "value": "10 k"
+ },
+ "R11": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-071KL",
   "pins": {
    "1": "+3V3",
@@ -866,7 +866,7 @@
   },
   "value": "1 k"
  },
- "R11": {
+ "R12": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-071KL",
   "pins": {
@@ -875,7 +875,7 @@
   },
   "value": "1 k"
  },
- "R12": {
+ "R13": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-075K1L",
   "pins": {
@@ -884,7 +884,7 @@
   },
   "value": "5.1 k 1%"
  },
- "R13": {
+ "R14": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-075K1L",
   "pins": {
@@ -893,7 +893,7 @@
   },
   "value": "5.1 k 1%"
  },
- "R14": {
+ "R15": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0715KL",
   "pins": {
@@ -902,7 +902,7 @@
   },
   "value": "15 k 1%"
  },
- "R15": {
+ "R16": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0722KL",
   "pins": {
@@ -911,7 +911,7 @@
   },
   "value": "22 k 1%"
  },
- "R16": {
+ "R17": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
@@ -920,7 +920,7 @@
   },
   "value": "10 k"
  },
- "R17": {
+ "R18": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
@@ -929,21 +929,12 @@
   },
   "value": "10 k"
  },
- "R18": {
-  "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-074K7L",
-  "pins": {
-   "1": "+3V3",
-   "2": "I2C1_SCL"
-  },
-  "value": "4.7 k"
- },
  "R19": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "+3V3",
-   "2": "I2C1_SDA"
+   "2": "I2C1_SCL"
   },
   "value": "4.7 k"
  },
@@ -958,6 +949,15 @@
  },
  "R20": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-074K7L",
+  "pins": {
+   "1": "+3V3",
+   "2": "I2C1_SDA"
+  },
+  "value": "4.7 k"
+ },
+ "R21": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
@@ -965,7 +965,7 @@
   },
   "value": "10 k"
  },
- "R21": {
+ "R22": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0722RL",
   "pins": {
@@ -974,7 +974,7 @@
   },
   "value": "22 R"
  },
- "R22": {
+ "R23": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -983,7 +983,7 @@
   },
   "value": "47 k"
  },
- "R23": {
+ "R24": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -992,7 +992,7 @@
   },
   "value": "47 k"
  },
- "R24": {
+ "R25": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -1001,7 +1001,7 @@
   },
   "value": "47 k"
  },
- "R25": {
+ "R26": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -1010,7 +1010,7 @@
   },
   "value": "47 k"
  },
- "R26": {
+ "R27": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -1019,7 +1019,7 @@
   },
   "value": "47 k"
  },
- "R27": {
+ "R28": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0747KL",
   "pins": {
@@ -1028,21 +1028,12 @@
   },
   "value": "47 k"
  },
- "R28": {
-  "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-072K2L",
-  "pins": {
-   "1": "+3V3",
-   "2": "I2C2_SCL"
-  },
-  "value": "2.2 k"
- },
  "R29": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-072K2L",
   "pins": {
    "1": "+3V3",
-   "2": "I2C2_SDA"
+   "2": "I2C2_SCL"
   },
   "value": "2.2 k"
  },
@@ -1057,18 +1048,18 @@
  },
  "R30": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-07100KL",
+  "mpn": "RC0402FR-072K2L",
   "pins": {
-   "1": "M5",
-   "2": "GND"
+   "1": "+3V3",
+   "2": "I2C2_SDA"
   },
-  "value": "100 k"
+  "value": "2.2 k"
  },
  "R31": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-07100KL",
   "pins": {
-   "1": "M6",
+   "1": "M5",
    "2": "GND"
   },
   "value": "100 k"
@@ -1077,7 +1068,7 @@
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-07100KL",
   "pins": {
-   "1": "M7",
+   "1": "M6",
    "2": "GND"
   },
   "value": "100 k"
@@ -1086,12 +1077,21 @@
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-07100KL",
   "pins": {
-   "1": "M8",
+   "1": "M7",
    "2": "GND"
   },
   "value": "100 k"
  },
  "R34": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-07100KL",
+  "pins": {
+   "1": "M8",
+   "2": "GND"
+  },
+  "value": "100 k"
+ },
+ "R35": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-07100RL",
   "pins": {
@@ -1100,7 +1100,7 @@
   },
   "value": "100 R"
  },
- "R35": {
+ "R36": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-07100KL",
   "pins": {
@@ -1109,7 +1109,7 @@
   },
   "value": "100 k"
  },
- "R36": {
+ "R37": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "BLM15PX121SN1D",
   "pins": {
@@ -1118,7 +1118,7 @@
   },
   "value": "Ferrite 120R@100MHz"
  },
- "R37": {
+ "R38": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0756KL",
   "pins": {
@@ -1127,7 +1127,7 @@
   },
   "value": "56 k 1%"
  },
- "R38": {
+ "R39": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
@@ -1147,14 +1147,23 @@
  },
  "R5": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-075K6L",
+  "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "ESC_CUR",
-   "2": "CUR_SENSE"
+   "2": "CUR_DIV"
   },
-  "value": "5.6 k 1%"
+  "value": "4.7 k 1%"
  },
  "R6": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-0710KL",
+  "pins": {
+   "1": "CUR_DIV",
+   "2": "GND"
+  },
+  "value": "10 k 1%"
+ },
+ "R7": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
@@ -1163,7 +1172,7 @@
   },
   "value": "10 k 1%"
  },
- "R7": {
+ "R8": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "BLM15PX121SN1D",
   "pins": {
@@ -1172,21 +1181,12 @@
   },
   "value": "Ferrite 120R@100MHz"
  },
- "R8": {
+ "R9": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "NRST"
-  },
-  "value": "10 k"
- },
- "R9": {
-  "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-0710KL",
-  "pins": {
-   "1": "BOOT0",
-   "2": "GND"
   },
   "value": "10 k"
  },
@@ -1294,7 +1294,7 @@
    "6": "+3V3",
    "60": "M6",
    "61": "M7",
-   "62": "M8",
+   "62": null,
    "63": "RC_TX",
    "64": "RC_RX",
    "65": "SD_D0",
@@ -1310,7 +1310,7 @@
    "74": "GND",
    "75": "+3V3",
    "76": "SWCLK",
-   "77": null,
+   "77": "M8",
    "78": "SD_D2",
    "79": "SD_D3",
    "8": null,
@@ -1384,6 +1384,19 @@
   },
   "value": "CC2500RGPR"
  },
+ "U12": {
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "mpn": "TS5A3160DBVR",
+  "pins": {
+   "1": null,
+   "2": "GND",
+   "3": "CUR_DIV",
+   "4": "CUR_SENSE",
+   "5": "+3V3",
+   "6": "GND"
+  },
+  "value": "TS5A3160DBVR"
+ },
  "U2": {
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
   "mpn": "USBLC6-2SC6",
@@ -1402,8 +1415,8 @@
   "mpn": "AP63203WU-7",
   "pins": {
    "1": "+3V3",
-   "2": "REG3V3_IN",
-   "3": "REG3V3_IN",
+   "2": "+5V",
+   "3": "+5V",
    "4": "GND",
    "5": "BUCK_SW",
    "6": "BUCK_BST"

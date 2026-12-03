@@ -44,7 +44,7 @@
 #define MOTOR5_PIN          PD12
 #define MOTOR6_PIN          PD13
 #define MOTOR7_PIN          PD14
-#define MOTOR8_PIN          PD15
+#define MOTOR8_PIN          PA15
 #define LED0_PIN            PA0
 
 #define UART2_TX_PIN        PA2     // debug UART pads J5
@@ -91,7 +91,7 @@
 #define USB_DETECT_PIN      PA9         // VBUS via 15k/22k divider
 
 // ---- timers / DMA (H7 DMAMUX: one stream per motor) ----------------------------------------
-// M1-M4 on TIM1 (ESC group, DShot / bidirectional DShot), M5-M8 on TIM4 (servo group, own PWM rate)
+// M1-M4 on TIM1, M5-M7 on TIM4, M8 on TIM2 (independent tail PWM in Rotorflight)
 #define TIMER_PIN_MAPPING \
     TIMER_PIN_MAP( 0, PE9 , 1, 0) \
     TIMER_PIN_MAP( 1, PE11, 1, 1) \
@@ -100,7 +100,7 @@
     TIMER_PIN_MAP( 4, PD12, 1, 4) \
     TIMER_PIN_MAP( 5, PD13, 1, 5) \
     TIMER_PIN_MAP( 6, PD14, 1, 6) \
-    TIMER_PIN_MAP( 7, PD15, 1, 7)
+    TIMER_PIN_MAP( 7, PA15, 1, 7)
 
 #define ADC1_DMA_OPT        8
 
@@ -128,7 +128,7 @@
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
 #define DEFAULT_VOLTAGE_METER_SCALE   30     // (20k + 10k) / 10k = 3 -> scale 30
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
-#define DEFAULT_CURRENT_METER_SCALE   256    // VERIFY: = ESC current-sensor mV/A x 0.641 (R5 5.6k / R6 10k divider). 256 = 400 mV/A ESC
+#define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 
 #define DEFAULT_DSHOT_BURST           DSHOT_DMAR_ON
 #define ESC_SENSOR_UART               SERIAL_PORT_UART7

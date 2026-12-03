@@ -74,6 +74,30 @@ def rename_symbol(b, old, new):
     b = b.replace('(symbol "%s"' % old, '(symbol "%s"' % new, 1)
     return re.sub(r'\(symbol "%s_(\d+)_(\d+)"' % re.escape(old), lambda m: '(symbol "%s_%s_%s"' % (new, m.group(1), m.group(2)), b)
 def flat_symbol(local):
+    if local == "TS5A3160DBV":
+        # Single unit with visible power pins. DBV pinout from TI SCDS216E.
+        rows = (
+            (1, "NO", "passive", -10.16, 2.54, 0),
+            (2, "GND", "power_in", 10.16, -2.54, 180),
+            (3, "NC", "passive", -10.16, 0, 0),
+            (4, "COM", "passive", 10.16, 0, 180),
+            (5, "V+", "power_in", 10.16, 2.54, 180),
+            (6, "IN", "input", -10.16, -2.54, 0),
+        )
+        effects = '(effects (font (size 1.27 1.27)))'
+        pins = "\n".join(
+            f'(pin {kind} line (at {x} {y} {angle}) (length 2.54) '
+            f'(name "{name}" {effects}) (number "{number}" {effects}))'
+            for number, name, kind, x, y, angle in rows
+        )
+        return (
+            f'(symbol "{local}" (in_bom yes) (on_board yes) '
+            f'(property "Reference" "U" (at 0 7.62 0) {effects}) '
+            f'(property "Value" "{local}" (at 0 -7.62 0) {effects}) '
+            f'(symbol "{local}_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) '
+            f'(stroke (width 0.254) (type default)) (fill (type background)))) '
+            f'(symbol "{local}_1_1" {pins}))'
+        )
     src, name = SYMS[local]
     txt = libtext(src); b = find_symbol(txt, name)
     ext = re.search(r'\(extends "([^"]+)"\)', b)
@@ -100,6 +124,7 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "FC01_Parts": [("MMC5983MA_LGA16", "revb"), ("BMP390_LGA-10_2x2mm", "revb"), ("TMP117_DRV_NoExposedPadPaste", "revb")],
     "Package_SO": [("SOIC-8_5.3x5.3mm_P1.27mm", "revb")],
     "Package_TO_SOT_SMD": [("SOT-23-6", "revb"), ("SOT-23", "stock")],
+    "Connector_PinHeader_2.54mm": [("PinHeader_1x03_P2.54mm_Vertical", "stock")],
     "Connector_USB": [("USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", "revb")],
     "LED_SMD": [("LED_0603_1608Metric", "revb")],
     "Inductor_SMD": [("L_Coilcraft_XAL4020-XXX", "revb"), ("L_Coilcraft_XxL4020", "stock"), ("L_0402_1005Metric", "stock")],
@@ -189,11 +214,16 @@ def design():
     cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RC0603FR-070R47L", "power")
     res("VBAT", "VBAT_SENSE", "20 k 1%", "R0402", "RC0402FR-0720KL", "power"); res("VBAT_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("VBAT_SENSE", G, *C100N, "power")
-    # ESC current sense (review 2026-12-03): 5.6 k / 10 k divider (x0.641) so a 0-5 V ESC output stays <= 3.21 V, plus a Schottky
-    # clamp to 3V3 for faults and for an ESC that drives the line while the FC is unpowered (5.6 k limits that current).
-    res("ESC_CUR", "CUR_SENSE", "5.6 k 1%", "R0402", "RC0402FR-075K6L", "power"); res("CUR_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
+    # Divide the specified 0-5 V ESC signal before the powered-off-protected switch.
+    res("ESC_CUR", "CUR_DIV", "4.7 k 1%", "R0402", "RC0402FR-074K7L", "power")
+    res("CUR_DIV", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("CUR_SENSE", G, *C10N, "power")
-    part("D9", "D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "BAT54WS", {"1": "+3V3", "2": "CUR_SENSE"}, "power")
+    # IN low selects NC -> COM while powered. The ADC pull-down discharges C3 when isolated.
+    part("U12", "TS5A3160DBV", "TS5A3160DBVR", "Package_TO_SOT_SMD:SOT-23-6", "TS5A3160DBVR",
+         {"1": None, "2": G, "3": "CUR_DIV", "4": "CUR_SENSE", "5": "+3V3", "6": G}, "power")
+    res("CUR_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
+    cap("+3V3", G, *C100N, "power")
+    part("D9", "D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "BAT54WS", {"1": "CUR_DIV", "2": G}, "power")
     # ---- 5 V buck-boost (TPS63061, fixed 5 V: FB to VOUT), forced PWM
     part("U10", "TPS63061", "TPS63061DSCR", "Package_SON:Texas_S-PWSON-N10", "TPS63061DSCR",
          {"1": "BB_L1", "2": "VBAT", "3": "VBAT", "4": "VBAT", "5": None, "6": "BB_VAUX", "7": G, "8": "+5V", "9": "+5V", "10": "BB_L2", "11": G}, "5v")
@@ -201,18 +231,15 @@ def design():
     for _ in range(2): cap("VBAT", G, *C10U_25, "5v")
     for _ in range(3): cap("+5V", G, *C22U_10, "5v")
     cap("BB_VAUX", G, *C100N, "5v")
-    # USB power (review 2026-12-03): USB feeds ONLY the 3.3 V regulator input (diode-OR node REG3V3_IN), never +5V:
-    # no back-feed into U10's output, USB sees only C11 (10 uF) at attach, and the receiver/GPS/VTX ports stay unpowered on USB.
-    part("D2", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "USB_VBUS"}, "5v")
-    part("D8", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "+5V"}, "5v")
+    # USB-C is self-powered. VBUS is used for detection and the USB ESD array only.
     # ---- 3.3 V buck (AP63203 from 5 V, as Rev B)
     part("U3", "AP63203WU-7", "AP63203WU-7", "Package_TO_SOT_SMD:SOT-23-6", "AP63203WU-7",
-         {"1": "+3V3", "2": "REG3V3_IN", "3": "REG3V3_IN", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
+         {"1": "+3V3", "2": "+5V", "3": "+5V", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
     cap("BUCK_BST", "BUCK_SW", *C100N, "3v3")
     part("L2", "L", "3.9 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-392MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # AP63203 DS41326 Table 2: 3.3 V -> 3.9 uH
-    cap("REG3V3_IN", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
+    cap("+5V", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
     # ---- servo power (review 2026-12-03): own heavy path from the battery entry, NOT through Q1, JP1 or the JST-SH harness,
-    # so a servo stall cannot drop the flight electronics' supply. J17 = BAT+ (raw battery, same node as J3) / SERVO+ / GND.
+    # to keep direct servo load current out of the flight regulator input path. J17 = BAT+ (raw battery, same node as J3) / SERVO+ / GND.
     # Ships unlinked (servos unpowered): link BAT+ -> SERVO+ with a short wire for HV servos on the battery, or feed an
     # external servo BEC into SERVO+ / GND. Never 2S on standard (4.8-6 V) servos. The +5 V servo option is removed.
     part("J17", "Conn_01x03", "SERVO PWR: BAT+ SERVO+ GND", "FC01C_Pads:SolderPads_1x03_P3.0mm_2.2x3.0mm", "",
@@ -226,7 +253,7 @@ def design():
            "PB12": "IMU_CS", "PB13": "IMU_SCK", "PB14": "IMU_MISO", "PB15": "IMU_MOSI", "PC4": "IMU_INT",
            "PC0": "VBAT_SENSE", "PC1": "CUR_SENSE", "PC6": "RC_TX", "PC7": "RC_RX",
            "PC8": "SD_D0", "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CLK", "PD2": "SD_CMD", "PD3": "SD_DETECT",
-           "PD0": "GPS_RX", "PD1": "GPS_TX", "PD11": "BUZZER", "PD12": "M5", "PD13": "M6", "PD14": "M7", "PD15": "M8",
+           "PD0": "GPS_RX", "PD1": "GPS_TX", "PD11": "BUZZER", "PD12": "M5", "PD13": "M6", "PD14": "M7", "PA15": "M8",
            "PE0": "UART8_RX", "PE1": "UART8_TX", "PE7": "ESC_TLM", "PE9": "M1", "PE11": "M2", "PE13": "M3", "PE14": "M4",
            "PE10": "MAG_INT", "PE12": "BARO_INT", "PH0": "HSE_IN", "PH1": "HSE_OUT",
            # CC2500 SPI receiver on SPI4 (AF5: PE2 SCK, PE5 MISO, PE6 MOSI; PE4 CS as GPIO), GDO0 -> PE3 (EXTI), GDO2 -> PE15
@@ -300,7 +327,7 @@ def design():
     # ---- outputs: M1-M4 pads (also on the ESC connector), M5-M8 servo pads (SIG, SERVO_V, GND)
     part("J10", "Conn_01x05", "M1-M4", "FC01C_Pads:SolderPads_1x05_P1.5mm_1.0x1.8mm", "", {"1": "M1", "2": "M2", "3": "M3", "4": "M4", "5": G}, "outputs")
     for i, n in enumerate(("M5", "M6", "M7", "M8")):
-        part(f"J{11 + i}", "Conn_01x03", f"OUT {n[1]}", "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm", "", {"1": n, "2": "SERVO_V", "3": G}, "outputs")
+        part(f"J{11 + i}", "Conn_01x03", "OUT 8 / TAIL" if n == "M8" else f"OUT {n[1]}", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "TSW-103-07-L-S", {"1": n, "2": "SERVO_V", "3": G}, "outputs")
         res(n, G, "100 k", "R0402", "RC0402FR-07100KL", "outputs")   # servo signal held low while the MCU is in reset (no twitch)
     # ---- buzzer (low-side N-FET, flyback diode)
     part("J15", "Conn_01x02", "BUZZER", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
@@ -338,7 +365,7 @@ def design():
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
     # ---- power flags (ERC: nets fed only by passive/power_in pins)
-    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3", "REG3V3_IN")):   # VCORE is driven by the MCU VCAP pins
+    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3")):   # VCORE is driven by the MCU VCAP pins
         part(f"#FLG0{i + 1}", "PWR_FLAG", "PWR_FLAG", "", "", {"1": n}, "flags")
 
 # ----------------------------------------------------------------------------------------------- schematic writer

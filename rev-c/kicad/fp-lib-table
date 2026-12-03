@@ -5,6 +5,7 @@
   (lib (name "Connector_Card") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_Card.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Connector_Coaxial") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_Coaxial.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Connector_JST") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_JST.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
+  (lib (name "Connector_PinHeader_2.54mm") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_PinHeader_2.54mm.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Connector_USB") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_USB.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Crystal") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Crystal.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Diode_SMD") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Diode_SMD.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
