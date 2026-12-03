@@ -57,9 +57,9 @@ Some define names change between Betaflight releases. If the build reports an un
    - *On-board CC2500:* Receiver tab → **SPI Rx**, provider **FRSKY_X** (or D/SFHSS/Redpine to match your transmitter). Bind with `bind_rx` in the CLI, with the transmitter in bind mode. The 2.4 GHz antenna goes on u.FL J16.
    - *ELRS/CRSF receiver on J7:* Ports tab → UART6 **Serial Rx**; Receiver tab → **Serial**, **CRSF**.
 3. **Motors (quad):** Motors tab → DShot300/600, and turn on **bidirectional DShot** for RPM filtering. The 4-in-1 ESC connects to J2 (VBAT, GND, current, telemetry, M1–M4). **Check your ESC harness pinout against J2 before connecting.** Then use the Configurator's motor-reordering tool to match your frame.
-4. **Battery:** VBAT scale 30 should read correctly. Calibrate it with a multimeter. Set the current scale from your ESC's datasheet.
+4. **Battery:** VBAT scale 30 should read correctly. Calibrate it with a multimeter. Current scale = your ESC's current-sensor mV/A × 0.641 (the on-board 5.6 k / 10 k divider).
 5. **Props off** for all tests until the motor direction and order are confirmed.
 
 ## Helicopter use
 
-Betaflight is a multirotor firmware; it has no helicopter swashplate mixer. For the sub-250 g helicopter use **ArduPilot (TradHeli)**: the same pin map applies, written as an ArduPilot `hwdef.dat`. Use M5–M8 (TIM4) for the swashplate servos and M1 for the main ESC, so the servo timer can run at servo frame rates independently of the ESC timer.
+Betaflight is a multirotor firmware; it has no helicopter swashplate mixer. For the sub-250 g helicopter use **Rotorflight** (a helicopter-specific Betaflight fork; the same pin map applies) or ArduPilot TradHeli. Use M5–M8 (TIM4) for the swashplate servos and M1 for the main ESC, so the servo timer can run at servo frame rates independently of the ESC timer.

@@ -81,7 +81,7 @@
 #define SDCARD_DETECT_PIN   PD3
 
 #define ADC_VBAT_PIN        PC0         // 20k/10k divider
-#define ADC_CURR_PIN        PC1         // ESC current-sense output (J2 pin 3)
+#define ADC_CURR_PIN        PC1         // ESC current-sense output (J2 pin 3) via 5.6k/10k divider + clamp
 
 #define FLASH_CS_PIN        PA4
 #define GYRO_1_CS_PIN       PB12
@@ -128,7 +128,7 @@
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
 #define DEFAULT_VOLTAGE_METER_SCALE   30     // (20k + 10k) / 10k = 3 -> scale 30
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
-#define DEFAULT_CURRENT_METER_SCALE   400    // VERIFY: set from your ESC's current-sensor output (mV/A)
+#define DEFAULT_CURRENT_METER_SCALE   256    // VERIFY: = ESC current-sensor mV/A x 0.641 (R5 5.6k / R6 10k divider). 256 = 400 mV/A ESC
 
 #define DEFAULT_DSHOT_BURST           DSHOT_DMAR_ON
 #define ESC_SENSOR_UART               SERIAL_PORT_UART7
