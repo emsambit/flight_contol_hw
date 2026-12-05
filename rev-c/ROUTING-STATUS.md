@@ -1,20 +1,22 @@
 # Rev C routing verification
 
-KiCad 10.0.8 reported zero open connections, zero DRC errors, zero schematic parity issues, and zero ERC violations. DRC records 69 warnings. The previously open R20.1 (+3V3), J8.4 to U1.82 (GPS_TX), and J5.2 to U1.24 (UART2_TX) are connected. R20 moved to (1.50, 13.80) mm to reconnect its pull-up while maintaining the board outline and pad assignments.
+**Fabrication hold.** KiCad 10 reports 0 DRC errors, 0 opens, 0 schematic parity issues, and 0 ERC violations. There are still **45 dangling-track warnings** and **33 unresolved SMD-pad/via intersection records** (27 with drill overlap). Counts refer to pad/via pairs. A single drill can intersect multiple lands. The zero-warning and zero-unintended-intersection gates remain open.
 
-The STM32 crystal and load capacitors remain on F.Cu. OSC_IN to Y1 is 5.64 mm, OSC_OUT to Y1 is 5.71 mm, OSC_IN to C28 is 7.44 mm, and OSC_OUT to C29 is 7.51 mm. These routes have zero vias. The USB pair, RF antenna and crystal routes, and buck switch and bootstrap routes retain their prior track and via geometry.
+## Ground returns and controlled impedance
 
-## Fabrication status
+- **U10.11 and U11.21.** The main U10 exposed pad contains two unique 0.20 mm through drills. The extractor counts duplicate numbered copper lands separately. U11 contains four unique 0.20 mm through drills. These are GND vias spanning F.Cu to B.Cu. Verify the individual tied plane layers and paste apertures in CAM. KiCad reported no clearance or drill-spacing errors. With 20 um plating and 1.60 mm length, the calculated DC barrel resistance is about 2.44 milliohms per via at 20 C. This excludes spreading resistance and mutual inductance. RF grounding impedance and junction temperature still need validation.
+- **STM32 HSE.** Added an approximately 2.51 mm, 0.12 mm F.Cu ground trace from C28.2 to the existing GND stitch at (9.7171, 11.3361) mm. The sampled extraction still has no complete C28.2-to-U1 VSS corridor witness. The HSE signal routes stayed on the same geometry.
+- **USB.** The existing USB paths and U2 taps remain. The extracted ESD branch mismatch is 3.40 mm. The reference-plane gaps, route symmetry, and 90-ohm differential geometry still need redesign and stackup validation.
+- **RF.** RF_ANT uses a 0.175 mm trace and has 100.0% full-width sampled In1.Cu GND coverage along its length. This checks the centerline and both edges. A continuous coplanar via fence and fabricator-confirmed 50-ohm CPWG geometry are still pending.
 
-The UART2_TX through via at (8.625, 13.800) mm, in KiCad board coordinates, is inside the rear J5.2 solder pad. Specify epoxy fill and copper cap for this via and verify it in the fabricator's CAM review. An outside-pad routing trial did not close. USB and RF production impedance, oscillator hardware validation and buck bench validation remain open.
+## Power integrity
 
-[Fabricator via-in-pad guidance](https://jlcpcb.com/help/article/pcb-via-covering)
+Selected BB_L1, VBAT, +5V, BUCK_SW, and SERVO_V segments were widened where clearance allowed. Narrow sections remain. The C5/C6/C7, U3 loop, and C1/R2 layouts still need tighter placement, and SERVO_V needs a continuous wide trunk and suitable transitions for 4–6 A peaks. Prior SPICE reports use the previous layout and still require a rerun with the final geometry.
 
-## Crystal selection
+## Crystal BOM and via finish
 
-The existing BOM does not specify the installed crystal. ECS-80-10-33-CHN-TR is a candidate with verified catalog specifications of 8 MHz, 10 pF load, 400 ohm maximum ESR and a 3.2 x 2.5 mm package. Its datasheet assigns pins 1 and 3 to the crystal and 2 and 4 to ground. Using 5 pF maximum shunt capacitance, the AN2867 critical-transconductance calculation gives approximately 0.91 mA/V at the rated load, below the H743 datasheet limit of 1.5 mA/V. This is a calculation at rated load. The 12 pF capacitors contribute 6 pF before stray capacitance, requiring approximately 4 pF of effective stray capacitance to achieve 10 pF. C28 and C29 values remain provisional pending measurement. Verify oscillator frequency, startup margin across voltage and temperature, and crystal drive level on hardware before approving the production BOM.
+Y1 is YXC X32258MOB4SI (8 MHz, 12 pF rated load, 150 ohms maximum ESR). Y2 is Epson TSX-3225 26.0000MF10Z-B6 (26 MHz, 16 pF rated load, 40 ohms maximum ESR). C28/C29 remain 12 pF and C49/C50 remain 27 pF. With the existing Y1 capacitors, a 12 pF crystal load requires approximately 6 pF effective stray capacitance. Validate frequency error, cold startup, and drive level with the selected parts before release.
 
-- [ECS exact part](https://ecsxtal.com/products/crystals/surface-mount-crystals/ecs-80-10-33-chn-tr/)
-- [ECS package and drive specifications](https://ecsxtal.com/store/pdf/ecx-32.pdf)
-- [STM32H743 datasheet](https://www.st.com/resource/en/datasheet/stm32h743ig.pdf#page=125)
-- [ST AN2867 crystal selection and layout guidance](https://www.st.com/resource/en/application_note/an2867-guidelines-for-oscillator-design-on-stm8afals-and-stm32-mcusmpus-stmicroelectronics.pdf)
+Specify **IPC-4761 Type VII, epoxy filled and copper capped (POFV)** for the intentional via-in-pad coordinates in [Fab notes](FAB-NOTES.md). See the [rerun audit](sim/extract/baseline_audit.md), [DRC](sim/extract/drc.json), and [ERC](sim/extract/erc.json) for board-specific measurements and every remaining item.
+
+[YXC datasheet](https://datasheet.lcsc.com/lcsc/2403291505_YXC-X32258MOB4SI_C2682775.pdf#page=3) · [Epson part listing](https://www.digikey.com/en/products/detail/epson/TSX-3225-26-0000MF10Z-B6/7430948) · [Fabricator via finish guidance](https://jlcpcb.com/help/article/pcb-via-covering)

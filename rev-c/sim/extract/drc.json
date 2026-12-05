@@ -1,0 +1,700 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-05T08:26:52",
+    "ignored_checks": [
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "FC01-RevC.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3] on F.Cu, length 2.1776 mm",
+                    "pos": {
+                        "x": 11.3246,
+                        "y": 10.7996
+                    },
+                    "uuid": "93ae1039-c1ed-4a6e-bcce-85beab6beb64"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3] on In3.Cu, length 5.9779 mm",
+                    "pos": {
+                        "x": 8.8759,
+                        "y": 17.7636
+                    },
+                    "uuid": "cba14294-955e-41c1-bd8d-c830b1df2adf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+3V3] on In4.Cu, length 6.6036 mm",
+                    "pos": {
+                        "x": 7.9025,
+                        "y": 16.7902
+                    },
+                    "uuid": "e5933fea-2328-4104-b0d6-481c3cc0d4d0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [RF_CS] on In2.Cu, length 2.1159 mm",
+                    "pos": {
+                        "x": 13.1665,
+                        "y": 14.1146
+                    },
+                    "uuid": "8ca144a6-749d-4425-877e-4ba8387e49eb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GND] on In3.Cu, length 0.7231 mm",
+                    "pos": {
+                        "x": 4.9866,
+                        "y": 14.7613
+                    },
+                    "uuid": "0150c4c2-0c32-4602-919e-392f9bcbfcf6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [I2C1_SDA] on F.Cu, length 2.0405 mm",
+                    "pos": {
+                        "x": 2.6776,
+                        "y": 21.0219
+                    },
+                    "uuid": "cee4feb2-98a3-4b2b-9c94-878695c44e0a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [I2C1_SDA] on F.Cu, length 1.0075 mm",
+                    "pos": {
+                        "x": 2.6121,
+                        "y": 27.6146
+                    },
+                    "uuid": "dc738dae-c41a-4ecd-9323-42d541389069"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [I2C1_SCL] on B.Cu, length 1.1000 mm",
+                    "pos": {
+                        "x": 2.375,
+                        "y": 26.1
+                    },
+                    "uuid": "2e4b4c84-bf09-48a8-a961-d6e999db6c71"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [I2C1_SCL] on In2.Cu, length 3.1794 mm",
+                    "pos": {
+                        "x": 2.2724,
+                        "y": 12.0459
+                    },
+                    "uuid": "21bdc9d4-a392-4432-bf0d-788406a73070"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [I2C1_SCL] on In2.Cu, length 0.2206 mm",
+                    "pos": {
+                        "x": 2.1076,
+                        "y": 27.2468
+                    },
+                    "uuid": "be039efc-3cbd-4a97-a128-2295548cf4ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on B.Cu, length 0.5077 mm",
+                    "pos": {
+                        "x": 6.61,
+                        "y": 15.56
+                    },
+                    "uuid": "e84ade66-0cdf-409d-a969-ecdc396f0d18"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In2.Cu, length 3.0587 mm",
+                    "pos": {
+                        "x": 32.6386,
+                        "y": 9.1255
+                    },
+                    "uuid": "23e72874-a330-4e56-b1d4-85231a97f7ba"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+5V] on In4.Cu, length 0.1766 mm",
+                    "pos": {
+                        "x": 6.3823,
+                        "y": 15.2799
+                    },
+                    "uuid": "d938cf1d-a743-47ce-882a-b3672e0b00a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [GPS_TX] on F.Cu, length 1.3545 mm",
+                    "pos": {
+                        "x": 18.3453,
+                        "y": 14.1354
+                    },
+                    "uuid": "e3913cf8-30f0-42ef-b4b3-5232f1943157"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M2] on In3.Cu, length 3.4624 mm",
+                    "pos": {
+                        "x": 19.0599,
+                        "y": 27.0941
+                    },
+                    "uuid": "85f48671-9c9b-4ff6-8224-13f1fca888f6"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M2] on In3.Cu, length 1.7058 mm",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 30.2741
+                    },
+                    "uuid": "9d692bbe-a87c-476b-a166-d16bd2cf9ee4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [RF_GDO0] on In4.Cu, length 10.6195 mm",
+                    "pos": {
+                        "x": 14.2276,
+                        "y": 13.3516
+                    },
+                    "uuid": "2e9949ee-8e5e-4dc5-9181-9b2f5f9ee859"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [RF_MOSI] on In4.Cu, length 2.7569 mm",
+                    "pos": {
+                        "x": 13.6206,
+                        "y": 10.1187
+                    },
+                    "uuid": "fa1af1db-8c79-4f52-a7d8-253c4ebe4fb4"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M8] on F.Cu, length 1.6511 mm",
+                    "pos": {
+                        "x": 23.0,
+                        "y": 10.975
+                    },
+                    "uuid": "8b2c8025-7afa-4f72-9426-9b2ac5352dbb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M8] on In3.Cu, length 0.2258 mm",
+                    "pos": {
+                        "x": 24.7555,
+                        "y": 9.535
+                    },
+                    "uuid": "9444b3fe-2ca1-4edb-b6c0-92a0afd1d49f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M8] on In3.Cu, length 1.2867 mm",
+                    "pos": {
+                        "x": 23.8313,
+                        "y": 13.4574
+                    },
+                    "uuid": "f19e63c3-00ea-4570-b3db-0fa8668778b8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M8] on In4.Cu, length 1.1836 mm",
+                    "pos": {
+                        "x": 23.426,
+                        "y": 13.0521
+                    },
+                    "uuid": "60d6561a-4382-43dc-93c5-aec79f2b3bc3"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [M8] on In4.Cu, length 1.1492 mm",
+                    "pos": {
+                        "x": 24.9194,
+                        "y": 10.3452
+                    },
+                    "uuid": "f91bdc06-74c4-4e2b-8187-85f06434c95c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on F.Cu, length 1.0242 mm",
+                    "pos": {
+                        "x": 6.2758,
+                        "y": 10.537
+                    },
+                    "uuid": "7a65e39d-358a-49bc-85c0-2760598af89e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on In2.Cu, length 2.4716 mm",
+                    "pos": {
+                        "x": 4.4103,
+                        "y": 15.5978
+                    },
+                    "uuid": "c6d93aa5-d415-43b6-931b-1caf12329cdf"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on In3.Cu, length 11.6455 mm",
+                    "pos": {
+                        "x": 0.7646,
+                        "y": 14.4947
+                    },
+                    "uuid": "17712559-f567-4ce9-baf0-c2ff94295489"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on In3.Cu, length 2.9294 mm",
+                    "pos": {
+                        "x": 2.7458,
+                        "y": 17.2623
+                    },
+                    "uuid": "18f868c7-1c08-4c69-852d-dbab3830e74f"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on In3.Cu, length 3.1661 mm",
+                    "pos": {
+                        "x": 3.0034,
+                        "y": 12.2559
+                    },
+                    "uuid": "ffdbce79-09b6-470f-90e4-3d0a8f763092"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [VBAT] on In4.Cu, length 1.5535 mm",
+                    "pos": {
+                        "x": 4.7223,
+                        "y": 10.537
+                    },
+                    "uuid": "0bccf5b7-39f8-4191-b918-a702d85748cd"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [CUR_DIV] on B.Cu, length 0.9476 mm",
+                    "pos": {
+                        "x": 7.1024,
+                        "y": 21.9113
+                    },
+                    "uuid": "6127ff1e-a3df-46ed-b4e4-9e2a009ccd0b"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [NRST] on B.Cu, length 1.4447 mm",
+                    "pos": {
+                        "x": 5.5921,
+                        "y": 22.5881
+                    },
+                    "uuid": "3551a274-0e74-44ff-83f3-f8a7b1b28462"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [NRST] on In4.Cu, length 0.0001 mm",
+                    "pos": {
+                        "x": 5.5838,
+                        "y": 22.635
+                    },
+                    "uuid": "b49c7ce6-9bf2-4554-b0db-a0f700142c27"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [UART2_RX] on F.Cu, length 4.7877 mm",
+                    "pos": {
+                        "x": 4.0069,
+                        "y": 24.4931
+                    },
+                    "uuid": "6231588d-d9b0-417d-abec-7094cbd27156"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [FLASH_CS] on In3.Cu, length 16.8518 mm",
+                    "pos": {
+                        "x": 30.3421,
+                        "y": 30.4487
+                    },
+                    "uuid": "0e4e2402-1178-4fa8-bf73-40c1bb0a546e"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SD_D1] on In4.Cu, length 0.1823 mm",
+                    "pos": {
+                        "x": 26.9984,
+                        "y": 14.9674
+                    },
+                    "uuid": "5e237d6f-0690-47c3-a8c7-239ae6cbdbe0"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [USB_VBUS_SENSE] on In3.Cu, length 6.3172 mm",
+                    "pos": {
+                        "x": 31.038,
+                        "y": 5.1389
+                    },
+                    "uuid": "68c19dcc-b3f0-456c-b302-41cfe6f9d977"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on B.Cu, length 0.8181 mm",
+                    "pos": {
+                        "x": 6.1894,
+                        "y": 24.0015
+                    },
+                    "uuid": "341652fa-6ee2-484d-bca8-a6788e82ae9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWDIO] on In2.Cu, length 0.5452 mm",
+                    "pos": {
+                        "x": 6.1894,
+                        "y": 24.0015
+                    },
+                    "uuid": "266e27f9-a293-4df4-a37a-15c196682b09"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWCLK] on In3.Cu, length 1.8434 mm",
+                    "pos": {
+                        "x": 23.9,
+                        "y": 10.975
+                    },
+                    "uuid": "9266c40a-9276-41f6-8de3-84256ea49156"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SD_D2] on F.Cu, length 0.0136 mm",
+                    "pos": {
+                        "x": 22.3804,
+                        "y": 13.969
+                    },
+                    "uuid": "3dc266ee-bb64-4f3c-ba60-d30278cbc625"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SD_D2] on In2.Cu, length 1.9432 mm",
+                    "pos": {
+                        "x": 9.2958,
+                        "y": 15.7708
+                    },
+                    "uuid": "fd0a1753-758a-488e-8f7e-a0cf85b8513a"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SD_CMD] on F.Cu, length 0.5602 mm",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 11.8045
+                    },
+                    "uuid": "d5a6a377-58ee-4e34-a9bc-7b977827f9e7"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [SWO] on In3.Cu, length 1.1339 mm",
+                    "pos": {
+                        "x": 21.0873,
+                        "y": 13.6112
+                    },
+                    "uuid": "f98de3df-61aa-4500-b87b-4f39371b1dcb"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [UART8_TX] on B.Cu, length 1.1809 mm",
+                    "pos": {
+                        "x": 1.38,
+                        "y": 12.9309
+                    },
+                    "uuid": "dc6b42c9-857c-4828-9ad6-da1eedbe1bf8"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [UART8_TX] on In3.Cu, length 0.2729 mm",
+                    "pos": {
+                        "x": 3.7773,
+                        "y": 20.3609
+                    },
+                    "uuid": "72e8abf2-49e5-45ac-9126-069cfbd6e41d"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        }
+    ]
+}

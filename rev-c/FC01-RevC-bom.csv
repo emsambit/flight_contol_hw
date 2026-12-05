@@ -61,6 +61,6 @@
 "U10","TPS63061DSCR","Package_SON:Texas_S-PWSON-N10","TPS63061DSCR","1"
 "U11","CC2500RGPR","Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm","CC2500RGPR","1"
 "U12","TS5A3160DBVR","Package_TO_SOT_SMD:SOT-23-6","TS5A3160DBVR","1"
-"Y1","8 MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","8 MHz 3225 CL 10 pF (VERIFY)","1"
-"Y2","26 MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","26 MHz 3225 +-10 ppm, CL to suit 27 pF caps (VERIFY)","1"
+"Y1","8 MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","X32258MOB4SI","1"
+"Y2","26 MHz","Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm","TSX-3225 26.0000MF10Z-B6","1"
 "J11,J12,J13,J14","Vertical pin header, 1x03, 2.54 mm","Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical","TSW-103-07-L-S","4"

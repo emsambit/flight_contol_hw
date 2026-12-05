@@ -269,7 +269,7 @@ def design():
     cap("NRST", G, *C100N, "mcu"); res("+3V3", "NRST", "10 k", "R0402", "RC0402FR-0710KL", "mcu")
     res("BOOT0", G, "10 k", "R0402", "RC0402FR-0710KL", "mcu")
     part("SW1", "SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_PTS810", "PTS810SJM250SMTRLFS", {"1": "BOOT0", "2": "+3V3"}, "mcu")
-    part("Y1", "Crystal_GND24", "8 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "8 MHz 3225 CL 10 pF (VERIFY)",
+    part("Y1", "Crystal_GND24", "8 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "X32258MOB4SI",
          {"1": "HSE_IN", "2": G, "3": "HSE_OUT", "4": G}, "mcu")
     cap("HSE_IN", G, "12 pF", "C0402", "GRM1555C1H120JA01D", "mcu"); cap("HSE_OUT", G, "12 pF", "C0402", "GRM1555C1H120JA01D", "mcu")
     part("D3", "LED", "Green", "LED_SMD:LED_0603_1608Metric", "150060GS75000", {"1": G, "2": "LED_PWR_A"}, "mcu")
@@ -346,7 +346,7 @@ def design():
     cap("RF_DCOUPL", G, "100 nF", "C0402", "GRM155R61A104KA01D", "radio")                     # C51 (1.8 V core regulator)
     res("RF_RBIAS", G, "56 k 1%", "R0402", "RC0402FR-0756KL", "radio")                        # R171
     res("+3V3", "RF_CS", "10 k", "R0402", "RC0402FR-0710KL", "radio")                         # radio deselected while the MCU boots
-    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "26 MHz 3225 +-10 ppm, CL to suit 27 pF caps (VERIFY)",
+    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "TSX-3225 26.0000MF10Z-B6",
          {"1": "RF_XQ1", "2": G, "3": "RF_XQ2", "4": G}, "radio")
     cap("RF_XQ1", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio"); cap("RF_XQ2", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio")  # C81, C101
     # balun + LC filter (Figure 3): RF_P -C121- P1 (C122 to GND) -L121- J ; RF_N -C131- N1 (L131 to GND) -C132- J ; J (C123) -L122- ANT (C124)

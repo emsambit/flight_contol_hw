@@ -1515,7 +1515,7 @@
  },
  "Y1": {
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-  "mpn": "8 MHz 3225 CL 10 pF (VERIFY)",
+  "mpn": "X32258MOB4SI",
   "pins": {
    "1": "HSE_IN",
    "2": "GND",
@@ -1526,7 +1526,7 @@
  },
  "Y2": {
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-  "mpn": "26 MHz 3225 +-10 ppm, CL to suit 27 pF caps (VERIFY)",
+  "mpn": "TSX-3225 26.0000MF10Z-B6",
   "pins": {
    "1": "RF_XQ1",
    "2": "GND",
