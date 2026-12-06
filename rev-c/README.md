@@ -27,18 +27,18 @@ Current results: ERC **0**. DRC **0 violations, 0 schematic-parity issues**, 399
 - **MCU and sensors:** STM32H743VIT6 with an 8 MHz crystal; ICM-42688-P on its own SPI2 bus; BMP390, MMC5983MA and TMP117 on I2C1, with the barometer and magnetometer interrupts wired.
 - **Logging:** 16 MB W25Q128 flash plus a 4-bit microSD slot (Hirose DM3AT) with card detect.
 - **Power:**
-  - 1S–2S input through a P-FET reverse-polarity switch and a TVS, plus an RC snubber.
+  - 1S–2S input through a P-FET reverse-polarity switch and a TVS, plus an RC snubber. A second TVS (D10) clamps the raw battery input at J3.
   - TPS63061 buck-boost to 5 V, then AP63203 to 3.3 V.
-  - USB-C carries data and VBUS sensing. Connect a 1S–2S battery or a current-limited bench supply at J3 for USB setup and DFU.
+  - USB-C powers the 3.3 V domain on its own (MCU, sensors, flash, SD, receiver) for setup, DFU and log download. D2 (USB VBUS) and D8 (+5V) form a B5819WS diode-OR into the AP63203 input only. USB never feeds +5V, the 5 V ports or the motors; connect the battery at J3 for those.
 - **Outputs:** 8 DShot/PWM outputs.
   - M1–M4 on TIM1: ESC connector plus pads.
-  - M5–M7 on TIM4: cyclic servo pads. M8 on TIM2: independent tail PWM. All four signals have 100 k pull-downs. **Servo power has its own path:** J17 heavy pads (BAT+ / SERVO+ / GND), unlinked by default. Link it for HV servos on the battery, or feed an external BEC. Battery must enter via J3.
+  - M5–M7 on TIM4: cyclic servo pads. M8 on TIM2: independent tail PWM. Pull-downs: 100 k on M5–M7, 10 k on M8 (PA15 has a pull-up at reset). **Servo power has its own input:** J17 pads (SERVO+, GND) next to the servo headers, for an external BEC, or a battery lead only with HV servos. Battery must enter via J3.
 - **On-board 2.4 GHz receiver:** TI CC2500 on SPI4 with the TI reference balun and filter and a u.FL antenna connector. Works with Betaflight's SPI receiver (FrSky D8/D16, SFHSS, Redpine). No PA/LNA yet; see SPEC §6a.
 - **Ports:**
-  - JST-SH connectors: RC receiver (USART6), GPS + compass (UART4 + I2C2), spare UART8.
+  - JST-SH connectors: RC receiver (USART6), GPS + compass (UART4 + I2C2), spare UART8. Their 5 V comes through U13, a 0.5 A current-limited switch, so a shorted cable cannot brown out the FC.
   - ESC 8-pin (VBAT, GND, current, telemetry on UART7, M1–M4).
-  - Pads: buzzer driver, debug UART.
+  - Pads: buzzer driver (PB0, TIM3: passive or active buzzer), debug UART.
   - Tag-Connect TC2030 for SWD; one BOOT button; power and status LEDs.
 
 ## Board
-38 × 36 mm for the header placement, 6 layers, 4× M3 holes on the 30.5 × 30.5 mm pattern. The placement draft has a top-side 2.54 mm servo header bank. See [the pin map](PLACEMENT.md).
+40 × 40 mm, 6 layers (JLC 1.6 mm stackup, ENIG, filled and capped vias), 4× M3 holes on the 30.5 × 30.5 mm pattern. Top-side 2.54 mm servo header bank. See [the pin map](PLACEMENT.md), [routing status](ROUTING-STATUS.md) and [fab notes](FAB-NOTES.md).

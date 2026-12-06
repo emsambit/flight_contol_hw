@@ -1,59 +1,66 @@
-# Rev C fabrication notes
+# Rev C fabrication notes (branch `rev-c-fab`)
 
-**Fabrication hold.** Use this schedule for CAM review. Release requires closing the routing, impedance, and DFM gates in [Routing status](ROUTING-STATUS.md).
+Build files come from `python tools/fab_outputs.py` and are written to `fab/`:
 
-## Intentional via-in-pad schedule
+| File | Use |
+|---|---|
+| `FC01-RevC-gerbers.zip` | Gerber X2 (6 copper layers, masks, paste, silk, outline) + Excellon drill (PTH and NPTH separate) + job file |
+| `FC01-RevC-bom-jlc.csv` | Assembly BOM: Comment, Designator, Footprint, MPN |
+| `FC01-RevC-cpl.csv` | Pick-and-place, both sides, only the 140 parts in the BOM (mm, KiCad rotations: check them in the assembler's viewer) |
+| `via_in_pad.csv` | Every via that touches an SMD land (empty on this layout; see "Vias" below) |
 
-Order IPC-4761 Type VII epoxy-filled and copper-capped plated through vias (POFV) at the locations below. Dimensions are in millimeters using the KiCad board origin. Include this schedule in the CAM drawing and order notes. Confirm cap flatness, solder-mask openings, and paste apertures with the assembly provider.
+## Board order (JLCPCB)
 
-| Pad | Net | X | Y | Nominal drill |
-| --- | --- | ---: | ---: | ---: |
-| J5.2 | UART2_TX | 8.6250 | 13.8000 | 0.2250 |
-| U10.11 | GND | 9.4600 | 9.1800 | 0.2000 |
-| U10.11 | GND | 9.8800 | 9.0000 | 0.2000 |
-| U11.21 | GND | 26.0000 | 5.4400 | 0.2000 |
-| U11.21 | GND | 26.0000 | 6.7000 | 0.2000 |
-| U11.21 | GND | 26.3600 | 6.0400 | 0.2000 |
-| U11.21 | GND | 27.3200 | 5.8000 | 0.2000 |
-| Y1.2 | GND | 5.4979 | 14.2500 | 0.2500 |
-| Y1.4 | GND | 7.3722 | 15.3222 | 0.2000 |
+| Setting | Value |
+|---|---|
+| Layers | 6 |
+| Size | 40 × 40 mm |
+| Thickness | 1.6 mm |
+| Stackup | JLC06161H-3313 (or the 6-layer 1.6 mm stackup JLC offers with 3313 outer prepreg). Order **impedance control** |
+| Outer / inner copper | 1 oz / 0.5 oz |
+| Surface finish | ENIG (flat lands for the LQFP-100, LGA sensors and the VQFN radio) |
+| Via covering | **Epoxy filled and capped** (IPC-4761 Type VII, JLC "POFV"), all vias |
+| Min track / space | 0.10 / 0.10 mm (JLC 6-layer limit 0.09 / 0.09) |
+| Min via | 0.40 mm pad / 0.20 mm drill (power vias 0.50/0.25 and 0.60/0.30) |
+| Edge clearance | ≥ 0.50 mm copper to edge |
+| Mounting holes | 4 × Ø3.2 mm NPTH on the 30.5 mm pattern |
 
-## Open intersections
+## Stackup (in the board file)
 
-Opposite-side and adjacent-land overlaps at scheduled drill coordinates still require separate CAM review, including J17.3 at the U10 drill and C12.2 at the U11 drill. The list below includes every unresolved extracted pad/via pair, including annular-ring-only overlaps.
+| Layer | Use | Thickness |
+|---|---|---|
+| F.Cu | signals, top parts, servo power | 35 µm |
+| prepreg 3313 | εr 4.1 | 0.0994 mm |
+| In1.Cu | **GND plane** (reference for F.Cu) | 15.2 µm |
+| core | εr 4.6 | 0.55 mm |
+| In2.Cu | **+3V3 plane** | 15.2 µm |
+| prepreg 2116 | εr 4.1 | 0.1704 mm (stated so the total is 1.6 mm; take JLC's value) |
+| In3.Cu | signals, VBAT_IN 2.2 mm strip | 15.2 µm |
+| core | εr 4.6 | 0.55 mm |
+| In4.Cu | **GND plane** (reference for B.Cu), VBAT_IN strip along the left edge | 15.2 µm |
+| prepreg 3313 | εr 4.1 | 0.0994 mm |
+| B.Cu | signals, bottom parts, GND pour | 35 µm |
 
-| Pad | Layer | Via X | Via Y | Nominal drill | Drill intersects land |
-| --- | --- | ---: | ---: | ---: | --- |
-| C21.2 | F.Cu | 3.6135 | 14.6165 | 0.2000 | Yes |
-| U4.1 | F.Cu | 3.6125 | 10.7058 | 0.2250 | Yes |
-| U4.4 | F.Cu | 5.3875 | 12.3459 | 0.2000 | Yes |
-| C56.2 | F.Cu | 37.1200 | 9.0200 | 0.2500 | Yes |
-| J8.1 | F.Cu | 5.3800 | 19.0000 | 0.2000 | Yes |
-| J8.2 | F.Cu | 5.3800 | 20.0852 | 0.2000 | Yes |
-| J1.A4 | F.Cu | 20.4000 | 8.1300 | 0.2250 | Yes |
-| J1.A6 | F.Cu | 18.2500 | 9.2300 | 0.2000 | No |
-| J1.A7 | F.Cu | 17.7500 | 9.2300 | 0.2000 | No |
-| J1.A9 | F.Cu | 15.6000 | 8.8300 | 0.2250 | Yes |
-| J1.B4 | F.Cu | 15.6000 | 8.8300 | 0.2250 | Yes |
-| J1.B9 | F.Cu | 20.4000 | 8.1300 | 0.2250 | Yes |
-| R18.2 | F.Cu | 1.8989 | 7.7932 | 0.2000 | Yes |
-| J2.4 | F.Cu | 18.5000 | 30.6029 | 0.2500 | Yes |
-| U2.5 | F.Cu | 12.3375 | 4.2500 | 0.2250 | Yes |
-| R3.1 | F.Cu | 1.2826 | 15.3583 | 0.2000 | Yes |
-| U1.4 | F.Cu | 10.2972 | 14.1500 | 0.2000 | Yes |
-| U1.6 | F.Cu | 10.4250 | 15.1500 | 0.2250 | Yes |
-| U1.29 | F.Cu | 13.0000 | 25.5250 | 0.2250 | Yes |
-| U1.31 | F.Cu | 14.0000 | 25.5250 | 0.2250 | Yes |
-| U1.70 | F.Cu | 26.1250 | 15.1500 | 0.2000 | No |
-| U1.71 | F.Cu | 26.1250 | 14.6500 | 0.2000 | No |
-| U1.76 | F.Cu | 23.7000 | 11.3750 | 0.2000 | Yes |
-| J17.3 | F.Cu | 9.8800 | 9.0000 | 0.2000 | Yes |
-| J17.3 | F.Cu | 10.7412 | 7.4661 | 0.2000 | Yes |
-| R33.1 | B.Cu | 36.4615 | 9.9318 | 0.2250 | Yes |
-| J9.MP | B.Cu | 5.3875 | 12.3459 | 0.2000 | No |
-| C12.2 | B.Cu | 26.0000 | 6.7000 | 0.2000 | Yes |
-| U10.11 | B.Cu | 10.7412 | 7.4661 | 0.2000 | Yes |
-| U10.11 | B.Cu | 10.7412 | 7.4661 | 0.2000 | Yes |
-| J5.3 | B.Cu | 8.6500 | 11.8960 | 0.2000 | Yes |
-| U6.5 | B.Cu | 28.3950 | 7.6625 | 0.2250 | No |
-| R13.1 | B.Cu | 19.7600 | 7.5500 | 0.2250 | Yes |
+## Controlled impedance
+
+Widths are from the closed-form microstrip equations for F.Cu over In1.Cu (h = 0.0994 mm, εr 4.1). **Before ordering, enter the stackup in JLC's impedance calculator and adjust the net-class widths if it disagrees.**
+
+| Net class | Nets | Width / gap | Target |
+|---|---|---|---|
+| RF 50R | RF_ANT, RF_J, RF_P1, RF_N1, RF_P, RF_N | 0.15 mm, ≥ 0.20 mm to other copper | 50 Ω single-ended. All on F.Cu, no vias, 1.7–5.1 mm long |
+| USB 90R | USB_DP, USB_DM | 0.14 mm, 0.15 mm gap | 90 Ω differential |
+
+USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) long with 3 and 7 vias and is not coupled the whole way. At full speed the 13 mm skew is about 90 ps against an 83 ns bit, so this is within spec, but it is not a 90 Ω pair on one layer.
+
+## Vias
+
+- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). No via sits in an SMD land (`fab/via_in_pad.csv` is empty), but several same-net vias stop within 0.03 mm of a land: filling and capping keeps solder from wicking down them.
+- KiCad's board setup has "filling" and "capping" set, so the drill file and job file carry the via treatment.
+
+## Assembly notes
+
+- Parts on both sides. The bottom carries the TPS63061 buck-boost, its inductor, the flash and the microSD socket. Assemble the bottom first.
+- J11–J14 (2.54 mm servo headers) are THT: either let the assembler fit them or untick them and hand-solder after reflow. J3 (battery) and J17 (servo supply) are bare wire pads, not in the BOM or CPL.
+- J3 and J17 polarity is marked on the top silk (+ / −).
+- J17 is the **servo supply input** (pad 1 SERVO+, pad 2 GND, marked on silk). Feed it from a servo BEC, or from the battery only with HV servos. Never put 2S on standard servos.
+- 29 of 150 reference designators fit on the silkscreen; the rest are hidden (use the CPL or the KiCad board as the assembly drawing). Values and MPNs are not printed.

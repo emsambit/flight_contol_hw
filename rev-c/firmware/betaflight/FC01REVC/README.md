@@ -48,7 +48,7 @@ Some define names change between Betaflight releases. If the build reports an un
 | UART7 RX | PE7 | ESC telemetry |
 | UART8 | PE1/PE0 | Spare J9: digital VTX (MSP DisplayPort) |
 | VBAT / current | PC0 (scale 30) / PC1 | 20k/10k divider; current from the ESC |
-| Beeper / LED / USB detect | PD11 / PA0 / PA9 | |
+| Beeper / LED / USB detect | PB0 (TIM3_CH3) / PA0 / PA9 | Beeper moved from PD11 (no timer) so a passive buzzer can be driven |
 
 ## First setup in Betaflight Configurator
 

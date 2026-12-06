@@ -73,7 +73,27 @@ def libtext(src):
 def rename_symbol(b, old, new):
     b = b.replace('(symbol "%s"' % old, '(symbol "%s"' % new, 1)
     return re.sub(r'\(symbol "%s_(\d+)_(\d+)"' % re.escape(old), lambda m: '(symbol "%s_%s_%s"' % (new, m.group(1), m.group(2)), b)
+FLAT = {
+    # TI SLVSAU6 Table 5-2 (DBV): 1 OUT, 2 GND, 3 /FLT (open drain), 4 EN (TPS2051C: active high), 5 IN
+    "TPS2051CDBV": ((1, "OUT", "power_out", 10.16, 2.54, 180), (2, "GND", "power_in", 0, -7.62, 90),
+                    (3, "~{FLT}", "open_collector", 10.16, -2.54, 180), (4, "EN", "input", -10.16, -2.54, 0),
+                    (5, "IN", "power_in", -10.16, 2.54, 0)),
+}
 def flat_symbol(local):
+    if local in FLAT:
+        effects = '(effects (font (size 1.27 1.27)))'
+        pins = " ".join(
+            f'(pin {kind} line (at {x} {y} {angle}) (length 2.54) '
+            f'(name "{name}" {effects}) (number "{number}" {effects}))'
+            for number, name, kind, x, y, angle in FLAT[local])
+        return (
+            f'(symbol "{local}" (in_bom yes) (on_board yes) '
+            f'(property "Reference" "U" (at 0 7.62 0) {effects}) '
+            f'(property "Value" "{local}" (at 0 -10.16 0) {effects}) '
+            f'(symbol "{local}_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) '
+            f'(stroke (width 0.254) (type default)) (fill (type background)))) '
+            f'(symbol "{local}_1_1" {pins}))'
+        )
     if local == "TS5A3160DBV":
         # Single unit with visible power pins. DBV pinout from TI SCDS216E.
         rows = (
@@ -123,7 +143,7 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "Package_LGA": [("LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y", "revb")],
     "FC01_Parts": [("MMC5983MA_LGA16", "revb"), ("BMP390_LGA-10_2x2mm", "revb"), ("TMP117_DRV_NoExposedPadPaste", "revb")],
     "Package_SO": [("SOIC-8_5.3x5.3mm_P1.27mm", "revb")],
-    "Package_TO_SOT_SMD": [("SOT-23-6", "revb"), ("SOT-23", "stock")],
+    "Package_TO_SOT_SMD": [("SOT-23-6", "revb"), ("SOT-23", "stock"), ("SOT-23-5", "stock")],
     "Connector_PinHeader_2.54mm": [("PinHeader_1x03_P2.54mm_Vertical", "stock")],
     "Connector_USB": [("USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal", "revb")],
     "LED_SMD": [("LED_0603_1608Metric", "revb")],
@@ -164,6 +184,7 @@ def pad_fp(name, n, pitch, w, h, label):
 '''
 GEN_FP = {"FC01C_Pads": {
     "SolderPads_1x02_P3.0mm_2.2x3.0mm": (2, 3.0, 2.2, 3.0, "Battery leads"),
+    "SolderPads_1x02_P3.0mm_2.0x2.8mm": (2, 3.0, 2.0, 2.8, "Servo power input: SERVO+, GND (20 AWG)"),
     "SolderPads_1x03_P3.0mm_2.2x3.0mm": (3, 3.0, 2.2, 3.0, "Servo power: BAT+, SERVO+, GND"),
     "SolderPads_1x02_P1.5mm_1.0x1.8mm": (2, 1.5, 1.0, 1.8, "Buzzer"),
     "SolderPads_1x03_P1.5mm_1.0x1.8mm": (3, 1.5, 1.0, 1.8, "Servo output / debug UART"),
@@ -231,19 +252,26 @@ def design():
     for _ in range(2): cap("VBAT", G, *C10U_25, "5v")
     for _ in range(3): cap("+5V", G, *C22U_10, "5v")
     cap("BB_VAUX", G, *C100N, "5v")
-    # USB-C is self-powered. VBUS is used for detection and the USB ESD array only.
-    # ---- 3.3 V buck (AP63203 from 5 V, as Rev B)
+    # USB power (restored 2026-12-05): USB VBUS (D2) and +5V (D8) diode-OR into REG3V3_IN, the AP63203 input only.
+    # On USB alone the MCU, sensors, flash, SD and CC2500 run (setup, DFU, log download) with the battery disconnected.
+    # USB never reaches +5V, U10 or the 5 V ports (J7/J8/J9, buzzer), so it sees only C12 (10 uF, the USB 2.0 limit) at attach.
+    # Budget: 3V3 load <= 0.42 A -> about 0.35 A from VBUS (USB 2.0 default 0.5 A with 5.1 k CC pull-downs).
+    # Headroom: VBUS 4.40 V min at the device - B5819WS ~0.40 V at 0.35 A = 4.0 V > AP63203 3.8 V min VIN / 3.7 V max UVLO.
+    part("D2", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "USB_VBUS"}, "3v3")
+    part("D8", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "REG3V3_IN", "2": "+5V"}, "3v3")
+    # ---- 3.3 V buck (AP63203 from the REG3V3_IN diode-OR)
     part("U3", "AP63203WU-7", "AP63203WU-7", "Package_TO_SOT_SMD:SOT-23-6", "AP63203WU-7",
-         {"1": "+3V3", "2": "+5V", "3": "+5V", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
+         {"1": "+3V3", "2": "REG3V3_IN", "3": "REG3V3_IN", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
     cap("BUCK_BST", "BUCK_SW", *C100N, "3v3")
     part("L2", "L", "3.9 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-392MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # AP63203 DS41326 Table 2: 3.3 V -> 3.9 uH
-    cap("+5V", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
-    # ---- servo power (review 2026-12-03): own heavy path from the battery entry, NOT through Q1, JP1 or the JST-SH harness,
-    # to keep direct servo load current out of the flight regulator input path. J17 = BAT+ (raw battery, same node as J3) / SERVO+ / GND.
-    # Ships unlinked (servos unpowered): link BAT+ -> SERVO+ with a short wire for HV servos on the battery, or feed an
-    # external servo BEC into SERVO+ / GND. Never 2S on standard (4.8-6 V) servos. The +5 V servo option is removed.
-    part("J17", "Conn_01x03", "SERVO PWR: BAT+ SERVO+ GND", "FC01C_Pads:SolderPads_1x03_P3.0mm_2.2x3.0mm", "",
-         {"1": "VBAT_IN", "2": "SERVO_V", "3": G}, "outputs")
+    cap("REG3V3_IN", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
+    # ---- servo power: SERVO_V is fed only through J17 (wire from the battery for HV servos, or an external BEC).
+    # Never 2S on standard (4.8-6 V) servos. The +5 V servo option is removed.
+    # Fabrication review 2026-12-05: the on-board BAT+ pad and link are removed. J17 (SERVO+ / GND) sits beside the servo headers
+    # and takes servo power by its own wire, from the battery or an external BEC. No servo current crosses the FC's own supply
+    # copper (simulation: the shared VBAT_IN track browned out the FC on 1S during a 6 A servo stall).
+    part("J17", "Conn_01x02", "SERVO PWR: SERVO+ GND", "FC01C_Pads:SolderPads_1x02_P3.0mm_2.0x2.8mm", "",
+         {"1": "SERVO_V", "2": G}, "outputs")
     cap("SERVO_V", G, *C22U_16, "outputs"); cap("SERVO_V", G, *C22U_16, "outputs")
     part("D6", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "SERVO_V", "2": G}, "outputs")   # servo back-EMF / regen spikes
     # ---- MCU
@@ -253,7 +281,7 @@ def design():
            "PB12": "IMU_CS", "PB13": "IMU_SCK", "PB14": "IMU_MISO", "PB15": "IMU_MOSI", "PC4": "IMU_INT",
            "PC0": "VBAT_SENSE", "PC1": "CUR_SENSE", "PC6": "RC_TX", "PC7": "RC_RX",
            "PC8": "SD_D0", "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CLK", "PD2": "SD_CMD", "PD3": "SD_DETECT",
-           "PD0": "GPS_RX", "PD1": "GPS_TX", "PD11": "BUZZER", "PD12": "M5", "PD13": "M6", "PD14": "M7", "PA15": "M8",
+           "PD0": "GPS_RX", "PD1": "GPS_TX", "PB0": "BUZZER", "PD12": "M5", "PD13": "M6", "PD14": "M7", "PA15": "M8",
            "PE0": "UART8_RX", "PE1": "UART8_TX", "PE7": "ESC_TLM", "PE9": "M1", "PE11": "M2", "PE13": "M3", "PE14": "M4",
            "PE10": "MAG_INT", "PE12": "BARO_INT", "PH0": "HSE_IN", "PH1": "HSE_OUT",
            # CC2500 SPI receiver on SPI4 (AF5: PE2 SCK, PE5 MISO, PE6 MOSI; PE4 CS as GPIO), GDO0 -> PE3 (EXTI), GDO2 -> PE15
@@ -271,7 +299,7 @@ def design():
     part("SW1", "SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_PTS810", "PTS810SJM250SMTRLFS", {"1": "BOOT0", "2": "+3V3"}, "mcu")
     part("Y1", "Crystal_GND24", "8 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "X32258MOB4SI",
          {"1": "HSE_IN", "2": G, "3": "HSE_OUT", "4": G}, "mcu")
-    cap("HSE_IN", G, "12 pF", "C0402", "GRM1555C1H120JA01D", "mcu"); cap("HSE_OUT", G, "12 pF", "C0402", "GRM1555C1H120JA01D", "mcu")
+    cap("HSE_IN", G, "15 pF", "C0402", "GRM1555C1H150JA01D", "mcu"); cap("HSE_OUT", G, "15 pF", "C0402", "GRM1555C1H150JA01D", "mcu")   # Y1 CL 12 pF: 2 x (12 - ~4.5 stray)
     part("D3", "LED", "Green", "LED_SMD:LED_0603_1608Metric", "150060GS75000", {"1": G, "2": "LED_PWR_A"}, "mcu")
     res("+3V3", "LED_PWR_A", "1 k", "R0402", "RC0402FR-071KL", "mcu")
     part("D4", "LED", "Amber", "LED_SMD:LED_0603_1608Metric", "150060AS75000", {"1": G, "2": "LED_STAT_A"}, "mcu")
@@ -318,20 +346,23 @@ def design():
     cap("+3V3", G, *C100N, "logging"); cap("+3V3", G, *C10U_6, "logging")
     # ---- peripheral connectors (JST-SH)
     part("J7", "Conn_01x04_MountingPin", "RC RX (JST-SH 4)", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", "SM04B-SRSS-TB",
-         {"1": "+5V", "2": G, "3": "RC_RX", "4": "RC_TX", "MP": G}, "ports")
+         {"1": "+5V_PORTS", "2": G, "3": "RC_RX", "4": "RC_TX", "MP": G}, "ports")
     part("J8", "Conn_01x06_MountingPin", "GPS (JST-SH 6)", "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal", "SM06B-SRSS-TB",
-         {"1": "+5V", "2": G, "3": "GPS_RX", "4": "GPS_TX", "5": "I2C2_SCL", "6": "I2C2_SDA", "MP": G}, "ports")
+         {"1": "+5V_PORTS", "2": G, "3": "GPS_RX", "4": "GPS_TX", "5": "I2C2_SCL", "6": "I2C2_SDA", "MP": G}, "ports")
     res("+3V3", "I2C2_SCL", "2.2 k", "R0402", "RC0402FR-072K2L", "ports"); res("+3V3", "I2C2_SDA", "2.2 k", "R0402", "RC0402FR-072K2L", "ports")
     part("J9", "Conn_01x04_MountingPin", "UART8 (JST-SH 4)", "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", "SM04B-SRSS-TB",
-         {"1": "+5V", "2": G, "3": "UART8_RX", "4": "UART8_TX", "MP": G}, "ports")
+         {"1": "+5V_PORTS", "2": G, "3": "UART8_RX", "4": "UART8_TX", "MP": G}, "ports")
     # ---- outputs: M1-M4 pads (also on the ESC connector), M5-M8 servo pads (SIG, SERVO_V, GND)
     part("J10", "Conn_01x05", "M1-M4", "FC01C_Pads:SolderPads_1x05_P1.5mm_1.0x1.8mm", "", {"1": "M1", "2": "M2", "3": "M3", "4": "M4", "5": G}, "outputs")
     for i, n in enumerate(("M5", "M6", "M7", "M8")):
         part(f"J{11 + i}", "Conn_01x03", "OUT 8 / TAIL" if n == "M8" else f"OUT {n[1]}", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "TSW-103-07-L-S", {"1": n, "2": "SERVO_V", "3": G}, "outputs")
-        res(n, G, "100 k", "R0402", "RC0402FR-07100KL", "outputs")   # servo signal held low while the MCU is in reset (no twitch)
+        # servo signal held low while the MCU is in reset (no twitch). PA15 (M8) is JTDI with a ~40 k internal pull-up until the
+        # firmware reconfigures it, so M8 needs 10 k (3.3 V x 10/(10+40) = 0.66 V < 0.8 V servo/ESC logic low); M5-M7 keep 100 k.
+        res(n, G, *(("10 k", "R0402", "RC0402FR-0710KL") if n == "M8" else ("100 k", "R0402", "RC0402FR-07100KL")), "outputs")
     # ---- buzzer (low-side N-FET, flyback diode)
     part("J15", "Conn_01x02", "BUZZER", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
-    part("Q2", "Q_NMOS_GSD", "2N7002", "Package_TO_SOT_SMD:SOT-23", "2N7002", {"1": "BUZZ_G", "2": G, "3": "BUZZ_N"}, "outputs")
+    part("Q2", "Q_NMOS_GSD", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "AO3400A",   # RDS(on) rated at VGS 2.5 V (3.3 V drive)
+         {"1": "BUZZ_G", "2": G, "3": "BUZZ_N"}, "outputs")
     res("BUZZER", "BUZZ_G", "100 R", "R0402", "RC0402FR-07100RL", "outputs"); res("BUZZ_G", G, "100 k", "R0402", "RC0402FR-07100KL", "outputs")
     part("D5", "D_Schottky", "B5819WS", "Diode_SMD:D_SOD-323", "B5819WS", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
     # ---- on-board 2.4 GHz RC receiver: TI CC2500 (Betaflight "SPI RX": FrSky D8/D16, SFHSS, Redpine)
@@ -346,7 +377,8 @@ def design():
     cap("RF_DCOUPL", G, "100 nF", "C0402", "GRM155R61A104KA01D", "radio")                     # C51 (1.8 V core regulator)
     res("RF_RBIAS", G, "56 k 1%", "R0402", "RC0402FR-0756KL", "radio")                        # R171
     res("+3V3", "RF_CS", "10 k", "R0402", "RC0402FR-0710KL", "radio")                         # radio deselected while the MCU boots
-    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "TSX-3225 26.0000MF10Z-B6",
+    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "X1E0000210666",   # Epson TSX-3225 26 MHz, CL 16 pF, +-10 ppm: matches 27 pF C81/C101 (SWRS040C Table 32)
+        
          {"1": "RF_XQ1", "2": G, "3": "RF_XQ2", "4": G}, "radio")
     cap("RF_XQ1", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio"); cap("RF_XQ2", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio")  # C81, C101
     # balun + LC filter (Figure 3): RF_P -C121- P1 (C122 to GND) -L121- J ; RF_N -C131- N1 (L131 to GND) -C132- J ; J (C123) -L122- ANT (C124)
@@ -361,11 +393,21 @@ def design():
     cap("RF_ANT", G, "1.5 pF", "C0402", "GRM1555C1H1R5CA01D", "radio")                        # C124
     part("J16", "Conn_Coaxial", "ANT u.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", "U.FL-R-SMT-1(10)",
          {"1": "RF_ANT", "2": G}, "radio")
+    # ---- fabrication review 2026-12-05 (new parts last so existing C/R references keep their numbers)
+    # 5 V peripheral ports (J7 RX, J8 GPS, J9 UART8) behind a 0.5 A-class current-limited switch (limit 0.67-1.01 A, 2 us response):
+    # a shorted port cable can no longer pull down +5V and brown out the 3.3 V domain. EN tied high (always on); /FLT unused (open drain).
+    part("U13", "TPS2051CDBV", "TPS2051CDBVR", "Package_TO_SOT_SMD:SOT-23-5", "TPS2051CDBVR",
+         {"1": "+5V_PORTS", "2": G, "3": None, "4": "+5V", "5": "+5V"}, "ports")
+    cap("+5V", G, *C100N, "ports")                     # IN bypass at U13 (datasheet: >= 0.1 uF close to IN)
+    cap("+5V_PORTS", G, *C10U_25, "ports")             # port bulk, inside the switch's current limit at turn-on
+    # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
+    # stays inside its 9 V stand-off.
+    part("D10", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT_IN", "2": G}, "power")
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
     # ---- power flags (ERC: nets fed only by passive/power_in pins)
-    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3")):   # VCORE is driven by the MCU VCAP pins
+    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3", "REG3V3_IN")):   # VCORE is driven by the MCU VCAP pins
         part(f"#FLG0{i + 1}", "PWR_FLAG", "PWR_FLAG", "", "", {"1": n}, "flags")
 
 # ----------------------------------------------------------------------------------------------- schematic writer
@@ -450,6 +492,8 @@ def project_files(fplibs):
         '(sym_lib_table (version 7)\n  (lib (name "FC01C") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01C.kicad_sym") (options "") (descr "FC-01 Rev C symbols (generated)"))\n)\n')
     rows = "\n".join(f'  (lib (name "{l}") (type "KiCad") (uri "${{KIPRJMOD}}/../libraries/{l}.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))' for l in fplibs)
     open(os.path.join(KDIR, "fp-lib-table"), "w", encoding="utf-8", newline="\n").write(f"(fp_lib_table (version 7)\n{rows}\n)\n")
+    if os.path.exists(os.path.join(KDIR, PROJECT + ".kicad_pro")):
+        return   # keep the project's net classes and rules set up during layout
     pro = json.load(open(os.path.join(REPO, "rev-b-candidate", "kicad", "FC01-RevA.kicad_pro"), encoding="utf-8"))
     pro.setdefault("meta", {})["filename"] = PROJECT + ".kicad_pro"
     pro["sheets"] = [[ROOT, "Root"]]

@@ -1,22 +1,53 @@
-# Rev C routing verification
+# Rev C routing status (branch `rev-c-fab`)
 
-**Fabrication hold.** KiCad 10 reports 0 DRC errors, 0 opens, 0 schematic parity issues, and 0 ERC violations. There are still **45 dangling-track warnings** and **33 unresolved SMD-pad/via intersection records** (27 with drill overlap). Counts refer to pad/via pairs. A single drill can intersect multiple lands. The zero-warning and zero-unintended-intersection gates remain open.
+**Routed and DRC-clean.** `kicad-cli pcb drc --refill-zones --schematic-parity` on `kicad/FC01-RevC.kicad_pcb`:
+0 errors, 0 warnings, 0 unconnected items, 0 schematic-parity issues (2026-12-06).
 
-## Ground returns and controlled impedance
+## How the board was routed
 
-- **U10.11 and U11.21.** The main U10 exposed pad contains two unique 0.20 mm through drills. The extractor counts duplicate numbered copper lands separately. U11 contains four unique 0.20 mm through drills. These are GND vias spanning F.Cu to B.Cu. Verify the individual tied plane layers and paste apertures in CAM. KiCad reported no clearance or drill-spacing errors. With 20 um plating and 1.60 mm length, the calculated DC barrel resistance is about 2.44 milliohms per via at 20 C. This excludes spreading resistance and mutual inductance. RF grounding impedance and junction temperature still need validation.
-- **STM32 HSE.** Added an approximately 2.51 mm, 0.12 mm F.Cu ground trace from C28.2 to the existing GND stitch at (9.7171, 11.3361) mm. The sampled extraction still has no complete C28.2-to-U1 VSS corridor witness. The HSE signal routes stayed on the same geometry.
-- **USB.** The existing USB paths and U2 taps remain. The extracted ESD branch mismatch is 3.40 mm. The reference-plane gaps, route symmetry, and 90-ohm differential geometry still need redesign and stackup validation.
-- **RF.** RF_ANT uses a 0.175 mm trace and has 100.0% full-width sampled In1.Cu GND coverage along its length. This checks the centerline and both edges. A continuous coplanar via fence and fabricator-confirmed 50-ohm CPWG geometry are still pending.
+All steps are scripts in `tools/`; run them with KiCad's Python (`"%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe" -I`).
 
-## Power integrity
+| Step | Script | What it does |
+|---|---|---|
+| 1 | `place_parts.py` + `placement_plan.json` | Places all parts on the 40 × 40 mm outline (fixed parts from the plan, the rest auto-placed clear of pads and THT holes) |
+| 2 | `preroute_power.py` | Lays the high-current copper as locked tracks and via clusters (below) |
+| 3 | `export_dsn.py` | DSN for Freerouting without the outer pours; In1/In2/In4 typed "power" (planes only); outline inset 0.5 mm |
+| 4 | Freerouting 2.6.0 (Java 25) | `-mp 60 -mt 4`, headless |
+| 5 | `import_route.py route.ses` | Imports the session, re-lays the locked power copper (the .ses drops fixed wires), adds the SERVO_V and VBAT_IN In4 zones, widens router neck-downs to 0.10 mm, refills |
+| 6 | `tidy_silk.py` | Polarity marks for J3 and J17, designators placed clear of pads or hidden, value/MPN fields off the silk |
+| 7 | `fab_outputs.py` | Gerbers, drill, BOM, CPL, via-in-pad list into `fab/` |
 
-Selected BB_L1, VBAT, +5V, BUCK_SW, and SERVO_V segments were widened where clearance allowed. Narrow sections remain. The C5/C6/C7, U3 loop, and C1/R2 layouts still need tighter placement, and SERVO_V needs a continuous wide trunk and suitable transitions for 4–6 A peaks. Prior SPICE reports use the previous layout and still require a rerun with the final geometry.
+## Result
 
-## Crystal BOM and via finish
+| Item | Value |
+|---|---|
+| Tracks / vias | 1983 / 280 (271 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
+| Signal layers | F.Cu 788 mm, In3.Cu 1081 mm (incl. VBAT_IN strip), B.Cu 720 mm. In1 GND, In2 +3V3, In4 GND are planes |
+| Minimum track / clearance | 0.10 / 0.10 mm |
+| Vias in SMD lands | none (`fab/via_in_pad.csv` is empty; closest is 0.026 mm short of a land, same net) |
 
-Y1 is YXC X32258MOB4SI (8 MHz, 12 pF rated load, 150 ohms maximum ESR). Y2 is Epson TSX-3225 26.0000MF10Z-B6 (26 MHz, 16 pF rated load, 40 ohms maximum ESR). C28/C29 remain 12 pF and C49/C50 remain 27 pF. With the existing Y1 capacitors, a 12 pF crystal load requires approximately 6 pF effective stray capacitance. Validate frequency error, cold startup, and drive level with the selected parts before release.
+## Power copper (locked, from `preroute_power.py` / `import_route.py`)
 
-Specify **IPC-4761 Type VII, epoxy filled and copper capped (POFV)** for the intentional via-in-pad coordinates in [Fab notes](FAB-NOTES.md). See the [rerun audit](sim/extract/baseline_audit.md), [DRC](sim/extract/drc.json), and [ERC](sim/extract/erc.json) for board-specific measurements and every remaining item.
+| Net | Copper | Extracted R (tracks + vias only) |
+|---|---|---|
+| VBAT_IN (J3 → Q1) | F.Cu 1.5 mm, 4-via cluster, In3.Cu 2.2 mm strip + In4.Cu 2.2 mm zone along the left edge, 3-via cluster, B.Cu 3 × 0.6 mm | 19.7 mΩ |
+| VBAT (Q1 → U10) | B.Cu 0.3–0.8 mm | 5.1 mΩ |
+| BB_L1 / BB_L2 (U10 ↔ L1) | B.Cu 0.7 mm | 2.3 / 0.25 mΩ |
+| +5V (U10 → D8, U10 → U13) | 0.4–0.6 mm | 46 / 40 mΩ |
+| +5V_PORTS (U13 → J7/J8/J9) | 0.4 mm (0.15 mm last stub to J9) | 16 / 13 / 77 mΩ |
+| SERVO_V (J17 → J11–J14 pin 2) | 1.5 mm F.Cu + 1.5 mm B.Cu + F/B pours, 2 × 0.6 mm vias | 0.7–3.3 mΩ |
 
-[YXC datasheet](https://datasheet.lcsc.com/lcsc/2403291505_YXC-X32258MOB4SI_C2682775.pdf#page=3) · [Epson part listing](https://www.digikey.com/en/products/detail/epson/TSX-3225-26-0000MF10Z-B6/7430948) · [Fabricator via finish guidance](https://jlcpcb.com/help/article/pcb-via-covering)
+## Timing-critical nets
+
+| Net | Length | Layers / vias | Note |
+|---|---|---|---|
+| RF_ANT, RF_J, RF_P/N, RF_P1/N1 | 1.7–5.1 mm | F.Cu only, 0 vias, 0.15 mm | 50 Ω microstrip over In1 GND |
+| USB_DP / USB_DM | 46 / 59 mm | F, In3, B; 3 / 7 vias, 0.14 mm | Full speed only: 13 mm skew ≈ 90 ps vs 83 ns bit. Not a coupled 90 Ω pair end to end |
+| HSE_IN / HSE_OUT (Y1) | 9.1 / 8.7 mm | HSE_OUT drops to In3 (2 vias) | Est. 1–1.5 pF stray, inside the STM32 HSE margin |
+| RF_XQ1 / RF_XQ2 (Y2) | 7.0 / 8.0 mm | RF_XQ2 drops to B (2 vias) | ≈3 ppm pull; the CC2500 bind (Betaflight FrSky) trims the offset |
+
+A hand route of both crystals on F.Cu was tried and dropped: it blocked U1's pin fan-out and the router did not complete.
+
+## Power simulation on this layout
+
+See `../fc01-revc-sim` (`FC01_FAB=1`, copper from `copper_fab.json`); results are summarised in the Rev C fab report.

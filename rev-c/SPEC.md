@@ -2,7 +2,7 @@
 
 Rev C turns FC-01 from a 5 V bench sensor/logging board (Rev B) into a flight controller for a **sub-250 g helicopter** (also usable on multirotors).
 
-**Status (2026-12-01):** the schematic is done and checked. ERC has 0 violations, and DRC with schematic parity has 0 violations and 0 parity issues. All 144 parts has a footprint with its nets assigned. **Not placed or routed yet:** the starter PCB has the outline, layers and holes, with all parts staged beside the board. See `README.md`.
+**Status (2026-12-06, branch `rev-c-fab`):** fabrication pass. The schematic has 150 parts (ERC 0). The board grew to 40 × 40 mm on the same 30.5 mm hole pattern, was re-placed and re-routed on 6 layers, and has a defined JLC stackup. See §8 for the changes and `ROUTING-STATUS.md` for the checks.
 
 - Items marked **DECIDE** need your answer before the schematic starts.
 - Items marked **VERIFY** must be checked against the part's datasheet when the part is placed.
@@ -13,13 +13,13 @@ Rev C turns FC-01 from a 5 V bench sensor/logging board (Rev B) into a flight co
 |---|---|
 | Airframe | Sub-250 g helicopter; multirotor (quad/hex/octo) support as well |
 | Battery | 1S or 2S LiPo only: 3.0–8.4 V (design range **2.8–9.0 V**) |
-| Mounting | 30.5 × 30.5 mm, M3 (Ø3.2 mm holes). Board 36 × 36 mm |
+| Mounting | 30.5 × 30.5 mm, M3 (Ø3.2 mm holes). Board 40 × 40 mm (was 36 × 36; grown 2026-12-06 to fit the parts) |
 | Outputs | 8 timer channels: DShot (incl. bidirectional/RPM telemetry) or PWM. Heli: main ESC, tail ESC/servo, 3–4 swash servos |
 | Ports | RC receiver UART; GPS + compass; ESC telemetry + battery current/voltage; MicroSD; buzzer |
 
 ## 2. What carries over from Rev B
 
-STM32H743VIT6 (LQFP-100), ICM-42688-P, BMP390, MMC5983MA, W25Q128 (16 MB), USB-C (USBLC6-2SC6 ESD), SWD + SWO, debug UART, reset/BOOT buttons, status LEDs, the AP63203 3.3 V buck (now fed from 5 V).
+STM32H743VIT6 (LQFP-100), ICM-42688-P, BMP390, MMC5983MA, W25Q128 (16 MB), USB-C (USBLC6-2SC6 ESD), SWD + SWO, debug UART, reset/BOOT buttons, status LEDs, the AP63203 3.3 V buck (fed from a USB VBUS / +5V diode-OR).
 
 ### Changes forced by Rev B findings
 - **IMU moves from I²C to its own SPI bus** (SPI2). It keeps INT1 on PC4, so the gyro can run at 8 kHz or more.
@@ -32,11 +32,12 @@ STM32H743VIT6 (LQFP-100), ICM-42688-P, BMP390, MMC5983MA, W25Q128 (16 MB), USB-C
 
 ```
 Battery 2.8-9.0 V ─► J3 (VBAT_IN) ─┬─► Q1 ─► protected VBAT ─┬─► U10 ─► +5V ─┬─► U3 ─► +3V3
-                                    │                        │                └─► RC Rx, GPS, UART8, buzzer
+   D10 TVS (SMF9.0CA) ◄─────────────┤                        │                ├─► U13 TPS2051C 0.5 A switch ─► +5V_PORTS ─► RC Rx, GPS, UART8
+                                    │                        │                └─► buzzer
                                     │                        ├─► D1 TVS to GND
                                     │                        └─► VBAT divider ─► PC0
-                                    └─► J17 BAT+ ─► optional link to SERVO+ ─► J11–J14
-                                        External BEC may feed SERVO+ with the link open.
+                                    └─► J2 pin 1 (ESC VBAT sense/feed)
+Servo BEC or battery lead ─► J17 (SERVO+, GND) ─► SERVO_V ─► J11–J14 pin 2, C15/C16, D6 TVS
 ```
 
 - **Why buck-boost:** a 1S cell (3.0–4.2 V) sits below 5 V, and a 2S pack (up to 8.4 V) sits above it.
@@ -47,11 +48,11 @@ Battery 2.8-9.0 V ─► J3 (VBAT_IN) ─┬─► Q1 ─► protected VBAT ─�
   - Application parts: 1.0 µH XFL4020-102, 2 × 10 µF input, 3 × 22 µF output, 100 nF on VAUX.
   - PS/SYNC is tied high (forced PWM) for low ripple on the GPS/receiver rail.
   - **VERIFY:** boost current below 4 V input under load.
-- **3.3 V:** AP63203 supplied by the battery-powered +5 V converter. USB is data-only.
+- **3.3 V:** AP63203 input REG3V3_IN is a diode-OR (D2, D8: B5819WS) of USB VBUS and the battery-powered +5 V. USB alone runs the 3.3 V domain; the 5 V rail, 5 V ports and buzzer need the battery. USB sees only C12 (10 µF) at attach. 3.3 V load ≤ 0.42 A draws about 0.35 A from VBUS; at 4.40 V minimum VBUS the AP63203 input stays above 3.9 V.
 - **Input protection:** P-FET ideal-diode style reverse-polarity protection (a Schottky drop is too costly at 1S), plus a TVS sized for 9 V working voltage. Re-use the Rev B RC snubber idea on the input. **VERIFY** with the power-path simulation once parts are chosen.
 - **Servo rail (revised 2026-12-03, see §6b):**
-  - Servos have their **own heavy path from the battery pads (J17)**. Servo current never flows through Q1, the 5 V converter's input or the JST-SH ESC harness.
-  - J17 ships **unlinked**: link BAT+ → SERVO+ for HV servos on the battery, or feed an external servo BEC into SERVO+.
+  - Servos have their **own supply input, J17 (SERVO+, GND)**, wired by the builder: an external servo BEC, or a battery lead for HV servos. Servo current never flows through Q1, the 5 V converter's input or the JST-SH ESC harness.
+  - J17 sits beside the servo headers. The on-board BAT+ pad and link are removed (2026-12-06), so the board can no longer put 2S on standard servos by a solder blob.
   - The +5 V servo option is removed.
 - **5 V load budget (estimate):** RC receiver 0.1 A + GPS 0.1 A + 3.3 V rail ~0.35 A (at 5 V: ~0.25 A) + buzzer 0.05 A = **~0.5 A**, excluding servos.
 
@@ -78,14 +79,14 @@ Every function below was checked against the STM32H743 datasheet (DS12110 Rev 11
 | MicroSD | PC8 D0, PC9 D1, PC10 D2, PC11 D3, PC12 CK, PD2 CMD, PD3 card-detect | SDMMC1 (AF12) | 4-bit |
 | Battery voltage | PC0 | ADC123_INP10 | Divider for 9 V full scale |
 | Battery current | PC1 | ADC123_INP11 | From the ESC current-sense pin (scale set in firmware) |
-| Buzzer | PD11 | GPIO → N-MOSFET low-side driver | 5 V passive or active buzzer |
+| Buzzer | PB0 | TIM3_CH3 → AO3400A low-side driver | 5 V passive (PWM tone) or active buzzer. Moved from PD11, which has no timer output |
 | USB | PA11 DM, PA12 DP, PA9 VBUS sense | OTG_FS | Unchanged |
 | SWD | PA13, PA14, PB3 SWO | | Unchanged |
 | Status LED | PA0 | | Unchanged |
 | **On-board RC receiver (CC2500)** | PE2 SCK, PE5 MISO, PE6 MOSI, PE4 CS, PE3 GDO0 (EXTI), PE15 GDO2 | SPI4 (AF5) | Betaflight `RX_SPI` (FrSky D8/D16, SFHSS, Redpine). PE2 = SPI4_SCK checked in DS12110 Table 9 |
 | HSE / LSE | PH0/PH1, PC14/PC15 | | 8 MHz crystal; 32.768 kHz optional |
 
-There are about 20 unused pins left for expansion (e.g. PA8, PB0, PB1, PB4, PB5).
+There are about 20 unused pins left for expansion (e.g. PA8, PB1, PB4, PB5, PD11).
 
 ## 5. Connectors (JST-SH 1.0 mm unless noted)
 
@@ -102,7 +103,7 @@ There are about 20 unused pins left for expansion (e.g. PA8, PB0, PB1, PB4, PB5)
 ## 6. Decisions (answered 2026-12-01)
 
 1. **ESP32-C3 module: dropped.** Telemetry comes from the receiver (ELRS) or UART8. USART3 (PD8/PD9) is free.
-2. **Servo rail: battery or external BEC** (originally "selectable VBAT/5 V via JP1"; **superseded by the 2026-12-03 review, see §6b**). JP1 and the 5 V option are removed. Servo power now comes from J17 (BAT+ / SERVO+ / GND).
+2. **Servo rail: battery or external BEC** (originally "selectable VBAT/5 V via JP1"; **superseded by the 2026-12-03 review, see §6b**). JP1 and the 5 V option are removed. Servo power now comes from J17 (SERVO+ / GND, 2026-12-06).
 3. **INA226: dropped.** Battery voltage now comes from the VBAT divider on PC0 and current from the ESC on PC1. TMP117 kept.
 4. **Servos and outputs: solder pads.**
    - J10: M1–M4 + GND (M1–M4 are also on the ESC connector J2).
@@ -117,7 +118,7 @@ The review covered `main` at `3933e5d`. I re-checked every finding against the n
 |---|---|---|
 | P1 | Servo current shared Q1/JP1/VBAT with the 5 V converter input. TPS63061 has 300 mV headroom above its 2.5 V minimum at a 2.8 V floor, and 1.3 A boost only above 4 V input. Servo stalls could reset the FC. **Worse than stated:** about 3–4 A through the AO3401A (≤ 85 mΩ at VGS −2.5 V, 125 °C/W) would overheat it | **J17 BAT+ / SERVO+ / GND heavy pads: servo current goes from the battery pads straight to the servo bus.** It does not pass through Q1, U10's input or the JST-SH harness. The +5 V servo option and JP1 are removed. SERVO_V has 2 × 22 µF and its own TVS D6 |
 | P1 | Q1 VGS exposed. The gate is held at GND, so VBAT spikes up to the SMF9.0CA clamp (~15.4 V) exceed the AO3401A's ±12 V. U10 operates to 12 V (17 V abs max) | **D7 BZT52C10S** from gate to source clamps \|VGS\| ≈ 10 V, with current limited by the existing 10 k. Hot-plug and load-release still need scoping |
-| P1 | USB supplied the regulator through a diode-OR | USB-C is self-powered. VBUS serves sensing and the ESD array. Power the FC from J3 during USB setup and DFU. |
+| P1 | USB supplied the regulator through a diode-OR | Removed in `68853ea`, then **restored 2026-12-05** for battery-free setup and DFU. D2/D8 now feed only the AP63203 input (REG3V3_IN), not +5V, so USB never back-feeds the 5 V converter or the 5 V ports. |
 | P2 | The original clamp could feed an unpowered 3.3 V rail | A 4.7 kΩ / 10 kΩ divider, loaded by the 10 kΩ ADC pull-down through U12, yields ×0.51546 nominal. U12 isolates PC1 when the FC is off. D9 clamps negative excursions to ground. J2 CUR is specified for 0–5 V. Betaflight scale = 10 × ESC mV/A × 0.51546. |
 | — | MMC5983MA: local 1 µF VDD and ≥ 10 µF *effective* on CAP | 1 µF added. CAP capacitor changed to **22 µF 0805** (≈ 11 µF after DC bias) |
 | — | SD clock series resistor | **R21 22 Ω** between PC12 and the socket |
@@ -135,7 +136,7 @@ Open after this review: hot-plug/load-release scoping of VBAT and Q1 VGS; the se
 - **Circuit:** exactly the CC2500 datasheet (SWRS040C) Figure 3 / Table 15 reference.
   - **Balun:** C121/C131 100 pF DC blocks; C122/C132 1.0 pF; L121/L131 1.2 nH.
   - **LC filter:** C123 1.8 pF, L122 1.2 nH, C124 1.5 pF.
-  - **Crystal and bias:** 26 MHz crystal with 27 pF load caps, R171 56 k, C51 100 nF on DCOUPL.
+  - **Crystal and bias:** 26 MHz crystal (CL 16 pF part, see §8) with 27 pF load caps, R171 56 k, C51 100 nF on DCOUPL.
   - Netlist checked node by node against the figure.
 - **Supply:** a ferrite plus 1 µF + 4 × 100 nF form an isolated RF_3V3 rail. CS has a 10 k pull-up so the radio stays deselected during MCU boot.
 - **Antenna:** u.FL (J16), for a 2.4 GHz dipole/whip pigtail.
@@ -155,10 +156,27 @@ Open after this review: hot-plug/load-release scoping of VBAT and Q1 VGS; the se
 
 1. ~~Decisions~~ Done.
 2. ~~Schematic~~ Done. It's generated by `tools/gen_revc.py`; ERC 0, schematic parity 0.
-3. **Layout in the KiCad GUI.** Place the staged parts inside the 36 × 36 mm outline (both sides), then route.
+3. ~~Layout~~ Done on `rev-c-fab` (40 × 40 mm), see `ROUTING-STATUS.md`.
    - Use the interactive router for the USB pair (90 Ω differential) and the IMU/SPI area.
    - Add thermal vias under U10.
    - Run DRC until it reports 0 unconnected.
 4. Re-run the power-path simulation with the TPS63061 and 1S/2S inputs. The key cases are cold start at minimum 1S and repeated servo load steps (servos on J17), capturing VBAT, +5V, +3V3 and NRST.
 5. Confirm the **ESC connector pinout (J2: 1 VBAT, 2 GND, 3 CUR, 4 TLM, 5–8 M1–M4) against your ESC's harness.** There is no universal standard.
-6. Confirm the crystal (8 MHz, CL 10 pF assumed, 12 pF load caps) and the TVS clamp level against the TPS63061 absolute maximum.
+6. ~~Crystal loads~~ HSE caps are 15 pF for the 12 pF-CL crystal (§8). Still confirm the TVS clamp level against the TPS63061 absolute maximum on the bench.
+
+## 8. Fabrication pass (2026-12-06, branch `rev-c-fab`)
+
+Changes made after the full review of `main` and the KiCad power-path simulation:
+
+| Change | Why |
+|---|---|
+| **USB powers the 3.3 V domain again:** D2 (VBUS) and D8 (+5V) B5819WS diode-OR into REG3V3_IN, the AP63203 input | Setup, DFU and log download without a battery. USB never back-feeds +5V or the ports |
+| **U13 TPS2051CDBVR** (0.5 A current-limited switch) between +5V and the RC, GPS and UART8 ports (+5V_PORTS), with 100 nF in and 10 µF out | A shorted GPS or receiver cable no longer pulls down +5V and resets the MCU |
+| **Buzzer on PB0 (TIM3_CH3)**, Q2 now **AO3400A** (R<sub>DS(on)</sub> specified at 2.5 V gate) | PD11 has no timer, so a passive buzzer could not sound; the 2N7002 was only specified at ≥ 4.5 V gate |
+| **D10 SMF9.0CA** TVS on raw VBAT_IN at J3 | J2 pin 1 and the battery pads were unclamped ahead of Q1/D1 |
+| **J17 = SERVO+ / GND** pads (2.0 × 2.8 mm, 3.0 mm pitch) beside the servo headers; BAT+ pad removed | Servo current now has its own feed. Simulation showed servo steps on the shared path reset the FC at 1S |
+| **M8 pull-down 10 k** (was 100 k) | PA15 has an internal pull-up at reset (JTDI); 100 k could not hold the tail servo line low |
+| **HSE load caps 15 pF** (was 12 pF) for the 12 pF-CL 8 MHz crystal; **Y2 = Epson X1E0000210666 (TSX-3225, CL 16 pF)** to suit the CC2500 reference's 27 pF caps | Load capacitance matched to CL with about 5 pF stray |
+| **Board 40 × 40 mm**, same 30.5 mm M3 pattern; all parts re-placed and the board re-routed | The parts did not fit 36 × 36 (or 38 × 36) with routing room |
+| **JLC 6-layer stackup** in the board file (F / GND / 3V3 / signal / GND / B, 1.6 mm, ENIG), filled and capped vias (IPC-4761 Type VII) | Defines the 50 Ω RF and 90 Ω USB widths and allows via-in-pad |
+

@@ -36,7 +36,7 @@
 #define USE_RX_FRSKY_SPI_TELEMETRY
 
 // ---- pins --------------------------------------------------------------------------------
-#define BEEPER_PIN          PD11
+#define BEEPER_PIN          PB0     // TIM3_CH3: passive (PWM tone) or active buzzer
 #define MOTOR1_PIN          PE9
 #define MOTOR2_PIN          PE11
 #define MOTOR3_PIN          PE13
@@ -100,7 +100,9 @@
     TIMER_PIN_MAP( 4, PD12, 1, 4) \
     TIMER_PIN_MAP( 5, PD13, 1, 5) \
     TIMER_PIN_MAP( 6, PD14, 1, 6) \
-    TIMER_PIN_MAP( 7, PA15, 1, 7)
+    TIMER_PIN_MAP( 7, PA15, 1, 7) \
+    TIMER_PIN_MAP( 8, PB0 , 2, -1)
+// beeper: PB0 timer occurrences in Betaflight's H7 table are TIM1_CH2N (1), TIM3_CH3 (2), TIM8_CH2N (3); confirm with `timer` in the CLI
 
 #define ADC1_DMA_OPT        8
 
@@ -122,7 +124,7 @@
 #define SDCARD_DETECT_INVERTED              // DM3AT detect switch pulls PD3 low when a card is inserted (47k pull-up)
 #define DEFAULT_BLACKBOX_DEVICE     BLACKBOX_DEVICE_SDCARD
 
-#define BEEPER_INVERTED                      // PD11 drives a low-side N-FET: high = buzzer on
+#define BEEPER_INVERTED                      // PB0 drives a low-side N-FET: high = buzzer on
 #define LED0_INVERTED                        // VERIFY: status LED is active-high (PA0 -> 1k -> LED -> GND)
 
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC

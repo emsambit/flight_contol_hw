@@ -30,7 +30,7 @@
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61E106KA73L",
   "pins": {
-   "1": "+5V",
+   "1": "REG3V3_IN",
    "2": "GND"
   },
   "value": "10 uF 25 V"
@@ -181,21 +181,21 @@
  },
  "C28": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H120JA01D",
+  "mpn": "GRM1555C1H150JA01D",
   "pins": {
    "1": "HSE_IN",
    "2": "GND"
   },
-  "value": "12 pF"
+  "value": "15 pF"
  },
  "C29": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H120JA01D",
+  "mpn": "GRM1555C1H150JA01D",
   "pins": {
    "1": "HSE_OUT",
    "2": "GND"
   },
-  "value": "12 pF"
+  "value": "15 pF"
  },
  "C3": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -467,6 +467,24 @@
   },
   "value": "1.5 pF"
  },
+ "C57": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM155R71C104KA88D",
+  "pins": {
+   "1": "+5V",
+   "2": "GND"
+  },
+  "value": "100 nF"
+ },
+ "C58": {
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "mpn": "GRM21BR61E106KA73L",
+  "pins": {
+   "1": "+5V_PORTS",
+   "2": "GND"
+  },
+  "value": "10 uF 25 V"
+ },
  "C6": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61E106KA73L",
@@ -512,6 +530,24 @@
   },
   "value": "SMF9.0CA"
  },
+ "D10": {
+  "fp": "Diode_SMD:D_SOD-123F",
+  "mpn": "SMF9.0CA",
+  "pins": {
+   "1": "VBAT_IN",
+   "2": "GND"
+  },
+  "value": "SMF9.0CA"
+ },
+ "D2": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "mpn": "B5819WS",
+  "pins": {
+   "1": "REG3V3_IN",
+   "2": "USB_VBUS"
+  },
+  "value": "B5819WS"
+ },
  "D3": {
   "fp": "LED_SMD:LED_0603_1608Metric",
   "mpn": "150060GS75000",
@@ -556,6 +592,15 @@
    "2": "PFET_G"
   },
   "value": "BZT52C10S"
+ },
+ "D8": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "mpn": "B5819WS",
+  "pins": {
+   "1": "REG3V3_IN",
+   "2": "+5V"
+  },
+  "value": "B5819WS"
  },
  "D9": {
   "fp": "Diode_SMD:D_SOD-323",
@@ -661,14 +706,13 @@
   "value": "ANT u.FL"
  },
  "J17": {
-  "fp": "FC01C_Pads:SolderPads_1x03_P3.0mm_2.2x3.0mm",
+  "fp": "FC01C_Pads:SolderPads_1x02_P3.0mm_2.0x2.8mm",
   "mpn": "",
   "pins": {
-   "1": "VBAT_IN",
-   "2": "SERVO_V",
-   "3": "GND"
+   "1": "SERVO_V",
+   "2": "GND"
   },
-  "value": "SERVO PWR: BAT+ SERVO+ GND"
+  "value": "SERVO PWR: SERVO+ GND"
  },
  "J2": {
   "fp": "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal",
@@ -740,7 +784,7 @@
   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
   "mpn": "SM04B-SRSS-TB",
   "pins": {
-   "1": "+5V",
+   "1": "+5V_PORTS",
    "2": "GND",
    "3": "RC_RX",
    "4": "RC_TX",
@@ -752,7 +796,7 @@
   "fp": "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal",
   "mpn": "SM06B-SRSS-TB",
   "pins": {
-   "1": "+5V",
+   "1": "+5V_PORTS",
    "2": "GND",
    "3": "GPS_RX",
    "4": "GPS_TX",
@@ -766,7 +810,7 @@
   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
   "mpn": "SM04B-SRSS-TB",
   "pins": {
-   "1": "+5V",
+   "1": "+5V_PORTS",
    "2": "GND",
    "3": "UART8_RX",
    "4": "UART8_TX",
@@ -831,13 +875,13 @@
  },
  "Q2": {
   "fp": "Package_TO_SOT_SMD:SOT-23",
-  "mpn": "2N7002",
+  "mpn": "AO3400A",
   "pins": {
    "1": "BUZZ_G",
    "2": "GND",
    "3": "BUZZ_N"
   },
-  "value": "2N7002"
+  "value": "AO3400A"
  },
  "R1": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1084,12 +1128,12 @@
  },
  "R34": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-07100KL",
+  "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "M8",
    "2": "GND"
   },
-  "value": "100 k"
+  "value": "10 k"
  },
  "R35": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1263,7 +1307,7 @@
    "31": "FLASH_MOSI",
    "32": "IMU_INT",
    "33": null,
-   "34": null,
+   "34": "BUZZER",
    "35": null,
    "36": null,
    "37": "ESC_TLM",
@@ -1289,7 +1333,7 @@
    "55": null,
    "56": null,
    "57": null,
-   "58": "BUZZER",
+   "58": null,
    "59": "M5",
    "6": "+3V3",
    "60": "M6",
@@ -1397,6 +1441,18 @@
   },
   "value": "TS5A3160DBVR"
  },
+ "U13": {
+  "fp": "Package_TO_SOT_SMD:SOT-23-5",
+  "mpn": "TPS2051CDBVR",
+  "pins": {
+   "1": "+5V_PORTS",
+   "2": "GND",
+   "3": null,
+   "4": "+5V",
+   "5": "+5V"
+  },
+  "value": "TPS2051CDBVR"
+ },
  "U2": {
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
   "mpn": "USBLC6-2SC6",
@@ -1415,8 +1471,8 @@
   "mpn": "AP63203WU-7",
   "pins": {
    "1": "+3V3",
-   "2": "+5V",
-   "3": "+5V",
+   "2": "REG3V3_IN",
+   "3": "REG3V3_IN",
    "4": "GND",
    "5": "BUCK_SW",
    "6": "BUCK_BST"
@@ -1526,7 +1582,7 @@
  },
  "Y2": {
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-  "mpn": "TSX-3225 26.0000MF10Z-B6",
+  "mpn": "X1E0000210666",
   "pins": {
    "1": "RF_XQ1",
    "2": "GND",

@@ -293,7 +293,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -304,7 +304,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
+        "track_width": 0.6,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -312,7 +312,7 @@
       },
       {
         "bus_width": 12,
-        "clearance": 0.1,
+        "clearance": 0.12,
         "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.2,
@@ -323,7 +323,26 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.32,
+        "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "RF 50R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -343,6 +362,25 @@
         "priority": 3,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.15,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.14,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "USB 90R",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.14,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -397,10 +435,6 @@
       },
       {
         "netclass": "Route first",
-        "pattern": "USB_VBUS"
-      },
-      {
-        "netclass": "Route first",
         "pattern": "CC1"
       },
       {
@@ -422,6 +456,58 @@
       {
         "netclass": "Route first",
         "pattern": "SWO"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "+5V_PORTS"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "REG3V3_IN"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "USB_VBUS"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "BUCK_BST"
+      },
+      {
+        "netclass": "Power branch",
+        "pattern": "PGND"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_ANT"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_J"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_P1"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_N1"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_P"
+      },
+      {
+        "netclass": "RF 50R",
+        "pattern": "RF_N"
+      },
+      {
+        "netclass": "USB 90R",
+        "pattern": "USB_DP"
+      },
+      {
+        "netclass": "USB 90R",
+        "pattern": "USB_DM"
       }
     ]
   },
