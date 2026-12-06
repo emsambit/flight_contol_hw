@@ -50,4 +50,12 @@ A hand route of both crystals on F.Cu was tried and dropped: it blocked U1's pin
 
 ## Power simulation on this layout
 
-See `../fc01-revc-sim` (`FC01_FAB=1`, copper from `copper_fab.json`); results are summarised in the Rev C fab report.
+`../fc01-revc-sim` with `FC01_FAB=1` (copper extracted from this board into `copper_fab.json`); full results in
+`review/power-sim-results.md`.
+
+| Scenario | Result |
+|---|---|
+| 2S hot-plug, 0.3 µH / 1 µH leads | PASS: U10 VIN peak 8.78 / 8.85 V (< 12 V), Q1 VGS −8.4 V (> −12 V), +5V peak 5.18 V |
+| 2S at 7.0 V, servo steps + 6 A stall | PASS: +5V ≥ 4.999 V, +3V3 ≥ 3.294 V, U10 VIN ≥ 6.43 V |
+| 1S cold start at 2.8 V, full load | Rails PASS; U10 VIN 2.498 V, 2 mV under its 2.5 V rating |
+| 1S at 3.0 V with servos on the same pack | Rails PASS; U10 VIN 2.375 V under the 6 A servo stall (servos must use a BEC) |

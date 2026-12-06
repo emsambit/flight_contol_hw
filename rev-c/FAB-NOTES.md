@@ -83,6 +83,9 @@ servo / buzzer, STM32 core and pin map, CC2500 radio). Changes made from it:
 Known limits, accepted for this spin (check at bring-up):
 
 - **1S operation:** power a 1S build through the J3 pads. J2 (JST-SH, 1 A per contact) is fine for 2S but marginal at 3.0 V.
+  The power simulation (`review/power-sim-results.md`) keeps +5V and +3V3 in regulation in every case, but at 1S the
+  TPS63061 input dips below its 2.5 V rated minimum (2.50 V cold start on a 2.8 V cell; 2.38 V with servos stalling 6 A
+  on the same 1S pack). Keep 1S cells above 3.0 V under load and power servos from a BEC, never from the 1S pack.
 - **Port short at minimum 1S** can brown out the FC (TPS2051C limits at up to 1.05 A). Recovers when the short is removed.
 - **U10 thermal pad** has no in-pad vias. Measure U10 temperature at full load on 1S at bring-up.
 - **Servo outputs** are 3.3 V logic. Check the servos accept it; feed J17 from a BEC (≤ 8.4 V).
