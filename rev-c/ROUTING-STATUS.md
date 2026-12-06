@@ -15,16 +15,17 @@ All steps are scripts in `tools/`; run them with KiCad's Python (`"%LOCALAPPDATA
 | 4 | Freerouting 2.6.0 (Java 25) | `-mp 60 -mt 4`, headless |
 | 5 | `import_route.py route.ses` | Imports the session, re-lays the locked power copper (the .ses drops fixed wires), adds the SERVO_V and VBAT_IN In4 zones, widens router neck-downs to 0.10 mm, refills |
 | 6 | `tidy_silk.py` | Polarity marks for J3 and J17, designators placed clear of pads or hidden, value/MPN fields off the silk |
+| 6b | Freerouting, incremental | RPM input (J18, D11, R40, D12, C59): all other copper exported as fixed, only the new nets routed and copied in (2026-12-06) |
 | 7 | `fab_outputs.py` | Gerbers, drill, BOM, CPL, via-in-pad list into `fab/` |
 
 ## Result
 
 | Item | Value |
 |---|---|
-| Tracks / vias | 1983 / 287 (278 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
+| Tracks / vias | 2005 / 292 (283 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
 | Signal layers | F.Cu 788 mm, In3.Cu 1081 mm (incl. VBAT_IN strip), B.Cu 720 mm. In1 GND, In2 +3V3, In4 GND are planes |
 | Minimum track / clearance | 0.10 / 0.10 mm |
-| Vias in SMD lands | 5 GND vias in U11's exposed pad (one also in C45.2), by design; listed in `fab/via_in_pad.csv` |
+| Vias in SMD lands | 5 GND vias in U11's exposed pad (one also in C45.2), by design; 4 on the RPM input (U1.23, C59.1, D11.2, J18.2). All in `fab/via_in_pad.csv` |
 
 ## Power copper (locked, from `preroute_power.py` / `import_route.py`)
 

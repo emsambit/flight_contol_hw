@@ -19,7 +19,7 @@
 #define USE_GYRO
 #define USE_GYRO_SPI_ICM42688P
 #define USE_BARO
-#define USE_BARO_BMP388                 // BMP390 is handled by the BMP388 driver (chip ID 0x60) - VERIFY on your Betaflight version
+#define USE_BARO_BMP388                 // U9 is a BMP388 (chip ID 0x50); a BMP390 fitted on the same land (0x60) uses the same driver
 #define USE_FLASH
 #define USE_FLASH_W25Q128FV             // W25Q128JV is ID-compatible
 #define USE_SDCARD
@@ -57,7 +57,7 @@
 #define UART8_TX_PIN        PE1     // spare (J9): digital VTX / MSP DisplayPort, telemetry
 #define UART8_RX_PIN        PE0
 
-#define I2C1_SCL_PIN        PB6     // on-board BMP390, MMC5983MA, TMP117
+#define I2C1_SCL_PIN        PB6     // on-board BMP388, MMC5983MA, TMP117
 #define I2C1_SDA_PIN        PB7
 #define I2C2_SCL_PIN        PB10     // GPS-module compass (J8)
 #define I2C2_SDA_PIN        PB11

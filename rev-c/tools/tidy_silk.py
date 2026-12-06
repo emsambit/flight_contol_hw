@@ -16,9 +16,12 @@ X0, Y0, X1, Y1 = mm(E.GetLeft()) + 0.3, mm(E.GetTop()) + 0.3, mm(E.GetRight()) -
 # Polarity marks: J17 servo supply, right of its pads (pad 1 SERVO+ at y 33.5, pad 2 GND at y 36.5); J3 battery, above
 # its pads (pad 1 VBAT_IN at x 10.05, pad 2 GND at x 13.05, lands start at y 33.9)
 have = {(d.GetText(), round(mm(d.GetPosition().x), 2), round(mm(d.GetPosition().y), 2)) for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT"}
-for txt, x, y in (("+", 31.6, 33.5), ("-", 31.6, 36.5), ("+", 10.05, 33.25), ("-", 13.05, 33.25)):
+# J18 RPM input (bottom side): "G" above its GND pad (pad 2 at y 34.7; the signal pad 1 is at y 36.2, next to D11).
+for txt, x, y, side in (("+", 31.6, 33.5, "F"), ("-", 31.6, 36.5, "F"), ("+", 10.05, 33.25, "F"), ("-", 13.05, 33.25, "F"),
+                        ("G", 1.6, 33.55, "B")):
     if (txt, x, y) in have: continue
-    t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetLayer(pcbnew.F_SilkS); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+    t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
+    t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS); t.SetMirrored(side == "B")
     t.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8))); t.SetTextThickness(MM(0.15)); b.Add(t)
 
 def box(bb, grow=0.0):

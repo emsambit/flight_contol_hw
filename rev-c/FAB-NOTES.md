@@ -54,7 +54,7 @@ USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) lo
 
 ## Vias
 
-- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). **This is required**: five GND vias sit inside U11's (CC2500) exposed pad, as TI's layout asks, and one of them also lands in C45's ground pad on the bottom. Filling and capping keeps the pads flat and stops solder wicking. Several other same-net vias stop within 0.03 mm of a land.
+- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). **This is required**: five GND vias sit inside U11's (CC2500) exposed pad, as TI's layout asks, and one of them also lands in C45's ground pad on the bottom. Filling and capping keeps the pads flat and stops solder wicking. Several other same-net vias stop within 0.03 mm of a land. The RPM routing adds four more in-pad vias (U1.23 PA1, C59.1, D11.2, J18.2): U1.23 has no room for a via beside its lead. `fab/via_in_pad.csv` lists all ten.
 - KiCad's board setup has "filling" and "capping" set, so the drill file and job file carry the via treatment.
 
 ## Assembly notes
@@ -63,7 +63,8 @@ USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) lo
 - J11–J14 (2.54 mm servo headers) are THT: either let the assembler fit them or untick them and hand-solder after reflow. J3 (battery) and J17 (servo supply) are bare wire pads, not in the BOM or CPL.
 - J3 and J17 polarity is marked on the top silk (+ / −).
 - J17 is the **servo supply input** (pad 1 SERVO+, pad 2 GND, marked on silk). Feed it from a servo BEC, or from the battery only with HV servos. Never put 2S on standard servos.
-- 29 of 150 reference designators fit on the silkscreen; the rest are hidden (use the CPL or the KiCad board as the assembly drawing). Values and MPNs are not printed.
+- J18 (RPM input, bottom-left corner, bottom side) is a bare wire pad pair: pad 1 signal, pad 2 GND, marked "G" on the bottom silk.
+- 28 of 155 reference designators fit on the silkscreen; the rest are hidden (use the CPL or the KiCad board as the assembly drawing). Values and MPNs are not printed.
 
 ## Design review (2026-12-06)
 
@@ -78,6 +79,8 @@ servo / buzzer, STM32 core and pin map, CC2500 radio). Changes made from it:
 | C1, C15, C16 → GRM31CR61E226ME15L (22 µF 25 V 1206) | 16 V parts had 0.6 V headroom over the SMF9.0CA 15.4 V clamp |
 | 5 GND vias in U11 exposed pad | TI SWRS040C §28: low-inductance ground under the CC2500 |
 | 2 GND stitching vias by U10 and C8 | Shorter PGND return to the planes (no via fits inside U10's pad: it sits under U1's pins) |
+| U9 BMP390 → BMP388 (same land) | Rotorflight 4.6 accepts only chip ID 0x50; Betaflight, INAV and ArduPilot accept both |
+| RPM input J18 → D11 SD09-7 TVS → R40 10 k → PA1, D12 BZX38450-B3V0 + C59 220 pF | NEXUS-XR parity: governor RPM sensor (Rotorflight `FREQ`, ArduPilot RPM). Values from a 235-case SPICE sweep (`review/codex-I_rpm_debate.md`) |
 | Betaflight: DShot burst off, I²C 400 kHz, comments | Burst needs timer-update DMA the target does not map; TMP117/MMC5983 are 400 kHz parts |
 
 Known limits, accepted for this spin (check at bring-up):
@@ -90,4 +93,11 @@ Known limits, accepted for this spin (check at bring-up):
 - **U10 thermal pad** has no in-pad vias. Measure U10 temperature at full load on 1S at bring-up.
 - **Servo outputs** are 3.3 V logic. Check the servos accept it; feed J17 from a BEC (≤ 8.4 V).
 - **Gyro alignment:** U7 is on the bottom; set the `*_FLIP` alignment in the configurator and check signs before arming.
+- **RPM input:** push-pull 3.3/5 V sources to 10 kHz. Open-collector sensors use PA1's internal pull-up and need ≥ 40 µs
+  high per pulse (≤ 6.25 kHz at 25 % duty). Survives 8.4 V on J18 powered or not. ESD: do a ±4 kV contact test at bring-up
+  (the stacked worst case simulates 4.13 V transient at PA1). Rotorflight's frequency input accepts < 10 kHz.
+- **Sourcing to confirm in the JLC parts search before ordering:** U9 BMP388 (Bosch EOL; LCSC C779278), D11 SD09-7 and
+  D12 BZX38450-B3V0X (not found in LCSC/JLC search; use JLC Global Sourcing). Keep the ±2 % B-grade Zener: the C grade
+  exceeds PA1's 4.0 V limit by 28 mV in the cold FC-off 8.4 V case. BMP390 fits U9's land if BMP388 is unavailable
+  (then Rotorflight needs its BMP388 driver to accept chip ID 0x60).
 - **B5819WS / SMF9.0CA** are generic part numbers: let JLC pick a stocked equivalent with the same SOD-323 / SOD-123F pinout.

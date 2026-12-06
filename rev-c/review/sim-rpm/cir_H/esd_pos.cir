@@ -1,0 +1,35 @@
+FC01 PA1 RPM stage: esd_pos
+* Dpad SD09-7. Dz BZX38450-B3V0. Cf GRM1555C1H101JA01D.
+* B sources approximate conductive I-V; parallel C models charge.
+* Vx=0 senses branch current. RP models the enabled PA1 pull-up.
+* No positive MCU clamp. Negative clamp is an uncharacterized surrogate.
+Vstim stim 0 0
+Rbias stim rpm_in 1meg
+Vcharge charge 0 4000
+Vpre pre 0 PULSE(1 0 96n 0.8n 0.8n 2u 4u)
+Spre charge gun pre 0 contactsw
+Cgun gun 0 150p
+Rgun gun contact 330
+Vtrigger trigger 0 PULSE(0 1 100n 0.8n 0.8n 2u 4u)
+Sgun contact rpm_in trigger 0 contactsw
+.model contactsw SW(Ron=0.01 Roff=1e14 Vt=0.5 Vh=0)
+Rseries rpm_in rpm 8200
+Vpad rpm_in pad_j 0
+Bpad pad_j 0 I=pwl(max(0, v(pad_j)), 0, 0, 9, 1e-06, 12.2, 0.001, 14.5, 1, 17, 10, 18, 20)-pwl(max(0, -v(pad_j)), 0, 0, 0.45, 0.01, 0.72, 0.1, 1, 1, 1.35, 15)
+Cpad rpm_in 0 1.41e-10
+Vz rpm z_j 0
+Bz z_j 0 I=pwl(max(0, v(z_j)), 0, 0, 1, 3e-07, 2, 2e-06, 2.4, 8e-06, 2.7, 2e-05, 3, 5e-05, 3.2, 0.0002, 3.46, 0.001, 3.75, 0.005, 4.04, 0.01)
+Cz rpm 0 1.5e-10
+Vfilter rpm cap_j 0
+Cfilter cap_j 0 1e-10
+Cpa1 rpm 0 5p
+Vinj rpm inj 0
+Binj inj 0 I=-pwl(max(0, -v(rpm)), 0, 0, 0.3, 0, 0.65, 0.005, 1, 0.03)
+Vleak rpm leak 0
+Bleak leak 0 I=2.5e-07*tanh(v(leak)/0.4)
+Rp rpm vdd 40000
+Vrail vdd 0 3.3
+.options method=gear reltol=1e-4 abstol=1e-11 vntol=1e-6
+.save v(stim) v(rpm_in) v(rpm) i(vpad) i(vz) i(vfilter) i(vinj) i(vrail) i(vleak)
+.tran 0.2n 1u 0 0.2n
+.end

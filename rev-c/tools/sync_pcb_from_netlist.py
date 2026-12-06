@@ -34,7 +34,8 @@ for c in find(find(net, "components")[0], "comp"):
     for fl in find(c, "fields"):
         for f in find(fl, "field"):
             if val(f, "name") == "MPN": mpn = f[2] if len(f) > 2 else ""
-    comps[ref] = dict(value=val(c, "value"), fp=val(c, "footprint"), mpn=mpn, pins={})
+    nobom = any(val(pr, "name") == "exclude_from_bom" for pr in find(c, "property"))
+    comps[ref] = dict(value=val(c, "value"), fp=val(c, "footprint"), mpn=mpn, nobom=nobom, pins={})
 for n in find(find(net, "nets")[0], "net"):
     name = val(n, "name")
     for nd in find(n, "node"): comps[val(nd, "ref")]["pins"][val(nd, "pin")] = name
@@ -70,7 +71,8 @@ for ref, c in sorted(comps.items()):
     if f.GetValue() != c["value"]: log.append(f"value {ref}: {f.GetValue()} -> {c['value']}"); f.SetValue(c["value"])
     old_mpn = f.GetFieldText("MPN") if f.HasField("MPN") else ""
     if c["mpn"] and old_mpn != c["mpn"]: log.append(f"MPN {ref}: {old_mpn} -> {c['mpn']}")
-    if c["mpn"]:
+    f.SetExcludedFromBOM(c["nobom"])                  # parity: follows the symbol's "exclude from BOM"
+    if c["mpn"] or not f.HasField("MPN"):            # parity: the symbol always carries an MPN field (may be empty)
         f.SetField("MPN", c["mpn"])
         for fld in f.GetFields():                    # KiCad 10 creates a new field visible on the silkscreen
             if fld.GetName() == "MPN": fld.SetVisible(False)

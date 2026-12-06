@@ -485,6 +485,15 @@
   },
   "value": "22 uF 25 V"
  },
+ "C59": {
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "mpn": "GRM1555C1H221JA01D",
+  "pins": {
+   "1": "RPM",
+   "2": "GND"
+  },
+  "value": "220 pF"
+ },
  "C6": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
   "mpn": "GRM21BR61E226ME44L",
@@ -538,6 +547,24 @@
    "2": "GND"
   },
   "value": "SMF9.0CA"
+ },
+ "D11": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "mpn": "SD09-7",
+  "pins": {
+   "1": "RPM_IN",
+   "2": "GND"
+  },
+  "value": "SD09-7"
+ },
+ "D12": {
+  "fp": "Diode_SMD:D_SOD-323",
+  "mpn": "BZX38450-B3V0X",
+  "pins": {
+   "1": "RPM",
+   "2": "GND"
+  },
+  "value": "BZX38450-B3V0"
  },
  "D2": {
   "fp": "Diode_SMD:D_SOD-323",
@@ -713,6 +740,15 @@
    "2": "GND"
   },
   "value": "SERVO PWR: SERVO+ GND"
+ },
+ "J18": {
+  "fp": "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm",
+  "mpn": "",
+  "pins": {
+   "1": "RPM_IN",
+   "2": "GND"
+  },
+  "value": "RPM: SIG GND"
  },
  "J2": {
   "fp": "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal",
@@ -1189,6 +1225,15 @@
   },
   "value": "10 k 1%"
  },
+ "R40": {
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "mpn": "RC0402FR-0710KL",
+  "pins": {
+   "1": "RPM_IN",
+   "2": "RPM"
+  },
+  "value": "10 k"
+ },
  "R5": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
   "mpn": "RC0402FR-074K7L",
@@ -1295,7 +1340,7 @@
    "20": "VDDA",
    "21": "VDDA",
    "22": "STATUS",
-   "23": null,
+   "23": "RPM",
    "24": "UART2_TX",
    "25": "UART2_RX",
    "26": "GND",
@@ -1554,7 +1599,7 @@
  },
  "U9": {
   "fp": "FC01_Parts:BMP390_LGA-10_2x2mm",
-  "mpn": "BMP390",
+  "mpn": "BMP388",
   "pins": {
    "1": "+3V3",
    "10": "+3V3",
@@ -1567,7 +1612,7 @@
    "8": "GND",
    "9": "GND"
   },
-  "value": "BMP390"
+  "value": "BMP388"
  },
  "Y1": {
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",

@@ -26,3 +26,7 @@ Disposition of the findings marked BLOCKER or MAJOR:
 | E | Y1 load, VCAP, SD clock skew, BMP390 ramp | Rejected after calculation (see FAB-NOTES) |
 | F | No vias in U11's exposed pad | Fixed: 5 GND vias in the pad |
 | F | Decoupling on the bottom side | Rejected: C44–C48 sit directly under U11, one via away |
+| G | NEXUS-XR port parity: no RPM input | Fixed: J18 RPM pad on PA1 (TIM5_CH2), protected input stage (H, I) |
+| H | BMP390 chip ID 0x60 rejected by Rotorflight 4.6 | Fixed: U9 → BMP388 (same land and wiring). BMP388 is EOL at Bosch: LCSC C779278, check stock |
+| H | RPM ESD margin at PA1 | Debated in round 2 (`codex-I_rpm_debate.md`): 10 k / 220 pF / BZX38450-B3V0 chosen, limits documented |
+| H | Open-drain sensors with short highs | Accepted limit: ≥ 40 µs released-high; push-pull to 10 kHz |

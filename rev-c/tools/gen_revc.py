@@ -275,7 +275,7 @@ def design():
     cap("SERVO_V", G, *C22U_16, "outputs"); cap("SERVO_V", G, *C22U_16, "outputs")
     part("D6", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "SERVO_V", "2": G}, "outputs")   # servo back-EMF / regen spikes
     # ---- MCU
-    mcu = {"PA0": "STATUS", "PA2": "UART2_TX", "PA3": "UART2_RX", "PA4": "FLASH_CS", "PA5": "FLASH_SCK", "PA6": "FLASH_MISO", "PA7": "FLASH_MOSI",
+    mcu = {"PA0": "STATUS", "PA1": "RPM", "PA2": "UART2_TX", "PA3": "UART2_RX", "PA4": "FLASH_CS", "PA5": "FLASH_SCK", "PA6": "FLASH_MISO", "PA7": "FLASH_MOSI",
            "PA9": "USB_VBUS_SENSE", "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO",
            "PB6": "I2C1_SCL", "PB7": "I2C1_SDA", "PB10": "I2C2_SCL", "PB11": "I2C2_SDA",
            "PB12": "IMU_CS", "PB13": "IMU_SCK", "PB14": "IMU_MISO", "PB15": "IMU_MOSI", "PC4": "IMU_INT",
@@ -329,7 +329,9 @@ def design():
           "3": None, "5": None, "6": None, "7": None, "8": None, "12": None, "14": None}, "sensors")
     # review 2026-12-03: CAP needs >= 10 uF *effective* -> 22 uF 0805 (about 11 uF after DC bias); 1 uF local VDD bypass added
     cap("MAG_CAP", G, *C22U_10, "sensors"); cap("+3V3", G, *C1U, "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
-    part("U9", "BMP390", "BMP390", "FC01_Parts:BMP390_LGA-10_2x2mm", "BMP390",
+    # U9 BMP388 (review 2026-12-06): same LGA-10 land and pinout as BMP390 (Bosch DS001/DS002 Fig. 26, Table 50/52). Stock
+    # Rotorflight 4.6 accepts only chip ID 0x50 (BMP388); BMP390 (0x60) remains a land-compatible alternate. BMP388 is EOL at Bosch.
+    part("U9", "BMP390", "BMP388", "FC01_Parts:BMP390_LGA-10_2x2mm", "BMP388",
          {"1": "+3V3", "2": "I2C1_SCL", "3": G, "4": "I2C1_SDA", "5": G, "6": "BARO_CSB", "7": "BARO_INT", "8": G, "9": G, "10": "+3V3"}, "sensors")
     res("+3V3", "BARO_CSB", "10 k", "R0402", "RC0402FR-0710KL", "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
     part("U4", "TMP117", "TMP117AIDRVR", "FC01_Parts:TMP117_DRV_NoExposedPadPaste", "TMP117AIDRVR",
@@ -404,6 +406,15 @@ def design():
     # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
     # stays inside its 9 V stand-off.
     part("D10", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT_IN", "2": G}, "power")
+    # Governor RPM / frequency input on PA1 (TIM5_CH2, AF2; Rotorflight FREQ 1, ArduPilot RPM GPIO). Pad -> TVS at the pad ->
+    # series R -> Zener clamp + filter C at U1.23. PA1 internal pull-up serves open-collector sensors. Values from the Codex
+    # H/I SPICE debate (review/codex-H.md, codex-I.md): 8.4 V on the pad (powered or not) and the 4 kV pad ESD model; limits in FAB-NOTES.
+    part("J18", "Conn_01x02", "RPM: SIG GND", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "RPM_IN", "2": G}, "rpm")
+    part("D11", "D_TVS", "SD09-7", "Diode_SMD:D_SOD-323", "SD09-7", {"1": "RPM_IN", "2": G}, "rpm")
+    res("RPM_IN", "RPM", "10 k", "R0402", "RC0402FR-0710KL", "rpm")
+    # D12 3.0 V +/-2 % low-current Zener: B3V3/B3V6 clamp an 8.4 V pad fault above PA1's 4.0 V limit with the FC off (Codex I sweep).
+    part("D12", "D_Zener", "BZX38450-B3V0", "Diode_SMD:D_SOD-323", "BZX38450-B3V0X", {"1": "RPM", "2": G}, "rpm")
+    cap("RPM", G, "220 pF", "C0402", "GRM1555C1H221JA01D", "rpm")   # 220 pF: ESD margin (Codex H/I); open-drain needs >= 40 us high
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
@@ -431,7 +442,7 @@ def fmt(v): return ("%.3f" % v).rstrip("0").rstrip(".")
 def schematic(libsyms):
     pins_of = {k: sym_pins(v) for k, v in libsyms.items()}
     items = []; x_cursor = 30.0; y_cursor = 40.0; row_h = 0.0; W = 800.0
-    order = ["power", "5v", "3v3", "outputs", "mcu", "usb", "debug", "sensors", "logging", "ports", "radio", "test", "flags"]
+    order = ["power", "5v", "3v3", "outputs", "mcu", "usb", "debug", "rpm", "sensors", "logging", "ports", "radio", "test", "flags"]
     nets_used = {}
     for grp in order:
         for p in [q for q in PARTS if q["group"] == grp]:
@@ -523,7 +534,7 @@ def pcb():
         f.SetBoardOnly(True); f.SetExcludedFromBOM(True); f.SetExcludedFromPosFiles(True)
         f.Reference().SetVisible(False); f.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y))); b.Add(f)
     # parts placed by group in columns to the right of the outline (placement is done interactively)
-    col_x = {"power": 55, "5v": 72, "3v3": 87, "outputs": 102, "mcu": 122, "usb": 147, "debug": 157, "sensors": 172, "logging": 192, "ports": 212, "radio": 227, "test": 242}
+    col_x = {"power": 55, "5v": 72, "3v3": 87, "outputs": 102, "mcu": 122, "usb": 147, "debug": 157, "rpm": 162, "sensors": 172, "logging": 192, "ports": 212, "radio": 227, "test": 242}
     cur_y = {}
     for p in PARTS:
         if p["ref"].startswith("#"): continue

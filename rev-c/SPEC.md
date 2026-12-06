@@ -19,12 +19,12 @@ Rev C turns FC-01 from a 5 V bench sensor/logging board (Rev B) into a flight co
 
 ## 2. What carries over from Rev B
 
-STM32H743VIT6 (LQFP-100), ICM-42688-P, BMP390, MMC5983MA, W25Q128 (16 MB), USB-C (USBLC6-2SC6 ESD), SWD + SWO, debug UART, reset/BOOT buttons, status LEDs, the AP63203 3.3 V buck (fed from a USB VBUS / +5V diode-OR).
+STM32H743VIT6 (LQFP-100), ICM-42688-P, BMP388, MMC5983MA, W25Q128 (16 MB), USB-C (USBLC6-2SC6 ESD), SWD + SWO, debug UART, reset/BOOT buttons, status LEDs, the AP63203 3.3 V buck (fed from a USB VBUS / +5V diode-OR).
 
 ### Changes forced by Rev B findings
 - **IMU moves from I²C to its own SPI bus** (SPI2). It keeps INT1 on PC4, so the gyro can run at 8 kHz or more.
 - **Crystal added:** 8 MHz HSE on PH0/PH1, plus optional 32.768 kHz LSE on PC14/PC15 for log timestamps.
-- **Sensor interrupts wired:** MMC5983MA INT, BMP390 INT.
+- **Sensor interrupts wired:** MMC5983MA INT, BMP388 INT.
 - **Standard 30.5 mm mounting**, replacing Rev B's ad-hoc holes.
 - **USB D+/D− routed as a 90 Ω differential pair** on one layer, with U2 placed beside J1.
 
@@ -73,8 +73,9 @@ Every function below was checked against the STM32H743 datasheet (DS12110 Rev 11
 | Spare UART (VTX/telemetry) | PE0 RX, PE1 TX | UART8 | |
 | Debug UART | PA2 TX, PA3 RX | USART2 | Unchanged from Rev B |
 | ESP32-C3 link | PD8 TX, PD9 RX | USART3 | Only if the ESP32 stays (see §6) |
-| On-board sensors | PB6 SCL, PB7 SDA | I2C1 | BMP390, MMC5983MA (TMP117 optional) |
-| Baro / mag interrupts | PE12 (BMP390 INT), PE10 (MMC5983MA INT) | EXTI | |
+| On-board sensors | PB6 SCL, PB7 SDA | I2C1 | BMP388, MMC5983MA (TMP117 optional) |
+| Baro / mag interrupts | PE12 (BMP388 INT), PE10 (MMC5983MA INT) | EXTI | |
+| Governor RPM input | PA1 (J18, via D11/R40/D12/C59) | TIM5_CH2 input capture (AF2) | Rotorflight `resource FREQ 1 A01`; ArduPilot RPM GPIO |
 | Log flash | PA4 CS, PA5, PA6, PA7 | SPI1 | Unchanged from Rev B |
 | MicroSD | PC8 D0, PC9 D1, PC10 D2, PC11 D3, PC12 CK, PD2 CMD, PD3 card-detect | SDMMC1 (AF12) | 4-bit |
 | Battery voltage | PC0 | ADC123_INP10 | Divider for 9 V full scale |

@@ -24,7 +24,7 @@ kicad-cli pcb drc --schematic-parity rev-c/kicad/FC01-RevC.kicad_pcb
 Current results: ERC **0**. DRC **0 violations, 0 schematic-parity issues**, 399 unconnected (unrouted ratsnest, expected).
 
 ## What's on it
-- **MCU and sensors:** STM32H743VIT6 with an 8 MHz crystal; ICM-42688-P on its own SPI2 bus; BMP390, MMC5983MA and TMP117 on I2C1, with the barometer and magnetometer interrupts wired.
+- **MCU and sensors:** STM32H743VIT6 with an 8 MHz crystal; ICM-42688-P on its own SPI2 bus; BMP388, MMC5983MA and TMP117 on I2C1, with the barometer and magnetometer interrupts wired. Governor RPM input on PA1 (J18).
 - **Logging:** 16 MB W25Q128 flash plus a 4-bit microSD slot (Hirose DM3AT) with card detect.
 - **Power:**
   - 1S–2S input through a P-FET reverse-polarity switch and a TVS, plus an RC snubber. A second TVS (D10) clamps the raw battery input at J3.
