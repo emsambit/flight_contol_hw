@@ -21,10 +21,10 @@ All steps are scripts in `tools/`; run them with KiCad's Python (`"%LOCALAPPDATA
 
 | Item | Value |
 |---|---|
-| Tracks / vias | 1983 / 280 (271 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
+| Tracks / vias | 1983 / 287 (278 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
 | Signal layers | F.Cu 788 mm, In3.Cu 1081 mm (incl. VBAT_IN strip), B.Cu 720 mm. In1 GND, In2 +3V3, In4 GND are planes |
 | Minimum track / clearance | 0.10 / 0.10 mm |
-| Vias in SMD lands | none (`fab/via_in_pad.csv` is empty; closest is 0.026 mm short of a land, same net) |
+| Vias in SMD lands | 5 GND vias in U11's exposed pad (one also in C45.2), by design; listed in `fab/via_in_pad.csv` |
 
 ## Power copper (locked, from `preroute_power.py` / `import_route.py`)
 

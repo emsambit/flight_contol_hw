@@ -1,12 +1,12 @@
 {
  "C1": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61C226ME15L",
+  "mpn": "GRM31CR61E226ME15L",
   "pins": {
    "1": "VBAT",
    "2": "VBAT_SNUB"
   },
-  "value": "22 uF 16 V"
+  "value": "22 uF 25 V"
  },
  "C10": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -55,21 +55,21 @@
  },
  "C15": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61C226ME15L",
+  "mpn": "GRM31CR61E226ME15L",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "22 uF 16 V"
+  "value": "22 uF 25 V"
  },
  "C16": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61C226ME15L",
+  "mpn": "GRM31CR61E226ME15L",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "22 uF 16 V"
+  "value": "22 uF 25 V"
  },
  "C17": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -397,12 +397,12 @@
  },
  "C5": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61E106KA73L",
+  "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "VBAT",
    "2": "GND"
   },
-  "value": "10 uF 25 V"
+  "value": "22 uF 25 V"
  },
  "C50": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
@@ -478,21 +478,21 @@
  },
  "C58": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61E106KA73L",
+  "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "+5V_PORTS",
    "2": "GND"
   },
-  "value": "10 uF 25 V"
+  "value": "22 uF 25 V"
  },
  "C6": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
-  "mpn": "GRM21BR61E106KA73L",
+  "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "VBAT",
    "2": "GND"
   },
-  "value": "10 uF 25 V"
+  "value": "22 uF 25 V"
  },
  "C7": {
   "fp": "Capacitor_SMD:C_0805_2012Metric",
@@ -829,12 +829,12 @@
  },
  "L2": {
   "fp": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
-  "mpn": "XAL4020-392MEC",
+  "mpn": "XAL4030-332MEC",
   "pins": {
    "1": "BUCK_SW",
    "2": "+3V3"
   },
-  "value": "3.9 uH"
+  "value": "3.3 uH"
  },
  "L3": {
   "fp": "Inductor_SMD:L_0402_1005Metric",
@@ -939,21 +939,21 @@
  },
  "R15": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-0715KL",
+  "mpn": "RC0402FR-073K3L",
   "pins": {
    "1": "USB_VBUS",
    "2": "USB_VBUS_SENSE"
   },
-  "value": "15 k 1%"
+  "value": "3.3 k 1%"
  },
  "R16": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-0722KL",
+  "mpn": "RC0402FR-075K6L",
   "pins": {
    "1": "USB_VBUS_SENSE",
    "2": "GND"
   },
-  "value": "22 k 1%"
+  "value": "5.6 k 1%"
  },
  "R17": {
   "fp": "Resistor_SMD:R_0402_1005Metric",

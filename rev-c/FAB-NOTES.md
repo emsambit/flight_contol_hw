@@ -7,7 +7,7 @@ Build files come from `python tools/fab_outputs.py` and are written to `fab/`:
 | `FC01-RevC-gerbers.zip` | Gerber X2 (6 copper layers, masks, paste, silk, outline) + Excellon drill (PTH and NPTH separate) + job file |
 | `FC01-RevC-bom-jlc.csv` | Assembly BOM: Comment, Designator, Footprint, MPN |
 | `FC01-RevC-cpl.csv` | Pick-and-place, both sides, only the 140 parts in the BOM (mm, KiCad rotations: check them in the assembler's viewer) |
-| `via_in_pad.csv` | Every via that touches an SMD land (empty on this layout; see "Vias" below) |
+| `via_in_pad.csv` | Every via that touches an SMD land: the 5 ground vias in U11's exposed pad, one of which also lands in C45's ground pad (see "Vias" below) |
 
 ## Board order (JLCPCB)
 
@@ -54,7 +54,7 @@ USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) lo
 
 ## Vias
 
-- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). No via sits in an SMD land (`fab/via_in_pad.csv` is empty), but several same-net vias stop within 0.03 mm of a land: filling and capping keeps solder from wicking down them.
+- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). **This is required**: five GND vias sit inside U11's (CC2500) exposed pad, as TI's layout asks, and one of them also lands in C45's ground pad on the bottom. Filling and capping keeps the pads flat and stops solder wicking. Several other same-net vias stop within 0.03 mm of a land.
 - KiCad's board setup has "filling" and "capping" set, so the drill file and job file carry the via treatment.
 
 ## Assembly notes
@@ -64,3 +64,27 @@ USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) lo
 - J3 and J17 polarity is marked on the top silk (+ / −).
 - J17 is the **servo supply input** (pad 1 SERVO+, pad 2 GND, marked on silk). Feed it from a servo BEC, or from the battery only with HV servos. Never put 2S on standard servos.
 - 29 of 150 reference designators fit on the silkscreen; the rest are hidden (use the CPL or the KiCad board as the assembly drawing). Values and MPNs are not printed.
+
+## Design review (2026-12-06)
+
+Each circuit section was reviewed against manufacturer datasheets (battery input, 5 V buck-boost, 3.3 V and USB, ports /
+servo / buzzer, STM32 core and pin map, CC2500 radio). Changes made from it:
+
+| Change | Why |
+|---|---|
+| L2 → XAL4030-332MEC, 3.3 µH | XAL4020-392MEC does not exist (XAL4020 stops at 2.2 µH). Same land; part is 3.2 mm tall |
+| R15/R16 → 3.3 k / 5.6 k | Betaflight enables PA9's 30–50 k pull-down: with 15k/22k a 4.4 V USB port read below V_IH |
+| C5, C6, C58 → GRM21BR61E226ME44L (22 µF 25 V 0805) | 10 µF 0805 parts kept only ~5 µF at bias; same land |
+| C1, C15, C16 → GRM31CR61E226ME15L (22 µF 25 V 1206) | 16 V parts had 0.6 V headroom over the SMF9.0CA 15.4 V clamp |
+| 5 GND vias in U11 exposed pad | TI SWRS040C §28: low-inductance ground under the CC2500 |
+| 2 GND stitching vias by U10 and C8 | Shorter PGND return to the planes (no via fits inside U10's pad: it sits under U1's pins) |
+| Betaflight: DShot burst off, I²C 400 kHz, comments | Burst needs timer-update DMA the target does not map; TMP117/MMC5983 are 400 kHz parts |
+
+Known limits, accepted for this spin (check at bring-up):
+
+- **1S operation:** power a 1S build through the J3 pads. J2 (JST-SH, 1 A per contact) is fine for 2S but marginal at 3.0 V.
+- **Port short at minimum 1S** can brown out the FC (TPS2051C limits at up to 1.05 A). Recovers when the short is removed.
+- **U10 thermal pad** has no in-pad vias. Measure U10 temperature at full load on 1S at bring-up.
+- **Servo outputs** are 3.3 V logic. Check the servos accept it; feed J17 from a BEC (≤ 8.4 V).
+- **Gyro alignment:** U7 is on the bottom; set the `*_FLIP` alignment in the configurator and check signs before arming.
+- **B5819WS / SMF9.0CA** are generic part numbers: let JLC pick a stocked equivalent with the same SOD-323 / SOD-123F pinout.

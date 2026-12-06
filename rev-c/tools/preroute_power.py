@@ -65,6 +65,13 @@ def _lay():
     path("SERVO_V", B, 1.5, [(33.79, 18.72), (33.79, 30.7)])
     path("SERVO_V", B, 1.0, [(33.79, 30.7), (32.3, 32.2), (31.6, 32.9), (31.7, 33.0), (31.7, 34.6), (30.4, 35.9)])
 
+    # ---- U11 (CC2500) exposed pad: 5 GND vias into the planes (TI SWRS040C sec. 28), placed where no other net runs
+    # on any layer below the pad. Filled and capped (POFV), so they do not wick solder from the pad.
+    vias("GND", [(28.05, 6.85), (28.65, 6.85), (29.25, 6.85), (27.95, 8.65), (28.55, 8.75)], d=0.4, drill=0.2)
+    # U10 (TPS63061) PGND: the pad sits under U1's pin-1 corner, so no via fits in it; the only free spots for extra
+    # plane stitching are beside the pad and beside C8's ground.
+    vias("GND", [(14.1, 11.9), (18.73, 11.0)], d=0.4, drill=0.2)
+
 
 
 if __name__ == "__main__":

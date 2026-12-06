@@ -81,7 +81,7 @@
 #define SDCARD_DETECT_PIN   PD3
 
 #define ADC_VBAT_PIN        PC0         // 20k/10k divider
-#define ADC_CURR_PIN        PC1         // ESC current-sense output (J2 pin 3) via 5.6k/10k divider + clamp
+#define ADC_CURR_PIN        PC1         // ESC current-sense output (J2 pin 3) via 4.7k/10k divider (loaded by R7 10k through U12: gain 0.515) + clamp
 
 #define FLASH_CS_PIN        PA4
 #define GYRO_1_CS_PIN       PB12
@@ -110,7 +110,8 @@
 #define SYSTEM_HSE_MHZ      8                // Y1 8 MHz crystal
 
 #define GYRO_1_SPI_INSTANCE SPI2
-#define GYRO_1_ALIGN        CW0_DEG          // VERIFY after PCB placement: set to the IMU's orientation on the board
+#define GYRO_1_ALIGN        CW0_DEG          // SET AT BRING-UP: U7 is on the bottom side, so the correct value is a *_FLIP alignment;
+                                             // pick the yaw for the board's forward edge and check roll/pitch/yaw signs before arming
 #define FLASH_SPI_INSTANCE  SPI1
 #define RX_SPI_INSTANCE     SPI4
 #define RX_SPI_DEFAULT_PROTOCOL RX_SPI_FRSKY_X
@@ -132,5 +133,9 @@
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
 #define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 
-#define DEFAULT_DSHOT_BURST           DSHOT_DMAR_ON
+#define DEFAULT_DSHOT_BURST           DSHOT_DMAR_OFF  // only channel DMA (DMA1 S0-S7) is mapped; burst needs TIMUP DMA this target lacks
 #define ESC_SENSOR_UART               SERIAL_PORT_UART7
+
+// I2C1 carries TMP117 and MMC5983MA (both 400 kHz max); Betaflight's default is 800 kHz. I2C2 is the external GPS/compass.
+#define I2C1_CLOCKSPEED               400
+#define I2C2_CLOCKSPEED               400

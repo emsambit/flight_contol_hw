@@ -217,7 +217,7 @@ def res(a, b, val, fp, mpn, group): return part("R", "R", val, FP[fp], mpn, {"1"
 C100N = ("100 nF", "C0402", "GRM155R71C104KA88D"); C10N = ("10 nF", "C0402", "GRM155R71H103KA88D")
 C1U = ("1 uF", "C0402", "GRM155R61A105KE15D"); C2U2 = ("2.2 uF", "C0402", "GRM155R61A225KE95D")
 C10U_6 = ("10 uF 10 V", "C0603", "GRM188R61A106KE69D"); C10U_25 = ("10 uF 25 V", "C0805", "GRM21BR61E106KA73L")
-C22U_10 = ("22 uF 10 V", "C0805", "GRM21BR61A226ME44L"); C22U_16 = ("22 uF 16 V", "C1206", "GRM31CR61C226ME15L")
+C22U_10 = ("22 uF 10 V", "C0805", "GRM21BR61A226ME44L"); C22U_16 = ("22 uF 25 V", "C1206", "GRM31CR61E226ME15L")   # 25 V: the SMF9.0CA clamps at up to 15.4 V
 def r_(v, mpn): return (v, "R0402", mpn)
 
 def design():
@@ -249,7 +249,7 @@ def design():
     part("U10", "TPS63061", "TPS63061DSCR", "Package_SON:Texas_S-PWSON-N10", "TPS63061DSCR",
          {"1": "BB_L1", "2": "VBAT", "3": "VBAT", "4": "VBAT", "5": None, "6": "BB_VAUX", "7": G, "8": "+5V", "9": "+5V", "10": "BB_L2", "11": G}, "5v")
     part("L1", "L", "1.0 uH", "Inductor_SMD:L_Coilcraft_XxL4020", "XFL4020-102MEC", {"1": "BB_L1", "2": "BB_L2"}, "5v")
-    for _ in range(2): cap("VBAT", G, *C10U_25, "5v")
+    for _ in range(2): cap("VBAT", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "5v")   # U10 input: 0805 22 uF/25 V keeps ~2x the 10 uF part's capacitance at 8.4 V bias (same land)
     for _ in range(3): cap("+5V", G, *C22U_10, "5v")
     cap("BB_VAUX", G, *C100N, "5v")
     # USB power (restored 2026-12-05): USB VBUS (D2) and +5V (D8) diode-OR into REG3V3_IN, the AP63203 input only.
@@ -263,7 +263,7 @@ def design():
     part("U3", "AP63203WU-7", "AP63203WU-7", "Package_TO_SOT_SMD:SOT-23-6", "AP63203WU-7",
          {"1": "+3V3", "2": "REG3V3_IN", "3": "REG3V3_IN", "4": G, "5": "BUCK_SW", "6": "BUCK_BST"}, "3v3")
     cap("BUCK_BST", "BUCK_SW", *C100N, "3v3")
-    part("L2", "L", "3.9 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4020-392MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # AP63203 DS41326 Table 2: 3.3 V -> 3.9 uH
+    part("L2", "L", "3.3 uH", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", "XAL4030-332MEC", {"1": "BUCK_SW", "2": "+3V3"}, "3v3")   # DS41326 Table 2 asks 3.9 uH, which Coilcraft does not make in XAL4020/4030; 3.3 uH: 0.48 A ripple at 5.5 V in. XAL4030 shares the XAL4020 land (3.2 mm tall)
     cap("REG3V3_IN", G, *C10U_25, "3v3"); cap("+3V3", G, *C22U_10, "3v3"); cap("+3V3", G, *C22U_10, "3v3")
     # ---- servo power: SERVO_V is fed only through J17 (wire from the battery for HV servos, or an external BEC).
     # Never 2S on standard (4.8-6 V) servos. The +5 V servo option is removed.
@@ -311,7 +311,8 @@ def design():
     res("CC1", G, "5.1 k 1%", "R0402", "RC0402FR-075K1L", "usb"); res("CC2", G, "5.1 k 1%", "R0402", "RC0402FR-075K1L", "usb")
     part("U2", "USBLC6-2SC6", "USBLC6-2SC6", "Package_TO_SOT_SMD:SOT-23-6", "USBLC6-2SC6",
          {"1": "USB_DP", "6": "USB_DP", "3": "USB_DM", "4": "USB_DM", "2": G, "5": "USB_VBUS"}, "usb")
-    res("USB_VBUS", "USB_VBUS_SENSE", "15 k 1%", "R0402", "RC0402FR-0715KL", "usb"); res("USB_VBUS_SENSE", G, "22 k 1%", "R0402", "RC0402FR-0722KL", "usb")
+    res("USB_VBUS", "USB_VBUS_SENSE", "3.3 k 1%", "R0402", "RC0402FR-073K3L", "usb"); res("USB_VBUS_SENSE", G, "5.6 k 1%", "R0402", "RC0402FR-075K6L", "usb")
+    # PA9 (FT_u): Betaflight enables its 30-50 k pull-down. 3.3k/5.6k keeps VBUS 4.4 V >= 2.59 V (VIH 2.31 V) and an unpowered MCU at 5.5 V <= 3.46 V
     # ---- debug: Tag-Connect SWD + debug UART pads
     part("J4", "Conn_01x06", "SWD (TC2030-NL)", "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical", "",
          {"1": "+3V3", "2": "SWDIO", "3": "NRST", "4": "SWCLK", "5": G, "6": "SWO"}, "debug")
@@ -399,7 +400,7 @@ def design():
     part("U13", "TPS2051CDBV", "TPS2051CDBVR", "Package_TO_SOT_SMD:SOT-23-5", "TPS2051CDBVR",
          {"1": "+5V_PORTS", "2": G, "3": None, "4": "+5V", "5": "+5V"}, "ports")
     cap("+5V", G, *C100N, "ports")                     # IN bypass at U13 (datasheet: >= 0.1 uF close to IN)
-    cap("+5V_PORTS", G, *C10U_25, "ports")             # port bulk, inside the switch's current limit at turn-on
+    cap("+5V_PORTS", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "ports")   # port bulk (>= 10 uF effective at 5 V, TPS2051C sec. 10.1), inside the switch's current limit at turn-on
     # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
     # stays inside its 9 V stand-off.
     part("D10", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT_IN", "2": G}, "power")
