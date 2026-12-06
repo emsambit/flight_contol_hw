@@ -5,8 +5,8 @@ Build files come from `python tools/fab_outputs.py` and are written to `fab/`:
 | File | Use |
 |---|---|
 | `FC01-RevC-gerbers.zip` | Gerber X2 (6 copper layers, masks, paste, silk, outline) + Excellon drill (PTH and NPTH separate) + job file |
-| `FC01-RevC-bom-jlc.csv` | Assembly BOM: Comment, Designator, Footprint, MPN |
-| `FC01-RevC-cpl.csv` | Pick-and-place, both sides, only the 140 parts in the BOM (mm, KiCad rotations: check them in the assembler's viewer) |
+| `FC01-RevC-bom-jlc.csv` | Assembly BOM: Comment, Designator, Footprint, MPN, LCSC Part # (from `tools/jlc_lcsc.json`; empty = JLC Global Sourcing) |
+| `FC01-RevC-cpl.csv` | Pick-and-place, both sides, only the 144 parts in the BOM (mm, KiCad rotations: check them in the assembler's viewer) |
 | `via_in_pad.csv` | Every via that touches an SMD land: the 5 ground vias in U11's exposed pad, one of which also lands in C45's ground pad (see "Vias" below) |
 
 ## Board order (JLCPCB)
@@ -76,11 +76,12 @@ servo / buzzer, STM32 core and pin map, CC2500 radio). Changes made from it:
 | L2 → XAL4030-332MEC, 3.3 µH | XAL4020-392MEC does not exist (XAL4020 stops at 2.2 µH). Same land; part is 3.2 mm tall |
 | R15/R16 → 3.3 k / 5.6 k | Betaflight enables PA9's 30–50 k pull-down: with 15k/22k a 4.4 V USB port read below V_IH |
 | C5, C6, C58 → GRM21BR61E226ME44L (22 µF 25 V 0805) | 10 µF 0805 parts kept only ~5 µF at bias; same land |
-| C1, C15, C16 → GRM31CR61E226ME15L (22 µF 25 V 1206) | 16 V parts had 0.6 V headroom over the SMF9.0CA 15.4 V clamp |
+| C1, C15, C16 → 22 µF 25 V 1206 (now CL31A226KAHNNNE) | 16 V parts had 0.6 V headroom over the SMF9.0CA 15.4 V clamp |
 | 5 GND vias in U11 exposed pad | TI SWRS040C §28: low-inductance ground under the CC2500 |
 | 2 GND stitching vias by U10 and C8 | Shorter PGND return to the planes (no via fits inside U10's pad: it sits under U1's pins) |
 | U9 BMP390 → BMP388 (same land) | Rotorflight 4.6 accepts only chip ID 0x50; Betaflight, INAV and ArduPilot accept both |
 | RPM input J18 → D11 SD09-7 TVS → R40 10 k → PA1, D12 BZX38450-B3V0 + C59 220 pF | NEXUS-XR parity: governor RPM sensor (Rotorflight `FREQ`, ArduPilot RPM). Values from a 235-case SPICE sweep (`review/codex-I_rpm_debate.md`) |
+| JLC stock swaps (2026-12-06, `review/jlc-stock-2026-12-06.csv`): U1 → STM32H743VIT6TR (C5271084), Y2 → YXC X322526MQB4SI (C70573, CL 16 pF, ±10 ppm), C49/C50 → GRM1555C1H270JA01J (C3892269), C55 → GJM1555C1H1R8BB01D (C76902), C1/C15/C16 → CL31A226KAHNNNE (C12891), R2 → RL0603FR-070R47L (C326953) | The previous part numbers were out of stock or not stocked at JLC. Same values, packages and pinouts; no copper change |
 | Betaflight: DShot burst off, I²C 400 kHz, comments | Burst needs timer-update DMA the target does not map; TMP117/MMC5983 are 400 kHz parts |
 
 Known limits, accepted for this spin (check at bring-up):
@@ -96,8 +97,10 @@ Known limits, accepted for this spin (check at bring-up):
 - **RPM input:** push-pull 3.3/5 V sources to 10 kHz. Open-collector sensors use PA1's internal pull-up and need ≥ 40 µs
   high per pulse (≤ 6.25 kHz at 25 % duty). Survives 8.4 V on J18 powered or not. ESD: do a ±4 kV contact test at bring-up
   (the stacked worst case simulates 4.13 V transient at PA1). Rotorflight's frequency input accepts < 10 kHz.
-- **Sourcing to confirm in the JLC parts search before ordering:** U9 BMP388 (Bosch EOL; LCSC C779278), D11 SD09-7 and
-  D12 BZX38450-B3V0X (not found in LCSC/JLC search; use JLC Global Sourcing). Keep the ±2 % B-grade Zener: the C grade
+- **Sourcing (JLC stock checked 2026-12-06):** U3 AP63203WU-7 (C780769) and U8 MMC5983MA (C404329) had 0 stock: pre-order
+  them or use JLC Global Sourcing (U8 may be left unfitted if an external GPS compass is used). D11 SD09-7 and D12
+  BZX38450-B3V0X are not in JLC's library: JLC Global Sourcing. Do not accept SD09C-7 for D11 (bidirectional; not
+  simulated). U9 BMP388 is Bosch EOL (C779278, 8 837 in stock). Keep the ±2 % B-grade Zener: the C grade
   exceeds PA1's 4.0 V limit by 28 mV in the cold FC-off 8.4 V case. BMP390 fits U9's land if BMP388 is unavailable
   (then Rotorflight needs its BMP388 driver to accept chip ID 0x60).
 - **B5819WS / SMF9.0CA** are generic part numbers: let JLC pick a stocked equivalent with the same SOD-323 / SOD-123F pinout.

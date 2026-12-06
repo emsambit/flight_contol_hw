@@ -177,7 +177,7 @@ Changes made after the full review of `main` and the KiCad power-path simulation
 | **D10 SMF9.0CA** TVS on raw VBAT_IN at J3 | J2 pin 1 and the battery pads were unclamped ahead of Q1/D1 |
 | **J17 = SERVO+ / GND** pads (2.0 × 2.8 mm, 3.0 mm pitch) beside the servo headers; BAT+ pad removed | Servo current now has its own feed. Simulation showed servo steps on the shared path reset the FC at 1S |
 | **M8 pull-down 10 k** (was 100 k) | PA15 has an internal pull-up at reset (JTDI); 100 k could not hold the tail servo line low |
-| **HSE load caps 15 pF** (was 12 pF) for the 12 pF-CL 8 MHz crystal; **Y2 = Epson X1E0000210666 (TSX-3225, CL 16 pF)** to suit the CC2500 reference's 27 pF caps | Load capacitance matched to CL with about 5 pF stray |
+| **HSE load caps 15 pF** (was 12 pF) for the 12 pF-CL 8 MHz crystal; **Y2 = 26 MHz, CL 16 pF (YXC X322526MQB4SI; was Epson X1E0000210666)** to suit the CC2500 reference's 27 pF caps | Load capacitance matched to CL with about 5 pF stray |
 | **Board 40 × 40 mm**, same 30.5 mm M3 pattern; all parts re-placed and the board re-routed | The parts did not fit 36 × 36 (or 38 × 36) with routing room |
 | **JLC 6-layer stackup** in the board file (F / GND / 3V3 / signal / GND / B, 1.6 mm, ENIG), filled and capped vias (IPC-4761 Type VII) | Defines the 50 Ω RF and 90 Ω USB widths and allows via-in-pad |
 

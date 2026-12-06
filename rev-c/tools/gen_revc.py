@@ -217,7 +217,7 @@ def res(a, b, val, fp, mpn, group): return part("R", "R", val, FP[fp], mpn, {"1"
 C100N = ("100 nF", "C0402", "GRM155R71C104KA88D"); C10N = ("10 nF", "C0402", "GRM155R71H103KA88D")
 C1U = ("1 uF", "C0402", "GRM155R61A105KE15D"); C2U2 = ("2.2 uF", "C0402", "GRM155R61A225KE95D")
 C10U_6 = ("10 uF 10 V", "C0603", "GRM188R61A106KE69D"); C10U_25 = ("10 uF 25 V", "C0805", "GRM21BR61E106KA73L")
-C22U_10 = ("22 uF 10 V", "C0805", "GRM21BR61A226ME44L"); C22U_16 = ("22 uF 25 V", "C1206", "GRM31CR61E226ME15L")   # 25 V: the SMF9.0CA clamps at up to 15.4 V
+C22U_10 = ("22 uF 10 V", "C0805", "GRM21BR61A226ME44L"); C22U_16 = ("22 uF 25 V", "C1206", "CL31A226KAHNNNE")   # 25 V: the SMF9.0CA clamps at up to 15.4 V. Samsung X5R (JLC basic C12891); GRM31CR61E226ME15L not stocked at JLC
 def r_(v, mpn): return (v, "R0402", mpn)
 
 def design():
@@ -232,7 +232,7 @@ def design():
     # the Zener holds |VGS| <= ~10 V (10 k above limits its current).
     part("D7", "D_Zener", "BZT52C10S", "Diode_SMD:D_SOD-323", "BZT52C10S", {"1": "VBAT", "2": "PFET_G"}, "power")
     part("D1", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT", "2": G}, "power")
-    cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RC0603FR-070R47L", "power")
+    cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RL0603FR-070R47L", "power")   # Yageo low-ohm series (LCSC C326953)
     res("VBAT", "VBAT_SENSE", "20 k 1%", "R0402", "RC0402FR-0720KL", "power"); res("VBAT_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("VBAT_SENSE", G, *C100N, "power")
     # Divide the specified 0-5 V ESC signal before the powered-off-protected switch.
@@ -288,7 +288,7 @@ def design():
            "PE2": "RF_SCK", "PE5": "RF_MISO", "PE6": "RF_MOSI", "PE4": "RF_CS", "PE3": "RF_GDO0", "PE15": "RF_GDO2",
            "VDD": "+3V3", "VBAT": "+3V3", "VSS": G, "VSSA": G, "VDDA": "VDDA", "VREF+": "VDDA", "VCAP1": "VCORE", "VCAP2": "VCORE",
            "NRST": "NRST", "BOOT0": "BOOT0"}
-    part("U1", "STM32H743VIT6", "STM32H743VIT6", "Package_QFP:LQFP-100_14x14mm_P0.5mm", "STM32H743VIT6", {"@names": mcu}, "mcu")
+    part("U1", "STM32H743VIT6", "STM32H743VIT6", "Package_QFP:LQFP-100_14x14mm_P0.5mm", "STM32H743VIT6TR", {"@names": mcu}, "mcu")   # TR = same die on tape and reel (LCSC C5271084)
     for _ in range(5): cap("+3V3", G, *C100N, "mcu")
     cap("+3V3", G, *C10U_6, "mcu")
     cap("VCORE", G, *C2U2, "mcu"); cap("VCORE", G, *C2U2, "mcu")
@@ -380,10 +380,10 @@ def design():
     cap("RF_DCOUPL", G, "100 nF", "C0402", "GRM155R61A104KA01D", "radio")                     # C51 (1.8 V core regulator)
     res("RF_RBIAS", G, "56 k 1%", "R0402", "RC0402FR-0756KL", "radio")                        # R171
     res("+3V3", "RF_CS", "10 k", "R0402", "RC0402FR-0710KL", "radio")                         # radio deselected while the MCU boots
-    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "X1E0000210666",   # Epson TSX-3225 26 MHz, CL 16 pF, +-10 ppm: matches 27 pF C81/C101 (SWRS040C Table 32)
+    part("Y2", "Crystal_GND24", "26 MHz", "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm", "X322526MQB4SI",   # YXC 26 MHz 3225, CL 16 pF, +-10 ppm (LCSC C70573; same pinout as Y1): matches 27 pF C81/C101 (SWRS040C Table 32). Was Epson X1E0000210666, not at JLC
         
          {"1": "RF_XQ1", "2": G, "3": "RF_XQ2", "4": G}, "radio")
-    cap("RF_XQ1", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio"); cap("RF_XQ2", G, "27 pF", "C0402", "GRM1555C1H270JA01D", "radio")  # C81, C101
+    cap("RF_XQ1", G, "27 pF", "C0402", "GRM1555C1H270JA01J", "radio"); cap("RF_XQ2", G, "27 pF", "C0402", "GRM1555C1H270JA01J", "radio")  # C81, C101
     # balun + LC filter (Figure 3): RF_P -C121- P1 (C122 to GND) -L121- J ; RF_N -C131- N1 (L131 to GND) -C132- J ; J (C123) -L122- ANT (C124)
     cap("RF_P", "RF_P1", "100 pF", "C0402", "GRM1555C1H101JA01D", "radio")                    # C121 DC block
     cap("RF_P1", G, "1.0 pF", "C0402", "GRM1555C1H1R0CA01D", "radio")                         # C122
@@ -391,7 +391,7 @@ def design():
     cap("RF_N", "RF_N1", "100 pF", "C0402", "GRM1555C1H101JA01D", "radio")                    # C131 DC block
     part("L4", "L", "1.2 nH", "Inductor_SMD:L_0402_1005Metric", "LQG15HS1N2S02D", {"1": "RF_N1", "2": G}, "radio")        # L131
     cap("RF_N1", "RF_J", "1.0 pF", "C0402", "GRM1555C1H1R0CA01D", "radio")                    # C132
-    cap("RF_J", G, "1.8 pF", "C0402", "GRM1555C1H1R8CA01D", "radio")                          # C123
+    cap("RF_J", G, "1.8 pF", "C0402", "GJM1555C1H1R8BB01D", "radio")                          # C123 (Murata high-Q, +-0.1 pF)
     part("L5", "L", "1.2 nH", "Inductor_SMD:L_0402_1005Metric", "LQG15HS1N2S02D", {"1": "RF_J", "2": "RF_ANT"}, "radio")  # L122
     cap("RF_ANT", G, "1.5 pF", "C0402", "GRM1555C1H1R5CA01D", "radio")                        # C124
     part("J16", "Conn_Coaxial", "ANT u.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", "U.FL-R-SMT-1(10)",

@@ -1,7 +1,7 @@
 {
  "C1": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61E226ME15L",
+  "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "VBAT",
    "2": "VBAT_SNUB"
@@ -55,7 +55,7 @@
  },
  "C15": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61E226ME15L",
+  "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
@@ -64,7 +64,7 @@
  },
  "C16": {
   "fp": "Capacitor_SMD:C_1206_3216Metric",
-  "mpn": "GRM31CR61E226ME15L",
+  "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
@@ -388,7 +388,7 @@
  },
  "C49": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H270JA01D",
+  "mpn": "GRM1555C1H270JA01J",
   "pins": {
    "1": "RF_XQ1",
    "2": "GND"
@@ -406,7 +406,7 @@
  },
  "C50": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H270JA01D",
+  "mpn": "GRM1555C1H270JA01J",
   "pins": {
    "1": "RF_XQ2",
    "2": "GND"
@@ -451,7 +451,7 @@
  },
  "C55": {
   "fp": "Capacitor_SMD:C_0402_1005Metric",
-  "mpn": "GRM1555C1H1R8CA01D",
+  "mpn": "GJM1555C1H1R8BB01D",
   "pins": {
    "1": "RF_J",
    "2": "GND"
@@ -1020,7 +1020,7 @@
  },
  "R2": {
   "fp": "Resistor_SMD:R_0603_1608Metric",
-  "mpn": "RC0603FR-070R47L",
+  "mpn": "RL0603FR-070R47L",
   "pins": {
    "1": "VBAT_SNUB",
    "2": "GND"
@@ -1322,7 +1322,7 @@
  },
  "U1": {
   "fp": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
-  "mpn": "STM32H743VIT6",
+  "mpn": "STM32H743VIT6TR",
   "pins": {
    "1": "RF_SCK",
    "10": "GND",
@@ -1627,7 +1627,7 @@
  },
  "Y2": {
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
-  "mpn": "X1E0000210666",
+  "mpn": "X322526MQB4SI",
   "pins": {
    "1": "RF_XQ1",
    "2": "GND",

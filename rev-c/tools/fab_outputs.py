@@ -6,7 +6,7 @@ Outputs (rev-c/fab/):
   gerbers/      Gerber X2 for all 6 copper layers, masks, paste, silk, Edge.Cuts, plus Excellon drill (PTH/NPTH split) and job file
   FC01-RevC-gerbers.zip
   FC01-RevC-cpl.csv   pick-and-place, both sides, JLC column names (Designator, Mid X, Mid Y, Layer, Rotation)
-  FC01-RevC-bom-jlc.csv  JLC BOM (Comment, Designator, Footprint, MPN)
+  FC01-RevC-bom-jlc.csv  JLC BOM (Comment, Designator, Footprint, MPN, LCSC Part #)
   via_in_pad.csv      every via whose drill or annulus overlaps an SMD pad land (these must be POFV, IPC-4761 Type VII)
 Rotations in the CPL are KiCad's; check them in the assembler's viewer before ordering."""
 import os, subprocess, sys, csv, zipfile, shutil, json
@@ -27,6 +27,13 @@ with zipfile.ZipFile(os.path.join(OUT, "FC01-RevC-gerbers.zip"), "w", zipfile.ZI
 
 run("sch", "export", "bom", "--fields", "Value,Reference,Footprint,MPN", "--labels", "Comment,Designator,Footprint,MPN",
     "--group-by", "Value,Footprint,MPN", "--ref-range-delimiter", "", "--exclude-dnp", "-o", os.path.join(OUT, "FC01-RevC-bom-jlc.csv"), SCH)
+# JLC matches parts by the "LCSC Part #" column; the MPN -> LCSC map is jlc_lcsc.json (empty = JLC Global Sourcing)
+LCSC = json.load(open(os.path.join(HERE, "jlc_lcsc.json"), encoding="utf-8"))["lcsc"]
+with open(os.path.join(OUT, "FC01-RevC-bom-jlc.csv"), newline="", encoding="utf-8") as f: bom = list(csv.reader(f))
+missing = sorted({r[3] for r in bom[1:] if r[3] not in LCSC})
+if missing: sys.exit("no LCSC entry in jlc_lcsc.json for: " + ", ".join(missing))
+with open(os.path.join(OUT, "FC01-RevC-bom-jlc.csv"), "w", newline="", encoding="utf-8") as f:
+    csv.writer(f, quoting=csv.QUOTE_ALL).writerows([bom[0] + ["LCSC Part #"]] + [r + [LCSC[r[3]]] for r in bom[1:]])
 with open(os.path.join(OUT, "FC01-RevC-bom-jlc.csv"), newline="") as f:   # the CPL lists only parts the BOM places
     placed = {d.strip() for r in csv.DictReader(f) for d in r["Designator"].split(",")}
 pos = os.path.join(OUT, "pos.csv")

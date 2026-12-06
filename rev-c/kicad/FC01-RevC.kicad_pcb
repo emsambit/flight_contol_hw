@@ -807,7 +807,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226ME15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -3528,7 +3528,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H270JA01D"
+		(property "MPN" "GRM1555C1H270JA01J"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -6674,7 +6674,7 @@
 				)
 			)
 		)
-		(property "MPN" "X1E0000210666"
+		(property "MPN" "X322526MQB4SI"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9245,7 +9245,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM31CR61E226ME15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9724,7 +9724,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H1R8CA01D"
+		(property "MPN" "GJM1555C1H1R8BB01D"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12046,7 +12046,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H270JA01D"
+		(property "MPN" "GRM1555C1H270JA01J"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -13646,7 +13646,7 @@
 				)
 			)
 		)
-		(property "MPN" "STM32H743VIT6"
+		(property "MPN" "STM32H743VIT6TR"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -17999,7 +17999,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0603FR-070R47L"
+		(property "MPN" "RL0603FR-070R47L"
 			(at 0 0 270)
 			(layer "B.SilkS")
 			(hide yes)
@@ -24978,7 +24978,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "GRM31CR61E226ME15L"
+		(property "MPN" "CL31A226KAHNNNE"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
