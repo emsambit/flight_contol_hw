@@ -22,21 +22,22 @@ All steps are scripts in `tools/`; run them with KiCad's Python (`"%LOCALAPPDATA
 
 | Item | Value |
 |---|---|
-| Tracks / vias | 2005 / 292 (283 × 0.40/0.20, 7 × 0.50/0.25, 2 × 0.60/0.30), all through, POFV |
+| Tracks / vias | 2008 / 304 (284 × 0.40/0.20, 16 × 0.50/0.25, 4 × 0.60/0.30), all through, POFV. Includes the 2026-12-07 layout-review fixes L1–L6 |
 | Signal layers | F.Cu 788 mm, In3.Cu 1081 mm (incl. VBAT_IN strip), B.Cu 720 mm. In1 GND, In2 +3V3, In4 GND are planes |
 | Minimum track / clearance | 0.10 / 0.10 mm |
-| Vias in SMD lands | 5 GND vias in U11's exposed pad (one also in C45.2), by design; 4 on the RPM input (U1.23, C59.1, D11.2, J18.2). All in `fab/via_in_pad.csv` |
+| Vias in SMD lands | 15, by design: 5 GND in U11's exposed pad (one also in C45.2), 2 GND thermal vias in U10's exposed pad, 3 GND in J17.2 and 1 SERVO_V touching J17.1 (annulus only), 4 on the RPM input (U1.23, C59.1, D11.2, J18.2). All in `fab/via_in_pad.csv` |
 
 ## Power copper (locked, from `preroute_power.py` / `import_route.py`)
 
 | Net | Copper | Extracted R (tracks + vias only) |
 |---|---|---|
-| VBAT_IN (J3 → Q1) | F.Cu 1.5 mm, 4-via cluster, In3.Cu 2.2 mm strip + In4.Cu 2.2 mm zone along the left edge, 3-via cluster, B.Cu 3 × 0.6 mm | 19.7 mΩ |
+| VBAT_IN (J2.1 → In3 strip) | F.Cu 0.6 mm to 3 × 0.50/0.25 vias, In3.Cu 1.0 mm riser + 0.9–1.0 mm run to the strip at (8.1, 33.5); J2.2 has a 3 × 0.50/0.25 GND via bank | — |
+| VBAT_IN (J3 → Q1) | F.Cu 1.5 mm, 4-via cluster, In3.Cu 2.2 mm strip + In4.Cu 2.2 mm zone along the left edge, 3-via cluster, B.Cu 0.6 mm via chain with two square drops into Q1.3 | 19.7 mΩ |
 | VBAT (Q1 → U10) | B.Cu 0.3–0.8 mm | 5.1 mΩ |
 | BB_L1 / BB_L2 (U10 ↔ L1) | B.Cu 0.7 mm | 2.3 / 0.25 mΩ |
 | +5V (U10 → D8, U10 → U13) | 0.4–0.6 mm | 46 / 40 mΩ |
 | +5V_PORTS (U13 → J7/J8/J9) | 0.4 mm (0.15 mm last stub to J9) | 16 / 13 / 77 mΩ |
-| SERVO_V (J17 → J11–J14 pin 2) | 1.5 mm F.Cu + 1.5 mm B.Cu + F/B pours, 2 × 0.6 mm vias | 0.7–3.3 mΩ |
+| SERVO_V (J17 → J11–J14 pin 2) | 1.5 mm F.Cu + 1.5 mm B.Cu + F/B pours, 4 × 0.6 mm vias at the J17.1 launch, header pin 2 PTHs tie F/B every 3.68 mm; J17.2 has 3 × 0.5 mm GND vias in the pad | 0.7–3.3 mΩ |
 
 ## Timing-critical nets
 

@@ -7,7 +7,7 @@ Build files come from `python tools/fab_outputs.py` and are written to `fab/`:
 | `FC01-RevC-gerbers.zip` | Gerber X2 (6 copper layers, masks, paste, silk, outline) + Excellon drill (PTH and NPTH separate) + job file |
 | `FC01-RevC-bom-jlc.csv` | Assembly BOM: Comment, Designator, Footprint, MPN, LCSC Part # (from `tools/jlc_lcsc.json`; empty = JLC Global Sourcing) |
 | `FC01-RevC-cpl.csv` | Pick-and-place, both sides, only the 144 parts in the BOM (mm, KiCad rotations: check them in the assembler's viewer) |
-| `via_in_pad.csv` | Every via that touches an SMD land: the 5 ground vias in U11's exposed pad, one of which also lands in C45's ground pad (see "Vias" below) |
+| `via_in_pad.csv` | Every via that touches an SMD land: 15 in all (U11 and U10 exposed pads, J17 solder pads, RPM input; see "Vias" below) |
 
 ## Board order (JLCPCB)
 
@@ -54,7 +54,7 @@ USB is full speed (12 Mbit/s). The routed pair is 46 mm (D+) and 60 mm (D−) lo
 
 ## Vias
 
-- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). **This is required**: five GND vias sit inside U11's (CC2500) exposed pad, as TI's layout asks, and one of them also lands in C45's ground pad on the bottom. Filling and capping keeps the pads flat and stops solder wicking. Several other same-net vias stop within 0.03 mm of a land. The RPM routing adds four more in-pad vias (U1.23 PA1, C59.1, D11.2, J18.2): U1.23 has no room for a via beside its lead. `fab/via_in_pad.csv` lists all ten.
+- All vias are through vias, filled and capped (POFV, free on JLC 6-layer). **This is required**: five GND vias sit inside U11's (CC2500) exposed pad, as TI's layout asks, and one of them also lands in C45's ground pad on the bottom. Filling and capping keeps the pads flat and stops solder wicking. Several other same-net vias stop within 0.03 mm of a land. The RPM routing adds four more in-pad vias (U1.23 PA1, C59.1, D11.2, J18.2): U1.23 has no room for a via beside its lead. The 2026-12-07 layout review added two GND thermal vias in U10's exposed pad (TI SLVSA92C §11), three GND vias in J17.2 and one SERVO_V via whose annulus touches J17.1. `fab/via_in_pad.csv` lists all fifteen.
 - KiCad's board setup has "filling" and "capping" set, so the drill file and job file carry the via treatment.
 
 ## Assembly notes
@@ -78,7 +78,7 @@ servo / buzzer, STM32 core and pin map, CC2500 radio). Changes made from it:
 | C5, C6, C58 → GRM21BR61E226ME44L (22 µF 25 V 0805) | 10 µF 0805 parts kept only ~5 µF at bias; same land |
 | C1, C15, C16 → 22 µF 25 V 1206 (now CL31A226KAHNNNE) | 16 V parts had 0.6 V headroom over the SMF9.0CA 15.4 V clamp |
 | 5 GND vias in U11 exposed pad | TI SWRS040C §28: low-inductance ground under the CC2500 |
-| 2 GND stitching vias by U10 and C8 | Shorter PGND return to the planes (no via fits inside U10's pad: it sits under U1's pins) |
+| 2 GND stitching vias by U10 and C8, plus 2 GND vias in U10's exposed pad | Shorter PGND return and a thermal path to In1/In4. Only two fit in the pad: In3 signals and U1's pins on F.Cu take the rest |
 | U9 BMP390 → BMP388 (same land) | Rotorflight 4.6 accepts only chip ID 0x50; Betaflight, INAV and ArduPilot accept both |
 | RPM input J18 → D11 SD09-7 TVS → R40 10 k → PA1, D12 BZX38450-B3V0 + C59 220 pF | NEXUS-XR parity: governor RPM sensor (Rotorflight `FREQ`, ArduPilot RPM). Values from a 235-case SPICE sweep (`review/codex-I_rpm_debate.md`) |
 | JLC stock swaps (2026-12-06, `review/jlc-stock-2026-12-06.csv`): U1 → STM32H743VIT6TR (C5271084), Y2 → YXC X322526MQB4SI (C70573, CL 16 pF, ±10 ppm), C49/C50 → GRM1555C1H270JA01J (C3892269), C55 → GJM1555C1H1R8BB01D (C76902), C1/C15/C16 → CL31A226KAHNNNE (C12891), R2 → RL0603FR-070R47L (C326953) | The previous part numbers were out of stock or not stocked at JLC. Same values, packages and pinouts; no copper change |
@@ -91,7 +91,7 @@ Known limits, accepted for this spin (check at bring-up):
   TPS63061 input dips below its 2.5 V rated minimum (2.50 V cold start on a 2.8 V cell; 2.38 V with servos stalling 6 A
   on the same 1S pack). Keep 1S cells above 3.0 V under load and power servos from a BEC, never from the 1S pack.
 - **Port short at minimum 1S** can brown out the FC (TPS2051C limits at up to 1.05 A). Recovers when the short is removed.
-- **U10 thermal pad** has no in-pad vias. Measure U10 temperature at full load on 1S at bring-up.
+- **U10 thermal pad** has two in-pad GND vias (TI asks for more; no room). Measure U10 temperature at full load on 1S at bring-up.
 - **Servo outputs** are 3.3 V logic. Check the servos accept it; feed J17 from a BEC (≤ 8.4 V).
 - **2S heli with ESC harness:** feed the FC through J2.1 only, leave J3 unwired, and verify ground return current and servo supply transients per [INSTALL-HELI.md](INSTALL-HELI.md).
 - **Gyro alignment:** U7 is on the bottom; set the `*_FLIP` alignment in the configurator and check signs before arming.
