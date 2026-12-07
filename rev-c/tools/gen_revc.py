@@ -233,7 +233,9 @@ def design():
     part("D7", "D_Zener", "BZT52C10S", "Diode_SMD:D_SOD-323", "BZT52C10S", {"1": "VBAT", "2": "PFET_G"}, "power")
     part("D1", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT", "2": G}, "power")
     cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RL0603FR-070R47L", "power")   # Yageo low-ohm series (LCSC C326953)
-    res("VBAT", "VBAT_SENSE", "20 k 1%", "R0402", "RC0402FR-0720KL", "power"); res("VBAT_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
+    # VBAT divider 41.2k/10k (gain 1/5.12; peer review 2026-12-07): 8.4 V -> 1.64 V, D1 clamp 15.4 V -> 3.06 V worst case,
+    # a 3S pack by mistake (12.6 V) -> 2.48 V, all below PC0's 4.0 V abs max. Firmware scale: BF/RF 51, INAV 512, ArduPilot 5.12.
+    res("VBAT", "VBAT_SENSE", "41.2 k 1%", "R0402", "RC0402FR-0741K2L", "power"); res("VBAT_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("VBAT_SENSE", G, *C100N, "power")
     # Divide the specified 0-5 V ESC signal before the powered-off-protected switch.
     res("ESC_CUR", "CUR_DIV", "4.7 k 1%", "R0402", "RC0402FR-074K7L", "power")

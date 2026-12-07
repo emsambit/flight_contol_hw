@@ -128,7 +128,7 @@ def main():
 #define SDIO_D3_PIN         {P['SD_D3']}
 #define SDCARD_DETECT_PIN   {P['SD_DETECT']}
 
-#define ADC_VBAT_PIN        {P['VBAT']}         // 20k/10k divider
+#define ADC_VBAT_PIN        {P['VBAT']}         // 41.2k/10k divider (1/5.12)
 #define ADC_CURR_PIN        {P['CURR']}         // ESC current-sense output (J2 pin 3) via 4.7k/10k divider (loaded by R7 10k through U12: gain 0.515) + clamp
 
 #define FLASH_CS_PIN        {P['FLASH_CS']}
@@ -149,8 +149,8 @@ def main():
 #define SYSTEM_HSE_MHZ      8                // Y1 8 MHz crystal
 
 #define GYRO_1_SPI_INSTANCE SPI2
-#define GYRO_1_ALIGN        CW0_DEG          // SET AT BRING-UP: U7 is on the bottom side, so the correct value is a *_FLIP alignment;
-                                             // pick the yaw for the board's forward edge and check roll/pitch/yaw signs before arming
+#define GYRO_1_ALIGN        CW0_DEG_FLIP     // U7 is on the bottom side (same as the Rotorflight/INAV targets). VERIFY roll/pitch/yaw
+                                             // signs in the Setup tab before arming; adjust align_board_yaw for the forward edge
 #define FLASH_SPI_INSTANCE  SPI1
 #define RX_SPI_INSTANCE     SPI4
 #define RX_SPI_DEFAULT_PROTOCOL RX_SPI_FRSKY_X
@@ -168,7 +168,7 @@ def main():
 #define LED0_INVERTED                        // VERIFY: status LED is active-high (PA0 -> 1k -> LED -> GND)
 
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
-#define DEFAULT_VOLTAGE_METER_SCALE   30     // (20k + 10k) / 10k = 3 -> scale 30
+#define DEFAULT_VOLTAGE_METER_SCALE   51     // (41.2k + 10k) / 10k = 5.12 -> scale 51 (calibrate with a multimeter)
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
 #define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 

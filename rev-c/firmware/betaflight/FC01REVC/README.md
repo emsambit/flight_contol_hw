@@ -47,17 +47,17 @@ Some define names change between Betaflight releases. If the build reports an un
 | UART6 | PC6/PC7 | RC receiver port J7 (ELRS/CRSF, SBUS) |
 | UART7 RX | PE7 | ESC telemetry |
 | UART8 | PE1/PE0 | Spare J9: digital VTX (MSP DisplayPort) |
-| VBAT / current | PC0 (scale 30) / PC1 | 20k/10k divider; current from the ESC |
+| VBAT / current | PC0 (scale 51) / PC1 | 41.2k/10k divider (1/5.12); current from the ESC |
 | Beeper / LED / USB detect | PB0 (TIM3_CH3) / PA0 / PA9 | Beeper moved from PD11 (no timer) so a passive buzzer can be driven |
 
 ## First setup in Betaflight Configurator
 
-1. **Board orientation:** set `align_board_*` once the IMU's position on the PCB is fixed. The layout isn't done yet, so `GYRO_1_ALIGN` is a placeholder.
+1. **Board orientation:** the IMU (U7) is on the bottom side, so the target uses `GYRO_1_ALIGN CW0_DEG_FLIP`. Tilt the board in the Setup tab and check roll, pitch and yaw signs; set `align_board_yaw` for your forward edge.
 2. **Receiver:**
    - *On-board CC2500:* Receiver tab → **SPI Rx**, provider **FRSKY_X** (or D/SFHSS/Redpine to match your transmitter). Bind with `bind_rx` in the CLI, with the transmitter in bind mode. The 2.4 GHz antenna goes on u.FL J16.
    - *ELRS/CRSF receiver on J7:* Ports tab → UART6 **Serial Rx**; Receiver tab → **Serial**, **CRSF**.
 3. **Motors (quad):** Motors tab → DShot300/600, and turn on **bidirectional DShot** for RPM filtering. The 4-in-1 ESC connects to J2 (VBAT, GND, current, telemetry, M1–M4). **Check your ESC harness pinout against J2 before connecting.** Then use the Configurator's motor-reordering tool to match your frame.
-4. **Battery:** VBAT scale 30 should read correctly. Calibrate it with a multimeter. Current scale = 10 × the ESC's current-sensor sensitivity in mV/A × 0.51546. For a 400 mV/A output, start at 2062 and calibrate.
+4. **Battery:** VBAT scale 51 should read within about 1%. Calibrate it with a multimeter. Current scale = 10 × the ESC's current-sensor sensitivity in mV/A × 0.51546. For a 400 mV/A output, start at 2062 and calibrate.
 5. **Props off** for all tests until the motor direction and order are confirmed.
 
 ## Helicopter use

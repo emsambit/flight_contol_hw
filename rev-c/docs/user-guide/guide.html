@@ -510,7 +510,7 @@ save</pre>
   </ol>
   <h3>Voltage, current and failsafe</h3>
   <ul>
-    <li><strong>Battery.</strong> Select ADC sources for the pack divider and ESC current input. Start with the target voltage scale of 30 and compare against a multimeter at the pack. For current, zero the offset with motors stopped and compare with a trusted meter under load. The target’s example current scale is 2062 for an ESC that outputs 400 mV/A. Calibrate for your ESC. Regeneration can read as zero.</li>
+    <li><strong>Battery.</strong> Select ADC sources for the pack divider and ESC current input. Start with the target voltage scale (512 with divider 100, i.e. 5.12 for the 41.2 kΩ/10 kΩ divider) and compare against a multimeter at the pack. For current, zero the offset with motors stopped and compare with a trusted meter under load. The target’s example current scale is 2062 for an ESC that outputs 400 mV/A. Calibrate for your ESC. Regeneration can read as zero.</li>
     <li><strong>Modes and Failsafe.</strong> Assign a deliberate arm switch and accessible throttle hold/cut. Configure receiver link loss to let the FC detect failsafe and use a motor-stop failsafe for the initial heli setup. Test link loss with blades removed and both motors under safe control. Confirm both drives stop, stay stopped when the link comes back and require deliberate rearming.</li>
   </ul>
 </section>

@@ -1119,12 +1119,12 @@
  },
  "R3": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-0720KL",
+  "mpn": "RC0402FR-0741K2L",
   "pins": {
    "1": "VBAT",
    "2": "VBAT_SENSE"
   },
-  "value": "20 k 1%"
+  "value": "41.2 k 1%"
  },
  "R30": {
   "fp": "Resistor_SMD:R_0402_1005Metric",

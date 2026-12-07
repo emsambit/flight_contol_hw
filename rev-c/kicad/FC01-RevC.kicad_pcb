@@ -12731,7 +12731,7 @@
 				)
 			)
 		)
-		(property "Value" "20 k 1%"
+		(property "Value" "41.2 k 1%"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(uuid "2c0293b6-293b-4c08-9479-dd1d1ff9854c")
@@ -12776,7 +12776,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-0720KL"
+		(property "MPN" "RC0402FR-0741K2L"
 			(at 0 0 270)
 			(layer "F.SilkS")
 			(hide yes)
