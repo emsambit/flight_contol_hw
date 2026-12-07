@@ -1,0 +1,13 @@
+t_ms,event
+0,"pack connected, FC boots"
+8,main motor spool-up starts
+12,hover; staggered cyclic servo moves
+15,"collective punch: main 35 A, tail 6 A with yaw corrections, 3 servos 2.2 A each"
+17,3 servos brake together (back-EMF into SERVO_V)
+21,"throttle chop (autorotation): main ESC regen -8 A, tail brake"
+21.2,"collective full down, then brake at 23.2"
+27,bailout: main 30 A in 0.5 ms
+31.5,back to hover
+33,"S2 stalls (3 A, binding) for 4 ms"
+38,fast cyclic jitter on all 3 servos
+45,end

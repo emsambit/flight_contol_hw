@@ -1164,12 +1164,12 @@
  },
  "R34": {
   "fp": "Resistor_SMD:R_0402_1005Metric",
-  "mpn": "RC0402FR-0710KL",
+  "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "M8",
    "2": "GND"
   },
-  "value": "10 k"
+  "value": "4.7 k"
  },
  "R35": {
   "fp": "Resistor_SMD:R_0402_1005Metric",

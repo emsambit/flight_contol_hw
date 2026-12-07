@@ -1,0 +1,2847 @@
+{
+"parts": [
+[
+"V1",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "BAT_OC",
+"2": "PACK_N"
+},
+"pack open-circuit 7.6 V, connected over 0.5 ms (hot-plug: see fc01c_power_sim)"
+],
+[
+"R201",
+"Device:R",
+"0.03",
+{
+"1": "BAT_OC",
+"2": "PACK_PI"
+},
+"pack internal resistance"
+],
+[
+"R210",
+"Device:R",
+"0.0015",
+{
+"1": "PACK_PI",
+"2": "PL_P"
+},
+"pack lead + XT30 (P)"
+],
+[
+"L210",
+"Device:L",
+"20n",
+{
+"1": "PL_P",
+"2": "DIST_P"
+},
+"pack lead inductance"
+],
+[
+"RD210",
+"Device:R",
+"5",
+{
+"1": "PL_P",
+"2": "DIST_P"
+},
+"wiring loss damping"
+],
+[
+"R211",
+"Device:R",
+"0.0015",
+{
+"1": "PACK_N",
+"2": "PL_N"
+},
+"pack lead + XT30 (N)"
+],
+[
+"L211",
+"Device:L",
+"20n",
+{
+"1": "PL_N",
+"2": "DIST_N"
+},
+"pack lead inductance"
+],
+[
+"RD211",
+"Device:R",
+"5",
+{
+"1": "PL_N",
+"2": "DIST_N"
+},
+"wiring loss damping"
+],
+[
+"R301",
+"Device:R",
+"0.002",
+{
+"1": "DIST_P",
+"2": "ESCL_LP"
+},
+"main ESC power lead (+)"
+],
+[
+"L301",
+"Device:L",
+"40n",
+{
+"1": "ESCL_LP",
+"2": "ESC_P"
+},
+"main ESC power lead (+) inductance"
+],
+[
+"RD301",
+"Device:R",
+"5",
+{
+"1": "ESCL_LP",
+"2": "ESC_P"
+},
+"wiring loss damping"
+],
+[
+"R302",
+"Device:R",
+"0.002",
+{
+"1": "DIST_N",
+"2": "ESCL_LN"
+},
+"main ESC power lead (-)"
+],
+[
+"L302",
+"Device:L",
+"40n",
+{
+"1": "ESCL_LN",
+"2": "ESC_N"
+},
+"main ESC power lead (-) inductance"
+],
+[
+"RD302",
+"Device:R",
+"5",
+{
+"1": "ESCL_LN",
+"2": "ESC_N"
+},
+"wiring loss damping"
+],
+[
+"R303",
+"Device:R",
+"0.004",
+{
+"1": "DIST_P",
+"2": "TAILL_LP"
+},
+"tail ESC power lead (+)"
+],
+[
+"L303",
+"Device:L",
+"60n",
+{
+"1": "TAILL_LP",
+"2": "TAIL_P"
+},
+"tail ESC power lead (+) inductance"
+],
+[
+"RD303",
+"Device:R",
+"5",
+{
+"1": "TAILL_LP",
+"2": "TAIL_P"
+},
+"wiring loss damping"
+],
+[
+"R304",
+"Device:R",
+"0.004",
+{
+"1": "DIST_N",
+"2": "TAILL_LN"
+},
+"tail ESC power lead (-)"
+],
+[
+"L304",
+"Device:L",
+"60n",
+{
+"1": "TAILL_LN",
+"2": "TAIL_N"
+},
+"tail ESC power lead (-) inductance"
+],
+[
+"RD304",
+"Device:R",
+"5",
+{
+"1": "TAILL_LN",
+"2": "TAIL_N"
+},
+"wiring loss damping"
+],
+[
+"R305",
+"Device:R",
+"0.006",
+{
+"1": "DIST_P",
+"2": "BECL_LP"
+},
+"BEC input lead (+)"
+],
+[
+"L305",
+"Device:L",
+"60n",
+{
+"1": "BECL_LP",
+"2": "BEC_P"
+},
+"BEC input lead (+) inductance"
+],
+[
+"RD305",
+"Device:R",
+"5",
+{
+"1": "BECL_LP",
+"2": "BEC_P"
+},
+"wiring loss damping"
+],
+[
+"R306",
+"Device:R",
+"0.006",
+{
+"1": "DIST_N",
+"2": "BECL_LN"
+},
+"BEC input lead (-)"
+],
+[
+"L306",
+"Device:L",
+"60n",
+{
+"1": "BECL_LN",
+"2": "BEC_N"
+},
+"BEC input lead (-) inductance"
+],
+[
+"RD306",
+"Device:R",
+"5",
+{
+"1": "BECL_LN",
+"2": "BEC_N"
+},
+"wiring loss damping"
+],
+[
+"C201",
+"Device:C",
+"470u",
+{
+"1": "ESC_P",
+"2": "C201_E"
+},
+"ESC bulk cap"
+],
+[
+"R220",
+"Device:R",
+"0.03",
+{
+"1": "C201_E",
+"2": "ESC_N"
+},
+"ESR"
+],
+[
+"C202",
+"Device:C",
+"10u",
+{
+"1": "ESC_P",
+"2": "ESC_N"
+},
+"ESC MLCC"
+],
+[
+"V2",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "IMAIN",
+"2": "GND"
+},
+"main ESC average input current (A)"
+],
+[
+"R221",
+"Device:R",
+"1Meg",
+{
+"1": "IMAIN",
+"2": "GND"
+},
+""
+],
+[
+"V3",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "DUTY",
+"2": "GND"
+},
+"main ESC PWM duty"
+],
+[
+"R222",
+"Device:R",
+"1Meg",
+{
+"1": "DUTY",
+"2": "GND"
+},
+""
+],
+[
+"B201",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "TRI",
+"2": "GND"
+},
+"24 kHz carrier 0..1"
+],
+[
+"R223",
+"Device:R",
+"1Meg",
+{
+"1": "TRI",
+"2": "GND"
+},
+""
+],
+[
+"B202",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "ESC_P",
+"2": "ESC_N"
+},
+"ESC input current, chopped"
+],
+[
+"C203",
+"Device:C",
+"100u",
+{
+"1": "TAIL_P",
+"2": "C203_E"
+},
+"tail ESC cap"
+],
+[
+"R224",
+"Device:R",
+"0.05",
+{
+"1": "C203_E",
+"2": "TAIL_N"
+},
+"ESR"
+],
+[
+"V4",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "ITAIL",
+"2": "GND"
+},
+"tail ESC input current (A)"
+],
+[
+"R225",
+"Device:R",
+"1Meg",
+{
+"1": "ITAIL",
+"2": "GND"
+},
+""
+],
+[
+"B203",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "TAIL_P",
+"2": "TAIL_N"
+},
+"tail ESC load"
+],
+[
+"B204",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "BCTL0",
+"2": "GND"
+},
+""
+],
+[
+"R226",
+"Device:R",
+"1k",
+{
+"1": "BCTL0",
+"2": "BCTL"
+},
+""
+],
+[
+"C204",
+"Device:C",
+"20n",
+{
+"1": "BCTL",
+"2": "GND"
+},
+"loop lag"
+],
+[
+"B205",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "BEC_N",
+"2": "BEC_O"
+},
+"BEC output (source only)"
+],
+[
+"B206",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "BEC_P",
+"2": "BEC_N"
+},
+"BEC input"
+],
+[
+"C206",
+"Device:C",
+"10u",
+{
+"1": "BEC_P",
+"2": "C206_E"
+},
+"BEC input cap"
+],
+[
+"R229",
+"Device:R",
+"0.05",
+{
+"1": "C206_E",
+"2": "BEC_N"
+},
+"ESR"
+],
+[
+"C205",
+"Device:C",
+"100u",
+{
+"1": "BEC_O",
+"2": "C205_E"
+},
+"BEC output cap"
+],
+[
+"R227",
+"Device:R",
+"0.025",
+{
+"1": "C205_E",
+"2": "BEC_N"
+},
+"ESR"
+],
+[
+"R228",
+"Device:R",
+"2k",
+{
+"1": "BEC_O",
+"2": "BEC_N"
+},
+"BEC minimum load"
+],
+[
+"R307",
+"Device:R",
+"0.013",
+{
+"1": "BEC_O",
+"2": "BO_LP"
+},
+"BEC output wire (+) -> J17.1"
+],
+[
+"L307",
+"Device:L",
+"150n",
+{
+"1": "BO_LP",
+"2": "J17_1"
+},
+""
+],
+[
+"RD307",
+"Device:R",
+"5",
+{
+"1": "BO_LP",
+"2": "J17_1"
+},
+"wiring loss damping"
+],
+[
+"R308",
+"Device:R",
+"0.013",
+{
+"1": "BEC_N",
+"2": "BO_LN"
+},
+"BEC output wire (-) -> J17.2"
+],
+[
+"L308",
+"Device:L",
+"150n",
+{
+"1": "BO_LN",
+"2": "GJ17"
+},
+""
+],
+[
+"RD308",
+"Device:R",
+"5",
+{
+"1": "BO_LN",
+"2": "GJ17"
+},
+"wiring loss damping"
+],
+[
+"RG2",
+"Device:R",
+"0.0015",
+{
+"1": "GJ2",
+"2": "GND"
+},
+"FC ground plane J2.GND -> centre"
+],
+[
+"RG3",
+"Device:R",
+"0.0015",
+{
+"1": "GJ3",
+"2": "GND"
+},
+"FC ground plane J3.GND -> centre"
+],
+[
+"RG11",
+"Device:R",
+"0.0015",
+{
+"1": "GJ11",
+"2": "GND"
+},
+"FC ground plane J11.GND -> centre"
+],
+[
+"RG12",
+"Device:R",
+"0.0015",
+{
+"1": "GJ12",
+"2": "GND"
+},
+"FC ground plane J12.GND -> centre"
+],
+[
+"RG13",
+"Device:R",
+"0.0015",
+{
+"1": "GJ13",
+"2": "GND"
+},
+"FC ground plane J13.GND -> centre"
+],
+[
+"RG14",
+"Device:R",
+"0.0015",
+{
+"1": "GJ14",
+"2": "GND"
+},
+"FC ground plane J14.GND -> centre"
+],
+[
+"RG17",
+"Device:R",
+"0.0015",
+{
+"1": "GJ17",
+"2": "GND"
+},
+"FC ground plane J17.GND -> centre"
+],
+[
+"RG18",
+"Device:R",
+"0.0015",
+{
+"1": "GJ18",
+"2": "GND"
+},
+"FC ground plane J18.GND -> centre"
+],
+[
+"R309",
+"Device:R",
+"0.041",
+{
+"1": "ESC_P",
+"2": "J2P1_W"
+},
+"J2.1 VBAT_IN wire (ESC -> FC)"
+],
+[
+"L309",
+"Device:L",
+"100n",
+{
+"1": "J2P1_W",
+"2": "J2_1"
+},
+"J2.1 VBAT_IN wire (ESC -> FC) inductance"
+],
+[
+"RD309",
+"Device:R",
+"5",
+{
+"1": "J2P1_W",
+"2": "J2_1"
+},
+"wiring loss damping"
+],
+[
+"R310",
+"Device:R",
+"0.041",
+{
+"1": "ESC_N",
+"2": "J2P2_W"
+},
+"J2.2 GND wire (ESC -> FC)"
+],
+[
+"L310",
+"Device:L",
+"100n",
+{
+"1": "J2P2_W",
+"2": "GJ2"
+},
+"J2.2 GND wire (ESC -> FC) inductance"
+],
+[
+"RD310",
+"Device:R",
+"5",
+{
+"1": "J2P2_W",
+"2": "GJ2"
+},
+"wiring loss damping"
+],
+[
+"R401",
+"Device:R",
+"1G",
+{
+"1": "J3_1",
+"2": "GJ3"
+},
+"J3 not wired"
+],
+[
+"R402",
+"Device:R",
+"0.0205",
+{
+"1": "J2_1",
+"2": "VIN_JCT"
+},
+"VBAT_IN copper J2.1 -> J3.1 end"
+],
+[
+"R403",
+"Device:R",
+"0.0196915",
+{
+"1": "VIN_JCT",
+"2": "Q1_D"
+},
+"VBAT_IN copper -> Q1 drain"
+],
+[
+"D10",
+"FC01CSim:SMF9V0CA",
+"SMF9.0CA",
+{
+"1": "VIN_JCT",
+"2": "GND"
+},
+"VBAT_IN TVS"
+],
+[
+"Q1",
+"FC01CSim:AO3401A",
+"AO3401A",
+{
+"1": "Q1_D",
+"2": "PFET_G",
+"3": "VBAT"
+},
+"reverse-polarity P-FET"
+],
+[
+"R1",
+"Device:R",
+"10k",
+{
+"1": "PFET_G",
+"2": "GND"
+},
+"gate pull-down"
+],
+[
+"D7",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "VBAT",
+"2": "PFET_G"
+},
+"gate-source Zener"
+],
+[
+"R105",
+"Device:R",
+"0.00508618",
+{
+"1": "VBAT",
+"2": "VBAT_U10"
+},
+"VBAT copper Q1 -> U10"
+],
+[
+"D1",
+"FC01CSim:SMF9V0CA",
+"SMF9.0CA",
+{
+"1": "VBAT_U10",
+"2": "GND"
+},
+"TVS"
+],
+[
+"C1",
+"Device:C",
+"11u",
+{
+"1": "VBAT_U10",
+"2": "SNUB"
+},
+"snubber 22 uF 25 V 1206 (derated)"
+],
+[
+"R2",
+"Device:R",
+"0.47",
+{
+"1": "SNUB",
+"2": "GND"
+},
+"snubber R"
+],
+[
+"C4",
+"Device:C",
+"12u",
+{
+"1": "VBAT_U10",
+"2": "C4_E"
+},
+"C5 + C6 22 uF 25 V 0805 (derated)"
+],
+[
+"R106",
+"Device:R",
+"2m",
+{
+"1": "C4_E",
+"2": "GND"
+},
+"ESR"
+],
+[
+"U10",
+"FC01CSim:TPS63061_AVG",
+"TPS63061",
+{
+"1": "VBAT_U10",
+"2": "VBAT_U10",
+"3": "P5V",
+"4": "GND"
+},
+"averaged"
+],
+[
+"C6",
+"Device:C",
+"27u",
+{
+"1": "P5V",
+"2": "C6_E"
+},
+"3 x 22 uF 10 V 0805 (derated)"
+],
+[
+"R107",
+"Device:R",
+"1m",
+{
+"1": "C6_E",
+"2": "GND"
+},
+"ESR"
+],
+[
+"R108",
+"Device:R",
+"0.0460645",
+{
+"1": "P5V",
+"2": "D8_A"
+},
+"+5V copper U10 -> D8 anode"
+],
+[
+"D8",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "REG3V3_IN",
+"2": "D8_A"
+},
+"B5819WS (0.33 V at 0.15 A, 0.5 V at 1 A)"
+],
+[
+"R108B",
+"Device:R",
+"0.00421893",
+{
+"1": "REG3V3_IN",
+"2": "P5V_U3"
+},
+"REG3V3_IN copper D8 -> U3 VIN"
+],
+[
+"C12",
+"Device:C",
+"7u",
+{
+"1": "P5V_U3",
+"2": "C12_E"
+},
+"10 uF 25 V at U3 (derated)"
+],
+[
+"R109",
+"Device:R",
+"3m",
+{
+"1": "C12_E",
+"2": "GND"
+},
+"ESR"
+],
+[
+"U3",
+"FC01CSim:TPS63061_AVG",
+"AP63203",
+{
+"1": "P5V_U3",
+"2": "P5V_U3",
+"3": "L2_2",
+"4": "GND"
+},
+"averaged buck (models/heli_extra.lib)"
+],
+[
+"R110",
+"Device:R",
+"0.035",
+{
+"1": "L2_2",
+"2": "P3V3"
+},
+"L2 XAL4030-332 DCR"
+],
+[
+"C13",
+"Device:C",
+"22u",
+{
+"1": "P3V3",
+"2": "C13_E"
+},
+"2 x 22 uF 10 V at 3.3 V (derated)"
+],
+[
+"R111",
+"Device:R",
+"2m",
+{
+"1": "C13_E",
+"2": "GND"
+},
+"ESR"
+],
+[
+"R112",
+"Device:R",
+"0.01",
+{
+"1": "P3V3",
+"2": "MCU3V3"
+},
+"+3V3 to the MCU/sensor area"
+],
+[
+"C16",
+"Device:C",
+"12u",
+{
+"1": "MCU3V3",
+"2": "GND"
+},
+"MCU/sensor/radio/SD decoupling (derated)"
+],
+[
+"B1",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "MCU3V3",
+"2": "GND"
+},
+"3V3 load 420 mA: MCU 300, SD 100, radio + sensors 20"
+],
+[
+"R113",
+"Device:R",
+"0.150447",
+{
+"1": "P5V",
+"2": "P5V_PORTS"
+},
+"+5V -> U13 -> +5V_PORTS"
+],
+[
+"B2",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "P5V_PORTS",
+"2": "GND"
+},
+"receiver 100 mA + GPS 150 mA"
+],
+[
+"C14",
+"Device:C",
+"22u",
+{
+"1": "J17_1",
+"2": "C14_E"
+},
+"C15 + C16 22 uF 25 V 1206 (derated at 8 V)"
+],
+[
+"R116",
+"Device:R",
+"2m",
+{
+"1": "C14_E",
+"2": "GND"
+},
+"ESR"
+],
+[
+"C220",
+"Device:C",
+"1000u",
+{
+"1": "J17_1",
+"2": "C220_E"
+},
+"external 1000 uF across J17"
+],
+[
+"R260",
+"Device:R",
+"0.03",
+{
+"1": "C220_E",
+"2": "GJ17"
+},
+"ESR"
+],
+[
+"D6",
+"FC01CSim:SMF9V0CA",
+"SMF9.0CA",
+{
+"1": "J17_1",
+"2": "GND"
+},
+"servo TVS"
+],
+[
+"RS11",
+"Device:R",
+"0.00330576",
+{
+"1": "J17_1",
+"2": "J11_2"
+},
+"SERVO_V copper J17.1 -> J11.2"
+],
+[
+"RS12",
+"Device:R",
+"0.000690767",
+{
+"1": "J17_1",
+"2": "J12_2"
+},
+"SERVO_V copper J17.1 -> J12.2"
+],
+[
+"RS13",
+"Device:R",
+"0.000690767",
+{
+"1": "J17_1",
+"2": "J13_2"
+},
+"SERVO_V copper J17.1 -> J13.2"
+],
+[
+"RS14",
+"Device:R",
+"0.000690767",
+{
+"1": "J17_1",
+"2": "J14_2"
+},
+"SERVO_V copper J17.1 -> J14.2 (tail ESC red wire not connected)"
+],
+[
+"RS14L",
+"Device:R",
+"1Meg",
+{
+"1": "J14_2",
+"2": "GND"
+},
+"J14.2 open"
+],
+[
+"R311",
+"Device:R",
+"0.03",
+{
+"1": "J11_2",
+"2": "S1P_W"
+},
+"S1 lead (+) J11.2"
+],
+[
+"L311",
+"Device:L",
+"150n",
+{
+"1": "S1P_W",
+"2": "S1_P"
+},
+"S1 lead (+) J11.2 inductance"
+],
+[
+"RD311",
+"Device:R",
+"5",
+{
+"1": "S1P_W",
+"2": "S1_P"
+},
+"wiring loss damping"
+],
+[
+"R312",
+"Device:R",
+"0.03",
+{
+"1": "S1_N",
+"2": "S1N_W"
+},
+"S1 lead (-) J11.3"
+],
+[
+"L312",
+"Device:L",
+"150n",
+{
+"1": "S1N_W",
+"2": "GJ11"
+},
+"S1 lead (-) J11.3 inductance"
+],
+[
+"RD312",
+"Device:R",
+"5",
+{
+"1": "S1N_W",
+"2": "GJ11"
+},
+"wiring loss damping"
+],
+[
+"C210",
+"Device:C",
+"10u",
+{
+"1": "S1_P",
+"2": "C210_E"
+},
+"S1 input cap"
+],
+[
+"R230",
+"Device:R",
+"0.1",
+{
+"1": "C210_E",
+"2": "S1_N"
+},
+""
+],
+[
+"V10",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "IS1",
+"2": "GND"
+},
+"S1 motor current (A)"
+],
+[
+"R240",
+"Device:R",
+"1Meg",
+{
+"1": "IS1",
+"2": "GND"
+},
+""
+],
+[
+"B210",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "S1_P",
+"2": "S1_N"
+},
+"S1 motor + electronics"
+],
+[
+"BP59",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "PWM59",
+"2": "GND"
+},
+"M5 333 Hz timing"
+],
+[
+"RPW59",
+"Device:R",
+"1Meg",
+{
+"1": "PWM59",
+"2": "GND"
+},
+""
+],
+[
+"BO59",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "DRV59",
+"2": "GND"
+},
+"U1.59 driver"
+],
+[
+"RO59",
+"Device:R",
+"40",
+{
+"1": "DRV59",
+"2": "U1_59"
+},
+"U1.59 output resistance"
+],
+[
+"DE59",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_59",
+"2": "GND"
+},
+"U1.59 ESD diode to VSS"
+],
+[
+"RT59",
+"Device:R",
+"0.02",
+{
+"1": "U1_59",
+"2": "J11_1"
+},
+"M5 trace to the connector"
+],
+[
+"R313",
+"Device:R",
+"0.03",
+{
+"1": "J11_1",
+"2": "W59_W"
+},
+"S1 signal J11.1"
+],
+[
+"L313",
+"Device:L",
+"150n",
+{
+"1": "W59_W",
+"2": "S1_SIG"
+},
+"S1 signal J11.1 inductance"
+],
+[
+"RD313",
+"Device:R",
+"5",
+{
+"1": "W59_W",
+"2": "S1_SIG"
+},
+"wiring loss damping"
+],
+[
+"RI59",
+"Device:R",
+"47000",
+{
+"1": "S1_SIG",
+"2": "S1_N"
+},
+"M5 receiver input"
+],
+[
+"CI59",
+"Device:C",
+"30p",
+{
+"1": "S1_SIG",
+"2": "S1_N"
+},
+""
+],
+[
+"R314",
+"Device:R",
+"0.03",
+{
+"1": "J12_2",
+"2": "S2P_W"
+},
+"S2 lead (+) J12.2"
+],
+[
+"L314",
+"Device:L",
+"150n",
+{
+"1": "S2P_W",
+"2": "S2_P"
+},
+"S2 lead (+) J12.2 inductance"
+],
+[
+"RD314",
+"Device:R",
+"5",
+{
+"1": "S2P_W",
+"2": "S2_P"
+},
+"wiring loss damping"
+],
+[
+"R315",
+"Device:R",
+"0.03",
+{
+"1": "S2_N",
+"2": "S2N_W"
+},
+"S2 lead (-) J12.3"
+],
+[
+"L315",
+"Device:L",
+"150n",
+{
+"1": "S2N_W",
+"2": "GJ12"
+},
+"S2 lead (-) J12.3 inductance"
+],
+[
+"RD315",
+"Device:R",
+"5",
+{
+"1": "S2N_W",
+"2": "GJ12"
+},
+"wiring loss damping"
+],
+[
+"C211",
+"Device:C",
+"10u",
+{
+"1": "S2_P",
+"2": "C211_E"
+},
+"S2 input cap"
+],
+[
+"R231",
+"Device:R",
+"0.1",
+{
+"1": "C211_E",
+"2": "S2_N"
+},
+""
+],
+[
+"V11",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "IS2",
+"2": "GND"
+},
+"S2 motor current (A)"
+],
+[
+"R241",
+"Device:R",
+"1Meg",
+{
+"1": "IS2",
+"2": "GND"
+},
+""
+],
+[
+"B211",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "S2_P",
+"2": "S2_N"
+},
+"S2 motor + electronics"
+],
+[
+"BP60",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "PWM60",
+"2": "GND"
+},
+"M6 333 Hz timing"
+],
+[
+"RPW60",
+"Device:R",
+"1Meg",
+{
+"1": "PWM60",
+"2": "GND"
+},
+""
+],
+[
+"BO60",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "DRV60",
+"2": "GND"
+},
+"U1.60 driver"
+],
+[
+"RO60",
+"Device:R",
+"40",
+{
+"1": "DRV60",
+"2": "U1_60"
+},
+"U1.60 output resistance"
+],
+[
+"DE60",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_60",
+"2": "GND"
+},
+"U1.60 ESD diode to VSS"
+],
+[
+"RT60",
+"Device:R",
+"0.02",
+{
+"1": "U1_60",
+"2": "J12_1"
+},
+"M6 trace to the connector"
+],
+[
+"R316",
+"Device:R",
+"0.03",
+{
+"1": "J12_1",
+"2": "W60_W"
+},
+"S2 signal J12.1"
+],
+[
+"L316",
+"Device:L",
+"150n",
+{
+"1": "W60_W",
+"2": "S2_SIG"
+},
+"S2 signal J12.1 inductance"
+],
+[
+"RD316",
+"Device:R",
+"5",
+{
+"1": "W60_W",
+"2": "S2_SIG"
+},
+"wiring loss damping"
+],
+[
+"RI60",
+"Device:R",
+"47000",
+{
+"1": "S2_SIG",
+"2": "S2_N"
+},
+"M6 receiver input"
+],
+[
+"CI60",
+"Device:C",
+"30p",
+{
+"1": "S2_SIG",
+"2": "S2_N"
+},
+""
+],
+[
+"R317",
+"Device:R",
+"0.03",
+{
+"1": "J13_2",
+"2": "S3P_W"
+},
+"S3 lead (+) J13.2"
+],
+[
+"L317",
+"Device:L",
+"150n",
+{
+"1": "S3P_W",
+"2": "S3_P"
+},
+"S3 lead (+) J13.2 inductance"
+],
+[
+"RD317",
+"Device:R",
+"5",
+{
+"1": "S3P_W",
+"2": "S3_P"
+},
+"wiring loss damping"
+],
+[
+"R318",
+"Device:R",
+"0.03",
+{
+"1": "S3_N",
+"2": "S3N_W"
+},
+"S3 lead (-) J13.3"
+],
+[
+"L318",
+"Device:L",
+"150n",
+{
+"1": "S3N_W",
+"2": "GJ13"
+},
+"S3 lead (-) J13.3 inductance"
+],
+[
+"RD318",
+"Device:R",
+"5",
+{
+"1": "S3N_W",
+"2": "GJ13"
+},
+"wiring loss damping"
+],
+[
+"C212",
+"Device:C",
+"10u",
+{
+"1": "S3_P",
+"2": "C212_E"
+},
+"S3 input cap"
+],
+[
+"R232",
+"Device:R",
+"0.1",
+{
+"1": "C212_E",
+"2": "S3_N"
+},
+""
+],
+[
+"V12",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "IS3",
+"2": "GND"
+},
+"S3 motor current (A)"
+],
+[
+"R242",
+"Device:R",
+"1Meg",
+{
+"1": "IS3",
+"2": "GND"
+},
+""
+],
+[
+"B212",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "S3_P",
+"2": "S3_N"
+},
+"S3 motor + electronics"
+],
+[
+"BP61",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "PWM61",
+"2": "GND"
+},
+"M7 333 Hz timing"
+],
+[
+"RPW61",
+"Device:R",
+"1Meg",
+{
+"1": "PWM61",
+"2": "GND"
+},
+""
+],
+[
+"BO61",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "DRV61",
+"2": "GND"
+},
+"U1.61 driver"
+],
+[
+"RO61",
+"Device:R",
+"40",
+{
+"1": "DRV61",
+"2": "U1_61"
+},
+"U1.61 output resistance"
+],
+[
+"DE61",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_61",
+"2": "GND"
+},
+"U1.61 ESD diode to VSS"
+],
+[
+"RT61",
+"Device:R",
+"0.02",
+{
+"1": "U1_61",
+"2": "J13_1"
+},
+"M7 trace to the connector"
+],
+[
+"R319",
+"Device:R",
+"0.03",
+{
+"1": "J13_1",
+"2": "W61_W"
+},
+"S3 signal J13.1"
+],
+[
+"L319",
+"Device:L",
+"150n",
+{
+"1": "W61_W",
+"2": "S3_SIG"
+},
+"S3 signal J13.1 inductance"
+],
+[
+"RD319",
+"Device:R",
+"5",
+{
+"1": "W61_W",
+"2": "S3_SIG"
+},
+"wiring loss damping"
+],
+[
+"RI61",
+"Device:R",
+"47000",
+{
+"1": "S3_SIG",
+"2": "S3_N"
+},
+"M7 receiver input"
+],
+[
+"CI61",
+"Device:C",
+"30p",
+{
+"1": "S3_SIG",
+"2": "S3_N"
+},
+""
+],
+[
+"R31",
+"Device:R",
+"100k",
+{
+"1": "U1_59",
+"2": "GND"
+},
+"M5 pull-down"
+],
+[
+"R32",
+"Device:R",
+"100k",
+{
+"1": "U1_60",
+"2": "GND"
+},
+"M6 pull-down"
+],
+[
+"R33",
+"Device:R",
+"100k",
+{
+"1": "U1_61",
+"2": "GND"
+},
+"M7 pull-down"
+],
+[
+"R320",
+"Device:R",
+"0.03",
+{
+"1": "TAIL_N",
+"2": "TAILG_W"
+},
+"tail ESC signal-lead GND J14.3"
+],
+[
+"L320",
+"Device:L",
+"150n",
+{
+"1": "TAILG_W",
+"2": "GJ14"
+},
+"tail ESC signal-lead GND J14.3 inductance"
+],
+[
+"RD320",
+"Device:R",
+"5",
+{
+"1": "TAILG_W",
+"2": "GJ14"
+},
+"wiring loss damping"
+],
+[
+"BP77",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "PWM77",
+"2": "GND"
+},
+"M8 400 Hz timing"
+],
+[
+"RPW77",
+"Device:R",
+"1Meg",
+{
+"1": "PWM77",
+"2": "GND"
+},
+""
+],
+[
+"BO77",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "DRV77",
+"2": "GND"
+},
+"U1.77 driver"
+],
+[
+"RO77",
+"Device:R",
+"40",
+{
+"1": "DRV77",
+"2": "U1_77"
+},
+"U1.77 output resistance"
+],
+[
+"DE77",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_77",
+"2": "GND"
+},
+"U1.77 ESD diode to VSS"
+],
+[
+"RT77",
+"Device:R",
+"0.02",
+{
+"1": "U1_77",
+"2": "J14_1"
+},
+"M8 trace to the connector"
+],
+[
+"R321",
+"Device:R",
+"0.03",
+{
+"1": "J14_1",
+"2": "W77_W"
+},
+"tail ESC signal J14.1"
+],
+[
+"L321",
+"Device:L",
+"150n",
+{
+"1": "W77_W",
+"2": "TAIL_SIG"
+},
+"tail ESC signal J14.1 inductance"
+],
+[
+"RD321",
+"Device:R",
+"5",
+{
+"1": "W77_W",
+"2": "TAIL_SIG"
+},
+"wiring loss damping"
+],
+[
+"RI77",
+"Device:R",
+"47000",
+{
+"1": "TAIL_SIG",
+"2": "TAIL_N"
+},
+"M8 receiver input"
+],
+[
+"CI77",
+"Device:C",
+"30p",
+{
+"1": "TAIL_SIG",
+"2": "TAIL_N"
+},
+""
+],
+[
+"R34",
+"Device:R",
+"10k",
+{
+"1": "U1_77",
+"2": "GND"
+},
+"M8 pull-down"
+],
+[
+"BP39",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "PWM39",
+"2": "GND"
+},
+"M1 250 Hz timing"
+],
+[
+"RPW39",
+"Device:R",
+"1Meg",
+{
+"1": "PWM39",
+"2": "GND"
+},
+""
+],
+[
+"BO39",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "DRV39",
+"2": "GND"
+},
+"U1.39 driver"
+],
+[
+"RO39",
+"Device:R",
+"40",
+{
+"1": "DRV39",
+"2": "U1_39"
+},
+"U1.39 output resistance"
+],
+[
+"DE39",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_39",
+"2": "GND"
+},
+"U1.39 ESD diode to VSS"
+],
+[
+"RT39",
+"Device:R",
+"0.02",
+{
+"1": "U1_39",
+"2": "J2_5"
+},
+"M1 trace to the connector"
+],
+[
+"R322",
+"Device:R",
+"0.041",
+{
+"1": "J2_5",
+"2": "W39_W"
+},
+"main ESC signal J2.5"
+],
+[
+"L322",
+"Device:L",
+"100n",
+{
+"1": "W39_W",
+"2": "ESC_SIG"
+},
+"main ESC signal J2.5 inductance"
+],
+[
+"RD322",
+"Device:R",
+"5",
+{
+"1": "W39_W",
+"2": "ESC_SIG"
+},
+"wiring loss damping"
+],
+[
+"RI39",
+"Device:R",
+"47000",
+{
+"1": "ESC_SIG",
+"2": "ESC_N"
+},
+"M1 receiver input"
+],
+[
+"CI39",
+"Device:C",
+"30p",
+{
+"1": "ESC_SIG",
+"2": "ESC_N"
+},
+""
+],
+[
+"V20",
+"Simulation_SPICE:VPWL",
+"PWL",
+{
+"1": "TLMG",
+"2": "GND"
+},
+"telemetry burst gate"
+],
+[
+"R250",
+"Device:R",
+"1Meg",
+{
+"1": "TLMG",
+"2": "GND"
+},
+""
+],
+[
+"B220",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "TLM_SRC",
+"2": "ESC_N"
+},
+"ESC TX (idle high), after ESC boot"
+],
+[
+"R251",
+"Device:R",
+"50",
+{
+"1": "TLM_SRC",
+"2": "TLM_TX"
+},
+"ESC TX driver"
+],
+[
+"R323",
+"Device:R",
+"0.041",
+{
+"1": "TLM_TX",
+"2": "J2P4_W"
+},
+"J2.4 ESC telemetry wire"
+],
+[
+"L323",
+"Device:L",
+"100n",
+{
+"1": "J2P4_W",
+"2": "J2_4"
+},
+"J2.4 ESC telemetry wire inductance"
+],
+[
+"RD323",
+"Device:R",
+"5",
+{
+"1": "J2P4_W",
+"2": "J2_4"
+},
+"wiring loss damping"
+],
+[
+"R252",
+"Device:R",
+"0.001",
+{
+"1": "J2_4",
+"2": "U1_37"
+},
+"ESC_TLM trace"
+],
+[
+"CU37",
+"Device:C",
+"5p",
+{
+"1": "U1_37",
+"2": "GND"
+},
+"U1.37 pin capacitance"
+],
+[
+"DE37",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_37",
+"2": "GND"
+},
+"U1.37 ESD diode to VSS"
+],
+[
+"RPU37",
+"Device:R",
+"40000",
+{
+"1": "MCU3V3",
+"2": "U1_37"
+},
+"U1.37 internal pull-up"
+],
+[
+"B221",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "CUR_SRC",
+"2": "ESC_N"
+},
+"ESC current-sensor output"
+],
+[
+"R253",
+"Device:R",
+"100",
+{
+"1": "CUR_SRC",
+"2": "CUR_TX"
+},
+"sensor output R"
+],
+[
+"R324",
+"Device:R",
+"0.041",
+{
+"1": "CUR_TX",
+"2": "J2P3_W"
+},
+"J2.3 ESC current wire"
+],
+[
+"L324",
+"Device:L",
+"100n",
+{
+"1": "J2P3_W",
+"2": "J2_3"
+},
+"J2.3 ESC current wire inductance"
+],
+[
+"RD324",
+"Device:R",
+"5",
+{
+"1": "J2P3_W",
+"2": "J2_3"
+},
+"wiring loss damping"
+],
+[
+"R5",
+"Device:R",
+"4.7k",
+{
+"1": "J2_3",
+"2": "CUR_DIV"
+},
+""
+],
+[
+"R6",
+"Device:R",
+"10k",
+{
+"1": "CUR_DIV",
+"2": "GND"
+},
+""
+],
+[
+"D9",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "CUR_DIV",
+"2": "GND"
+},
+"BAT54WS clamp"
+],
+[
+"RU12",
+"Device:R",
+"10",
+{
+"1": "CUR_DIV",
+"2": "U1_16"
+},
+"U12 TS5A3160 on-resistance (~1 ohm) + trace"
+],
+[
+"R7",
+"Device:R",
+"10k",
+{
+"1": "U1_16",
+"2": "GND"
+},
+""
+],
+[
+"C3",
+"Device:C",
+"10n",
+{
+"1": "U1_16",
+"2": "GND"
+},
+""
+],
+[
+"CU16",
+"Device:C",
+"5p",
+{
+"1": "U1_16",
+"2": "GND"
+},
+"U1.16 pin capacitance"
+],
+[
+"DE16",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_16",
+"2": "GND"
+},
+"U1.16 ESD diode to VSS"
+],
+[
+"R3",
+"Device:R",
+"20k",
+{
+"1": "VBAT",
+"2": "U1_15"
+},
+""
+],
+[
+"R4",
+"Device:R",
+"10k",
+{
+"1": "U1_15",
+"2": "GND"
+},
+""
+],
+[
+"C2",
+"Device:C",
+"100n",
+{
+"1": "U1_15",
+"2": "GND"
+},
+""
+],
+[
+"CU15",
+"Device:C",
+"5p",
+{
+"1": "U1_15",
+"2": "GND"
+},
+"U1.15 pin capacitance"
+],
+[
+"DE15",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_15",
+"2": "GND"
+},
+"U1.15 ESD diode to VSS"
+],
+[
+"B222",
+"Simulation_SPICE:BSOURCE",
+"B",
+{
+"1": "RPM_SRC",
+"2": "ESC_N"
+},
+"RPM sensor output, after ESC boot"
+],
+[
+"R254",
+"Device:R",
+"100",
+{
+"1": "RPM_SRC",
+"2": "RPM_TX"
+},
+"sensor driver"
+],
+[
+"R325",
+"Device:R",
+"0.061",
+{
+"1": "RPM_TX",
+"2": "J18P1_W"
+},
+"J18.1 RPM signal wire"
+],
+[
+"L325",
+"Device:L",
+"200n",
+{
+"1": "J18P1_W",
+"2": "J18_1"
+},
+"J18.1 RPM signal wire inductance"
+],
+[
+"RD325",
+"Device:R",
+"5",
+{
+"1": "J18P1_W",
+"2": "J18_1"
+},
+"wiring loss damping"
+],
+[
+"R326",
+"Device:R",
+"0.061",
+{
+"1": "ESC_N",
+"2": "J18P2_W"
+},
+"J18.2 RPM ground wire"
+],
+[
+"L326",
+"Device:L",
+"200n",
+{
+"1": "J18P2_W",
+"2": "GJ18"
+},
+"J18.2 RPM ground wire inductance"
+],
+[
+"RD326",
+"Device:R",
+"5",
+{
+"1": "J18P2_W",
+"2": "GJ18"
+},
+"wiring loss damping"
+],
+[
+"D11",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "J18_1",
+"2": "GJ18"
+},
+"SD09-7 TVS (approx.)"
+],
+[
+"R40",
+"Device:R",
+"10k",
+{
+"1": "J18_1",
+"2": "U1_23"
+},
+""
+],
+[
+"D12",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_23",
+"2": "GND"
+},
+"BZX38450-B3V0 (approx.)"
+],
+[
+"C59",
+"Device:C",
+"220p",
+{
+"1": "U1_23",
+"2": "GND"
+},
+""
+],
+[
+"CU23",
+"Device:C",
+"5p",
+{
+"1": "U1_23",
+"2": "GND"
+},
+"U1.23 pin capacitance"
+],
+[
+"DE23",
+"Simulation_SPICE:D",
+"D",
+{
+"1": "U1_23",
+"2": "GND"
+},
+"U1.23 ESD diode to VSS"
+],
+[
+"RPU23",
+"Device:R",
+"40000",
+{
+"1": "MCU3V3",
+"2": "U1_23"
+},
+"U1.23 internal pull-up"
+]
+],
+"wires": [
+[
+"R201",
+"BAT_OC",
+"PACK_PI",
+0.03,
+"pack internal resistance"
+],
+[
+"R210",
+"PACK_PI",
+"PL_P",
+0.0015,
+"pack lead + XT30 (P)"
+],
+[
+"R211",
+"PACK_N",
+"PL_N",
+0.0015,
+"pack lead + XT30 (N)"
+],
+[
+"R301",
+"DIST_P",
+"ESCL_LP",
+0.002,
+"main ESC power lead (+)"
+],
+[
+"R302",
+"DIST_N",
+"ESCL_LN",
+0.002,
+"main ESC power lead (-)"
+],
+[
+"R303",
+"DIST_P",
+"TAILL_LP",
+0.004,
+"tail ESC power lead (+)"
+],
+[
+"R304",
+"DIST_N",
+"TAILL_LN",
+0.004,
+"tail ESC power lead (-)"
+],
+[
+"R305",
+"DIST_P",
+"BECL_LP",
+0.006,
+"BEC input lead (+)"
+],
+[
+"R306",
+"DIST_N",
+"BECL_LN",
+0.006,
+"BEC input lead (-)"
+],
+[
+"R307",
+"BEC_O",
+"BO_LP",
+0.013,
+"BEC output wire (+) -> J17.1"
+],
+[
+"R308",
+"BEC_N",
+"BO_LN",
+0.013,
+"BEC output wire (-) -> J17.2"
+],
+[
+"RG2",
+"GJ2",
+"GND",
+0.0015,
+"FC ground plane J2.GND -> centre"
+],
+[
+"RG3",
+"GJ3",
+"GND",
+0.0015,
+"FC ground plane J3.GND -> centre"
+],
+[
+"RG11",
+"GJ11",
+"GND",
+0.0015,
+"FC ground plane J11.GND -> centre"
+],
+[
+"RG12",
+"GJ12",
+"GND",
+0.0015,
+"FC ground plane J12.GND -> centre"
+],
+[
+"RG13",
+"GJ13",
+"GND",
+0.0015,
+"FC ground plane J13.GND -> centre"
+],
+[
+"RG14",
+"GJ14",
+"GND",
+0.0015,
+"FC ground plane J14.GND -> centre"
+],
+[
+"RG17",
+"GJ17",
+"GND",
+0.0015,
+"FC ground plane J17.GND -> centre"
+],
+[
+"RG18",
+"GJ18",
+"GND",
+0.0015,
+"FC ground plane J18.GND -> centre"
+],
+[
+"R309",
+"ESC_P",
+"J2P1_W",
+0.041,
+"J2.1 VBAT_IN wire (ESC -> FC)"
+],
+[
+"R310",
+"ESC_N",
+"J2P2_W",
+0.041,
+"J2.2 GND wire (ESC -> FC)"
+],
+[
+"R402",
+"J2_1",
+"VIN_JCT",
+0.0205,
+"VBAT_IN copper J2.1 -> J3.1 end"
+],
+[
+"R403",
+"VIN_JCT",
+"Q1_D",
+0.01969147755576084,
+"VBAT_IN copper -> Q1 drain"
+],
+[
+"R105",
+"VBAT",
+"VBAT_U10",
+0.005086182930587234,
+"VBAT copper Q1 -> U10"
+],
+[
+"R108",
+"P5V",
+"D8_A",
+0.046064506108994915,
+"+5V copper U10 -> D8 anode"
+],
+[
+"R108B",
+"REG3V3_IN",
+"P5V_U3",
+0.004218930009187345,
+"REG3V3_IN copper D8 -> U3 VIN"
+],
+[
+"R112",
+"P3V3",
+"MCU3V3",
+0.01,
+"+3V3 to the MCU/sensor area"
+],
+[
+"R113",
+"P5V",
+"P5V_PORTS",
+0.15044704311334942,
+"+5V -> U13 -> +5V_PORTS"
+],
+[
+"RS11",
+"J17_1",
+"J11_2",
+0.003305755113645942,
+"SERVO_V copper J17.1 -> J11.2"
+],
+[
+"RS12",
+"J17_1",
+"J12_2",
+0.0006907669679824225,
+"SERVO_V copper J17.1 -> J12.2"
+],
+[
+"RS13",
+"J17_1",
+"J13_2",
+0.0006907669679824225,
+"SERVO_V copper J17.1 -> J13.2"
+],
+[
+"R311",
+"J11_2",
+"S1P_W",
+0.03,
+"S1 lead (+) J11.2"
+],
+[
+"R312",
+"S1_N",
+"S1N_W",
+0.03,
+"S1 lead (-) J11.3"
+],
+[
+"R313",
+"J11_1",
+"W59_W",
+0.03,
+"S1 signal J11.1"
+],
+[
+"R314",
+"J12_2",
+"S2P_W",
+0.03,
+"S2 lead (+) J12.2"
+],
+[
+"R315",
+"S2_N",
+"S2N_W",
+0.03,
+"S2 lead (-) J12.3"
+],
+[
+"R316",
+"J12_1",
+"W60_W",
+0.03,
+"S2 signal J12.1"
+],
+[
+"R317",
+"J13_2",
+"S3P_W",
+0.03,
+"S3 lead (+) J13.2"
+],
+[
+"R318",
+"S3_N",
+"S3N_W",
+0.03,
+"S3 lead (-) J13.3"
+],
+[
+"R319",
+"J13_1",
+"W61_W",
+0.03,
+"S3 signal J13.1"
+],
+[
+"R320",
+"TAIL_N",
+"TAILG_W",
+0.03,
+"tail ESC signal-lead GND J14.3"
+],
+[
+"R321",
+"J14_1",
+"W77_W",
+0.03,
+"tail ESC signal J14.1"
+],
+[
+"R322",
+"J2_5",
+"W39_W",
+0.041,
+"main ESC signal J2.5"
+],
+[
+"R323",
+"TLM_TX",
+"J2P4_W",
+0.041,
+"J2.4 ESC telemetry wire"
+],
+[
+"R252",
+"J2_4",
+"U1_37",
+0.001,
+"ESC_TLM trace"
+],
+[
+"R324",
+"CUR_TX",
+"J2P3_W",
+0.041,
+"J2.3 ESC current wire"
+],
+[
+"R325",
+"RPM_TX",
+"J18P1_W",
+0.061,
+"J18.1 RPM signal wire"
+],
+[
+"R326",
+"ESC_N",
+"J18P2_W",
+0.061,
+"J18.2 RPM ground wire"
+]
+]
+}

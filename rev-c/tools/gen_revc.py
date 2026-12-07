@@ -359,9 +359,12 @@ def design():
     part("J10", "Conn_01x05", "M1-M4", "FC01C_Pads:SolderPads_1x05_P1.5mm_1.0x1.8mm", "", {"1": "M1", "2": "M2", "3": "M3", "4": "M4", "5": G}, "outputs")
     for i, n in enumerate(("M5", "M6", "M7", "M8")):
         part(f"J{11 + i}", "Conn_01x03", "OUT 8 / TAIL" if n == "M8" else f"OUT {n[1]}", "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical", "TSW-103-07-L-S", {"1": n, "2": "SERVO_V", "3": G}, "outputs")
-        # servo signal held low while the MCU is in reset (no twitch). PA15 (M8) is JTDI with a ~40 k internal pull-up until the
-        # firmware reconfigures it, so M8 needs 10 k (3.3 V x 10/(10+40) = 0.66 V < 0.8 V servo/ESC logic low); M5-M7 keep 100 k.
-        res(n, G, *(("10 k", "R0402", "RC0402FR-0710KL") if n == "M8" else ("100 k", "R0402", "RC0402FR-07100KL")), "outputs")
+        # PA15 (M8) is JTDI with a pull-up at reset (ST RM0433, GPIO functional description).
+        # ST DS12110 Rev 11, Table 50: RPU = 30/40/50 k min/typ/max. R34 max = 4.7 k x 1.01 x 1.007
+        # (Yageo RC_L, +/-200 ppm/C over 35 C). Worst case: 3.6 V x 4.780/(30+4.780) = 0.495 V < 0.8 V
+        # (modeled ESC low). At 3.3 V, 3.3/4.7 k = 0.702 mA, plus 0.070 mA into the
+        # modeled 47 k ESC input. Both loads together are below the 8 mA GPIO test in Table 51. M5-M7 use 100 k.
+        res(n, G, *(("4.7 k", "R0402", "RC0402FR-074K7L") if n == "M8" else ("100 k", "R0402", "RC0402FR-07100KL")), "outputs")
     # ---- buzzer (low-side N-FET, flyback diode)
     part("J15", "Conn_01x02", "BUZZER", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "+5V", "2": "BUZZ_N"}, "outputs")
     part("Q2", "Q_NMOS_GSD", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "AO3400A",   # RDS(on) rated at VGS 2.5 V (3.3 V drive)

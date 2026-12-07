@@ -24310,7 +24310,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "10 k"
+		(property "Value" "4.7 k"
 			(at 0 -1.17 90)
 			(layer "B.Fab")
 			(uuid "d10a86e7-e813-4de9-9f0c-565e84e7258a")
@@ -24359,7 +24359,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "RC0402FR-074K7L"
 			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)

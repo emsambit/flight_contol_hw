@@ -1,0 +1,139 @@
+node (V vs FC ground),min flight,t_min ms,max flight,t_max ms,mean flight,min whole run (full res),max whole run (full res),connected parts
+BAT_OC,7.3903,15.858,7.6968,21.330,7.5592,-0.0000,7.6968,"V1(pack open-circuit 7.6 V, connected over 0.5 ms (hot-plug: see fc01c_power_sim)); R201(pack internal resistance)"
+BCTL,-462.0875,17.562,23.3409,27.162,-93.4550,-462.0875,36.6971,R226; C204(loop lag)
+BCTL0,-465.8527,17.526,51.2146,27.142,-93.4609,-465.9372,63.9978,B204; R226
+BEC_N,-0.0819,17.690,0.0644,17.146,-0.0093,-0.0865,0.0644,L306(BEC input lead (-) inductance); RD306(wiring loss damping); B205(BEC output (source only)); B206(BEC input); R229(ESR); R227(ESR); R228(BEC minimum load); R308(BEC output wire (-) -> J17.2)
+BEC_O,5.1294,27.142,13.6334,17.562,7.5228,-0.0077,13.6444,B205(BEC output (source only)); C205(BEC output cap); R228(BEC minimum load); R307(BEC output wire (+) -> J17.1)
+BEC_P,5.7865,16.150,8.2167,21.338,6.9752,-0.0004,8.2215,L305(BEC input lead (+) inductance); RD305(wiring loss damping); B206(BEC input); C206(BEC input cap)
+BECL_LN,-0.0820,15.900,0.0823,17.064,-0.0093,-0.0821,0.0835,R306(BEC input lead (-)); L306(BEC input lead (-) inductance); RD306(wiring loss damping)
+BECL_LP,5.8435,16.192,8.2124,21.338,6.9752,-0.0004,8.2124,R305(BEC input lead (+)); L305(BEC input lead (+) inductance); RD305(wiring loss damping)
+BO_LN,-0.0698,17.690,0.0564,17.146,-0.0010,-0.0729,0.0605,R308(BEC output wire (-) -> J17.2); L308; RD308(wiring loss damping)
+BO_LP,5.0718,27.142,13.6285,17.562,7.5033,-0.0076,13.6374,R307(BEC output wire (+) -> J17.1); L307; RD307(wiring loss damping)
+C12_E,-0.0000,21.514,0.0000,22.010,0.0000,-0.0011,0.0013,C12(10 uF 25 V at U3 (derated)); R109(ESR)
+C13_E,-0.0000,10.504,0.0000,22.006,0.0000,-0.0002,0.0034,C13(2 x 22 uF 10 V at 3.3 V (derated)); R111(ESR)
+C14_E,-0.0024,21.340,0.0019,33.264,0.0000,-0.0025,0.0036,C14(C15 + C16 22 uF 25 V 1206 (derated at 8 V)); R116(ESR)
+C201_E,-0.4996,27.162,0.6204,17.104,0.0122,-0.5300,0.6571,C201(ESC bulk cap); R220(ESR)
+C203_E,-0.3350,27.164,0.3408,21.022,-0.0023,-0.3350,0.3471,C203(tail ESC cap); R224(ESR)
+C205_E,-0.1663,27.080,0.1157,17.146,-0.0093,-0.1799,0.1643,C205(BEC output cap); R227(ESR)
+C206_E,-0.1737,27.566,0.1622,17.188,-0.0093,-0.1788,0.1626,C206(BEC input cap); R229(ESR)
+C210_E,-0.0542,29.484,0.1372,27.148,0.0118,-0.0546,0.1395,C210(S1 input cap); R230
+C211_E,-0.0544,29.484,0.1495,33.264,0.0215,-0.0547,0.1521,C211(S2 input cap); R231
+C212_E,-0.0544,29.484,0.1379,27.148,0.0118,-0.0547,0.1403,C212(S3 input cap); R232
+C4_E,-0.0049,15.816,0.0053,17.146,-0.0000,-0.0053,0.0054,C4(C5 + C6 22 uF 25 V 0805 (derated)); R106(ESR)
+C6_E,-0.0000,21.516,0.0000,16.006,0.0000,-0.0010,0.0017,C6(3 x 22 uF 10 V 0805 (derated)); R107(ESR)
+CUR_DIV,-0.0305,21.380,1.1019,17.144,0.4290,-0.0305,1.1019,R5; R6; D9(BAT54WS clamp); RU12(U12 TS5A3160 on-resistance (~1 ohm) + trace)
+CUR_SRC,-0.2956,21.412,2.3823,17.106,0.8416,-0.3051,2.3827,B221(ESC current-sensor output); R253(sensor output R)
+CUR_TX,-0.2897,21.412,2.3555,17.106,0.8330,-0.2992,2.3559,R253(sensor output R); R326(J2.3 ESC current wire)
+D8_A,4.9837,21.522,4.9837,22.016,4.9837,-0.0000,5.1099,"R108(+5V copper U10 -> D8 anode); D8(B5819WS (0.33 V at 0.15 A, 0.5 V at 1 A))"
+DIST_N,-0.0978,15.900,0.0660,17.064,-0.0134,-0.0980,0.0667,L211(pack lead inductance); RD211(wiring loss damping); R302(main ESC power lead (-)); R304(tail ESC power lead (-)); R306(BEC input lead (-)); R312(J3.2 battery lead (-))
+DIST_P,5.8945,16.192,8.2143,21.338,6.9844,-0.0004,8.2143,L210(pack lead inductance); RD210(wiring loss damping); R301(main ESC power lead (+)); R303(tail ESC power lead (+)); R305(BEC input lead (+)); R311(J3.1 battery lead (+))
+DRV39,0.0000,6.000,3.2811,16.024,1.2201,-0.0000,3.4735,BO39(U1.39 driver); RO39(U1.39 output resistance)
+DRV59,0.0000,6.000,3.2811,22.012,1.4775,-0.0000,3.4735,BO59(U1.59 driver); RO59(U1.59 output resistance)
+DRV60,0.0000,6.000,3.2811,22.012,1.6417,-0.0000,3.4735,BO60(U1.60 driver); RO60(U1.60 output resistance)
+DRV61,0.0000,6.000,3.2811,22.012,1.8059,-0.0000,3.4735,BO61(U1.61 driver); RO61(U1.61 output resistance)
+DRV77,0.0000,6.510,3.2811,16.024,1.9353,-0.0000,3.4735,BO77(U1.77 driver); RO77(U1.77 output resistance)
+DUTY,0.0500,6.000,0.9500,16.000,0.5483,0.0500,0.9500,V3(main ESC PWM duty); R222
+ESC_N,-0.2956,21.412,0.2823,17.106,0.0126,-0.3051,0.2827,"L302(main ESC power lead (-) inductance); RD302(wiring loss damping); R220(ESR); C202(ESC MLCC); B202(ESC input current, chopped); R310(J2.2 GND wire (ESC -> FC)); RI39(M1 receiver input); CI39; B220(ESC TX (idle high), after ESC boot); B221(ESC current-sensor output); B222(RPM sensor output, after "
+ESC_P,5.7861,16.108,8.2647,21.338,6.9577,-0.0004,8.2647,"L301(main ESC power lead (+) inductance); RD301(wiring loss damping); C201(ESC bulk cap); C202(ESC MLCC); B202(ESC input current, chopped); R309(J2.1 VBAT_IN wire (ESC -> FC))"
+ESC_SIG,-0.0008,19.020,3.2792,17.272,1.2189,-0.0008,3.4705,L324(main ESC signal J2.5 inductance); RD324(wiring loss damping); RI39(M1 receiver input); CI39
+ESCL_LN,-0.0857,21.382,0.1151,17.064,0.0125,-0.0898,0.1151,R302(main ESC power lead (-)); L302(main ESC power lead (-) inductance); RD302(wiring loss damping)
+ESCL_LP,5.8304,16.192,8.2551,21.338,6.9578,-0.0004,8.2551,R301(main ESC power lead (+)); L301(main ESC power lead (+) inductance); RD301(wiring loss damping)
+GJ11,-0.0019,17.526,0.0040,27.148,0.0006,-0.0019,0.0040,RG11(FC ground plane J11.GND -> centre); L314(S1 lead (-) J11.3 inductance); RD314(wiring loss damping)
+GJ12,-0.0019,17.526,0.0051,33.266,0.0010,-0.0019,0.0051,RG12(FC ground plane J12.GND -> centre); L317(S2 lead (-) J12.3 inductance); RD317(wiring loss damping)
+GJ13,-0.0019,17.526,0.0040,27.148,0.0006,-0.0019,0.0040,RG13(FC ground plane J13.GND -> centre); L320(S3 lead (-) J13.3 inductance); RD320(wiring loss damping)
+GJ14,-0.0034,27.164,0.0028,29.148,-0.0001,-0.0035,0.0028,RG14(FC ground plane J14.GND -> centre); L322(tail ESC signal-lead GND J14.3 inductance); RD322(wiring loss damping)
+GJ17,-0.0038,27.122,0.0014,29.230,-0.0010,-0.0038,0.0014,L308; RD308(wiring loss damping); RG17(FC ground plane J17.GND -> centre)
+GJ18,-0.0030,21.372,0.0019,21.070,0.0003,-0.0030,0.0020,RG18(FC ground plane J18.GND -> centre); L328(J18.2 RPM ground wire inductance); RD328(wiring loss damping); D11(SD09-7 TVS (approx.))
+GJ2,-0.0051,21.372,0.0034,27.202,0.0004,-0.0051,0.0036,RG2(FC ground plane J2.GND -> centre); L310(J2.2 GND wire (ESC -> FC) inductance); RD310(wiring loss damping)
+GJ3,-0.0093,15.820,0.0008,23.500,-0.0027,-0.0093,0.0008,RG3(FC ground plane J3.GND -> centre); L312(J3.2 battery lead (-) inductance); RD312(wiring loss damping)
+IMAIN,-8.0000,21.300,35.0000,16.000,13.4725,-8.0000,35.0000,V2(main ESC average input current (A)); R221
+IS1,-1.2000,17.050,2.2000,15.050,0.3600,-1.2000,2.2000,V10(S1 motor current (A)); R240
+IS2,-1.2000,17.050,3.0000,33.050,0.6677,-1.2000,3.0000,V11(S2 motor current (A)); R241
+IS3,-1.2000,17.050,2.2000,15.050,0.3600,-1.2000,2.2000,V12(S3 motor current (A)); R242
+ITAIL,-1.5000,21.300,6.0000,15.200,2.7286,-1.5000,6.0000,V4(tail ESC input current (A)); R225
+J11_1,-0.0001,17.524,3.2771,27.146,1.4756,-0.0001,3.4691,RT59(M5 trace to the connector); R315(S1 signal J11.1)
+J11_2,4.9835,27.144,13.6186,17.552,7.5021,-0.0073,13.6186,RS11(SERVO_V copper J17.1 -> J11.2); R313(S1 lead (+) J11.2)
+J12_1,-0.0001,17.524,3.2771,33.256,1.6396,-0.0001,3.4691,RT60(M6 trace to the connector); R318(S2 signal J12.1)
+J12_2,4.9885,27.144,13.6155,17.552,7.5028,-0.0073,13.6155,RS12(SERVO_V copper J17.1 -> J12.2); R316(S2 lead (+) J12.2)
+J13_1,-0.0001,17.524,3.2771,27.146,1.8036,-0.0001,3.4691,RT61(M7 trace to the connector); R321(S3 signal J13.1)
+J13_2,4.9885,27.144,13.6155,17.552,7.5030,-0.0073,13.6155,RS13(SERVO_V copper J17.1 -> J13.2); R319(S3 lead (+) J13.2)
+J14_1,-0.0002,27.402,3.2688,16.000,1.9258,-0.0002,3.4567,RT77(M8 trace to the connector); R323(tail ESC signal J14.1)
+J14_2,4.9898,27.144,13.6148,17.552,7.5033,-0.0073,13.6148,RS14(SERVO_V copper J17.1 -> J14.2 (tail ESC red wire not connected)); RS14L(J14.2 open)
+J17_1,4.9898,27.144,13.6148,17.552,7.5033,-0.0073,13.6148,L307; RD307(wiring loss damping); C14(C15 + C16 22 uF 25 V 1206 (derated at 8 V)); D6(servo TVS); RS11(SERVO_V copper J17.1 -> J11.2); RS12(SERVO_V copper J17.1 -> J12.2); RS13(SERVO_V copper J17.1 -> J13.2); RS14(SERVO_V copper J17.1 -> J14.2 (tail ESC red wire not connected))
+J18_1,-0.2810,22.662,3.5733,17.106,1.6626,-0.2867,3.5733,L327(J18.1 RPM signal wire inductance); RD327(wiring loss damping); D11(SD09-7 TVS (approx.)); R40
+J18P1_W,-0.2810,22.662,3.5733,17.106,1.6626,-0.2867,3.5733,R327(J18.1 RPM signal wire); L327(J18.1 RPM signal wire inductance); RD327(wiring loss damping)
+J18P2_W,-0.2653,17.062,0.2683,18.564,0.0004,-0.2653,0.2804,R328(J18.2 RPM ground wire); L328(J18.2 RPM ground wire inductance); RD328(wiring loss damping)
+J2_1,5.7984,16.150,8.2299,21.338,6.9643,-0.0004,8.2303,L309(J2.1 VBAT_IN wire (ESC -> FC) inductance); RD309(wiring loss damping); R402(VBAT_IN copper J2.1 -> J3.1 end)
+J2_3,-0.2897,21.412,2.3555,17.106,0.8330,-0.2992,2.3559,L326(J2.3 ESC current wire inductance); RD326(wiring loss damping); R5
+J2_4,-0.2850,21.912,3.5820,17.106,3.1350,-0.2904,3.5823,L325(J2.4 ESC telemetry wire inductance); RD325(wiring loss damping); R252(ESC_TLM trace)
+J2_5,-0.0008,19.020,3.2792,17.272,1.2189,-0.0008,3.4705,RT39(M1 trace to the connector); R324(main ESC signal J2.5)
+J2P1_W,5.8416,16.192,8.2233,21.338,6.9642,-0.0004,8.2233,R309(J2.1 VBAT_IN wire (ESC -> FC)); L309(J2.1 VBAT_IN wire (ESC -> FC) inductance); RD309(wiring loss damping)
+J2P2_W,-0.2547,16.062,0.2778,18.564,0.0005,-0.2547,0.2848,R310(J2.2 GND wire (ESC -> FC)); L310(J2.2 GND wire (ESC -> FC) inductance); RD310(wiring loss damping)
+J2P3_W,-0.2897,21.412,2.3555,17.106,0.8330,-0.2992,2.3559,R326(J2.3 ESC current wire); L326(J2.3 ESC current wire inductance); RD326(wiring loss damping)
+J2P4_W,-0.2850,21.912,3.5820,17.106,3.1350,-0.2904,3.5823,R325(J2.4 ESC telemetry wire); L325(J2.4 ESC telemetry wire inductance); RD325(wiring loss damping)
+J3_1,5.8444,16.150,8.2091,21.338,6.9805,-0.0004,8.2120,L311(J3.1 battery lead (+) inductance); RD311(wiring loss damping); R401(VBAT_IN copper J3.1 -> Q1 side)
+J3P1_W,5.8879,16.192,8.2143,21.338,6.9805,-0.0004,8.2143,R311(J3.1 battery lead (+)); L311(J3.1 battery lead (+) inductance); RD311(wiring loss damping)
+J3P2_W,-0.0653,15.900,0.0705,17.064,-0.0027,-0.0658,0.0705,R312(J3.2 battery lead (-)); L312(J3.2 battery lead (-) inductance); RD312(wiring loss damping)
+L2_2,3.3000,21.518,3.3000,22.012,3.3000,-0.0000,3.4941,U3(averaged buck (models/heli_extra.lib)); R110(L2 XAL4030-332 DCR)
+MCU3V3,3.2811,21.518,3.2811,22.012,3.2811,-0.0000,3.4735,"R112(+3V3 to the MCU/sensor area); C16(MCU/sensor/radio/SD decoupling (derated)); B1(3V3 load 420 mA: MCU 300, SD 100, radio + sensors 20); RPU37(U1.37 internal pull-up); RPU23(U1.23 internal pull-up)"
+P3V3,3.2853,21.518,3.2853,22.014,3.2853,-0.0000,3.4777,R110(L2 XAL4030-332 DCR); C13(2 x 22 uF 10 V at 3.3 V (derated)); R112(+3V3 to the MCU/sensor area)
+P5V,5.0000,21.522,5.0000,22.016,5.0000,-0.0000,5.1284,U10(averaged); C6(3 x 22 uF 10 V 0805 (derated)); R108(+5V copper U10 -> D8 anode); R113(+5V -> U13 -> +5V_PORTS)
+P5V_PORTS,4.9624,21.522,4.9624,22.016,4.9624,-0.0000,5.0908,R113(+5V -> U13 -> +5V_PORTS); B2(receiver 100 mA + GPS 150 mA)
+P5V_U3,4.6008,15.530,4.6008,17.020,4.6008,-0.0000,4.7537,R108B(REG3V3_IN copper D8 -> U3 VIN); C12(10 uF 25 V at U3 (derated)); U3(averaged buck (models/heli_extra.lib)); U3(averaged buck (models/heli_extra.lib))
+PACK_N,-0.2097,15.858,0.0968,21.330,-0.0408,-0.2108,0.0968,"V1(pack open-circuit 7.6 V, connected over 0.5 ms (hot-plug: see fc01c_power_sim)); R211(pack lead + XT30 (N))"
+PACK_PI,5.9842,16.186,8.1753,21.338,7.0118,-0.0003,8.1763,R201(pack internal resistance); R210(pack lead + XT30 (P))
+PFET_G,-0.3368,27.164,0.3854,21.022,-0.0001,-0.3490,0.3854,Q1(reverse-polarity P-FET); R1(gate pull-down); D7(gate-source Zener)
+PL_N,-0.1500,15.858,0.1016,17.230,-0.0134,-0.1500,0.1019,R211(pack lead + XT30 (N)); L211(pack lead inductance); RD211(wiring loss damping)
+PL_P,5.9094,16.186,8.2025,21.338,6.9845,-0.0004,8.2038,R210(pack lead + XT30 (P)); L210(pack lead inductance); RD210(wiring loss damping)
+PWM39,0.0000,6.000,1.0000,8.002,0.3719,0.0000,1.0000,BP39(M1 250 Hz timing); RPW39
+PWM59,0.0000,6.000,1.0000,6.008,0.4503,0.0000,1.0000,BP59(M5 333 Hz timing); RPW59
+PWM60,0.0000,6.000,1.0000,6.008,0.5003,0.0000,1.0000,BP60(M6 333 Hz timing); RPW60
+PWM61,0.0000,6.000,1.0000,6.008,0.5504,0.0000,1.0000,BP61(M7 333 Hz timing); RPW61
+PWM77,0.0000,6.510,1.0000,6.000,0.5898,0.0000,1.0000,BP77(M8 400 Hz timing); RPW77
+Q1_D,5.8294,16.192,8.1895,21.338,6.9576,-0.0004,8.1947,R403(VBAT_IN copper -> Q1 drain); Q1(reverse-polarity P-FET)
+REG3V3_IN,4.6023,15.530,4.6023,17.020,4.6023,-0.0000,4.7547,"D8(B5819WS (0.33 V at 0.15 A, 0.5 V at 1 A)); R108B(REG3V3_IN copper D8 -> U3 VIN)"
+RPM_SRC,-0.2906,22.662,3.5823,17.106,1.6626,-0.2952,3.5827,"B222(RPM sensor output, after ESC boot); R254(sensor driver)"
+RPM_TX,-0.2810,22.662,3.5733,17.106,1.6626,-0.2867,3.5733,R254(sensor driver); R327(J18.1 RPM signal wire)
+S1_N,-0.0491,17.400,0.1082,27.146,0.0118,-0.0505,0.1090,R314(S1 lead (-) J11.3); R230; B210(S1 motor + electronics); RI59(M5 receiver input); CI59
+S1_P,4.9066,27.144,13.6517,17.550,7.4908,-0.0074,13.6519,L313(S1 lead (+) J11.2 inductance); RD313(wiring loss damping); C210(S1 input cap); B210(S1 motor + electronics)
+S1_SIG,-0.0001,17.524,3.2771,27.146,1.4756,-0.0001,3.4691,L315(S1 signal J11.1 inductance); RD315(wiring loss damping); RI59(M5 receiver input); CI59
+S1N_W,-0.0151,17.108,0.0390,27.146,0.0006,-0.0292,0.0390,R314(S1 lead (-) J11.3); L314(S1 lead (-) J11.3 inductance); RD314(wiring loss damping)
+S1P_W,4.9269,27.144,13.6531,17.552,7.4908,-0.0072,13.6533,R313(S1 lead (+) J11.2); L313(S1 lead (+) J11.2 inductance); RD313(wiring loss damping)
+S2_N,-0.0492,17.400,0.1131,33.258,0.0215,-0.0506,0.1134,R317(S2 lead (-) J12.3); R231; B211(S2 motor + electronics); RI60(M6 receiver input); CI60
+S2_P,4.9114,27.144,13.6487,17.550,7.4823,-0.0074,13.6488,L316(S2 lead (+) J12.2 inductance); RD316(wiring loss damping); C211(S2 input cap); B211(S2 motor + electronics)
+S2_SIG,-0.0001,17.524,3.2771,33.256,1.6396,-0.0001,3.4691,L318(S2 signal J12.1 inductance); RD318(wiring loss damping); RI60(M6 receiver input); CI60
+S2N_W,-0.0152,17.108,0.0393,27.146,0.0010,-0.0294,0.0393,R317(S2 lead (-) J12.3); L317(S2 lead (-) J12.3 inductance); RD317(wiring loss damping)
+S2P_W,4.9318,27.144,13.6501,17.552,7.4823,-0.0072,13.6503,R316(S2 lead (+) J12.2); L316(S2 lead (+) J12.2 inductance); RD316(wiring loss damping)
+S3_N,-0.0492,17.400,0.1085,27.146,0.0118,-0.0506,0.1094,R320(S3 lead (-) J13.3); R232; B212(S3 motor + electronics); RI61(M7 receiver input); CI61
+S3_P,4.9114,27.144,13.6487,17.550,7.4918,-0.0074,13.6488,L319(S3 lead (+) J13.2 inductance); RD319(wiring loss damping); C212(S3 input cap); B212(S3 motor + electronics)
+S3_SIG,-0.0001,17.524,3.2771,27.146,1.8036,-0.0001,3.4691,L321(S3 signal J13.1 inductance); RD321(wiring loss damping); RI61(M7 receiver input); CI61
+S3N_W,-0.0152,17.108,0.0393,27.146,0.0006,-0.0294,0.0393,R320(S3 lead (-) J13.3); L320(S3 lead (-) J13.3 inductance); RD320(wiring loss damping)
+S3P_W,4.9318,27.144,13.6501,17.552,7.4918,-0.0072,13.6503,R319(S3 lead (+) J13.2); L319(S3 lead (+) J13.2 inductance); RD319(wiring loss damping)
+SNUB,-0.2815,27.164,0.3318,21.022,-0.0001,-0.2975,0.3318,C1(snubber 22 uF 25 V 1206 (derated)); R2(snubber R)
+TAIL_N,-0.1346,21.382,0.1233,17.480,-0.0022,-0.1355,0.1248,L304(tail ESC power lead (-) inductance); RD304(wiring loss damping); R224(ESR); B203(tail ESC load); R322(tail ESC signal-lead GND J14.3); RI77(M8 receiver input); CI77
+TAIL_P,5.8852,16.186,8.2259,21.338,6.9736,-0.0004,8.2284,L303(tail ESC power lead (+) inductance); RD303(wiring loss damping); C203(tail ESC cap); B203(tail ESC load)
+TAIL_SIG,-0.0002,27.402,3.2692,16.000,1.9258,-0.0002,3.4567,L323(tail ESC signal J14.1 inductance); RD323(wiring loss damping); RI77(M8 receiver input); CI77
+TAILG_W,-0.1251,15.858,0.0935,19.938,-0.0001,-0.1251,0.0936,R322(tail ESC signal-lead GND J14.3); L322(tail ESC signal-lead GND J14.3 inductance); RD322(wiring loss damping)
+TAILL_LN,-0.0733,27.162,0.0917,20.814,-0.0022,-0.0774,0.0926,R304(tail ESC power lead (-)); L304(tail ESC power lead (-) inductance); RD304(wiring loss damping)
+TAILL_LP,5.8703,16.192,8.2062,21.338,6.9735,-0.0004,8.2062,R303(tail ESC power lead (+)); L303(tail ESC power lead (+) inductance); RD303(wiring loss damping)
+TLM_SRC,-0.2895,21.912,3.5823,17.106,3.1348,-0.2948,3.5827,"B220(ESC TX (idle high), after ESC boot); R251(ESC TX driver)"
+TLM_TX,-0.2850,21.912,3.5820,17.106,3.1350,-0.2904,3.5823,R251(ESC TX driver); R325(J2.4 ESC telemetry wire)
+TLMG,0.0000,6.000,1.0000,10.010,0.1077,0.0000,1.0000,V20(telemetry burst gate); R250
+TRI,0.0000,10.000,0.9920,6.104,0.5000,0.0000,1.0000,B201(24 kHz carrier 0..1); R223
+U1_15,2.0147,17.020,2.5122,8.000,2.3157,-0.0000,2.5122,R3; R4; C2; CU15(U1.15 pin capacitance); DE15(U1.15 ESD diode to VSS)
+U1_16,-0.0304,21.380,1.1008,17.144,0.4286,-0.0304,1.1008,RU12(U12 TS5A3160 on-resistance (~1 ohm) + trace); R7; C3; CU16(U1.16 pin capacitance); DE16(U1.16 ESD diode to VSS)
+U1_23,0.5495,22.580,2.6517,17.148,1.6559,-0.0008,2.6517,R40; D12(BZX38450-B3V0 (approx.)); C59; CU23(U1.23 pin capacitance); DE23(U1.23 ESD diode to VSS); RPU23(U1.23 internal pull-up)
+U1_37,-0.2850,21.912,3.5820,17.106,3.1350,-0.2904,3.5823,R252(ESC_TLM trace); CU37(U1.37 pin capacitance); DE37(U1.37 ESD diode to VSS); RPU37(U1.37 internal pull-up)
+U1_39,-0.0008,19.020,3.2792,17.272,1.2189,-0.0008,3.4705,RO39(U1.39 output resistance); DE39(U1.39 ESD diode to VSS); RT39(M1 trace to the connector)
+U1_59,-0.0001,17.524,3.2771,27.146,1.4756,-0.0001,3.4691,RO59(U1.59 output resistance); DE59(U1.59 ESD diode to VSS); RT59(M5 trace to the connector); R31(M5 pull-down)
+U1_60,-0.0001,17.524,3.2771,33.256,1.6396,-0.0001,3.4691,RO60(U1.60 output resistance); DE60(U1.60 ESD diode to VSS); RT60(M6 trace to the connector); R32(M6 pull-down)
+U1_61,-0.0001,17.524,3.2771,27.146,1.8036,-0.0001,3.4691,RO61(U1.61 output resistance); DE61(U1.61 ESD diode to VSS); RT61(M7 trace to the connector); R33(M7 pull-down)
+U1_77,-0.0002,27.402,3.2688,16.000,1.9258,-0.0002,3.4567,RO77(U1.77 output resistance); DE77(U1.77 ESD diode to VSS); RT77(M8 trace to the connector); R34(M8 pull-down)
+VBAT,5.8288,16.068,8.1542,21.338,6.9387,-0.0000,8.1635,Q1(reverse-polarity P-FET); D7(gate-source Zener); R105(VBAT copper Q1 -> U10); R3
+VBAT_U10,5.8264,16.068,8.1491,21.338,6.9362,-0.0000,8.1590,R105(VBAT copper Q1 -> U10); D1(TVS); C1(snubber 22 uF 25 V 1206 (derated)); C4(C5 + C6 22 uF 25 V 0805 (derated)); U10(averaged); U10(averaged)
+VIN_JCT,5.8255,16.150,8.2092,21.338,6.9675,-0.0004,8.2121,R401(VBAT_IN copper J3.1 -> Q1 side); R402(VBAT_IN copper J2.1 -> J3.1 end); R403(VBAT_IN copper -> Q1 drain); D10(VBAT_IN TVS)
+W39_W,-0.0008,19.020,3.2792,17.272,1.2189,-0.0008,3.4705,R324(main ESC signal J2.5); L324(main ESC signal J2.5 inductance); RD324(wiring loss damping)
+W59_W,-0.0001,17.524,3.2771,27.146,1.4756,-0.0001,3.4691,R315(S1 signal J11.1); L315(S1 signal J11.1 inductance); RD315(wiring loss damping)
+W60_W,-0.0001,17.524,3.2771,33.256,1.6396,-0.0001,3.4691,R318(S2 signal J12.1); L318(S2 signal J12.1 inductance); RD318(wiring loss damping)
+W61_W,-0.0001,17.524,3.2771,27.146,1.8036,-0.0001,3.4691,R321(S3 signal J13.1); L321(S3 signal J13.1 inductance); RD321(wiring loss damping)
+W77_W,-0.0002,27.402,3.2688,16.000,1.9258,-0.0002,3.4567,R323(tail ESC signal J14.1); L323(tail ESC signal J14.1 inductance); RD323(wiring loss damping)

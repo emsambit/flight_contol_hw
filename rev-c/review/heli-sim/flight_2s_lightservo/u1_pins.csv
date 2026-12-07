@@ -1,0 +1,101 @@
+U1 pin,net,how obtained,V min (flight),V max (flight),abs max V (Codex),abs min V (Codex),I/O type (Codex),role (Codex)
+1,RF_SCK,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 SPI4 clock
+2,RF_GDO0,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 interrupt input
+3,RF_CS,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 chip select
+4,RF_MISO,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 SPI4 input
+5,RF_MOSI,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 SPI4 output
+6,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,Backup-domain supply tied to +3V3
+7,NC,not connected (firmware sets analog/pull-down),,,,,FT,NC
+8,NC,not connected (firmware sets analog/pull-down),,,,,FT,NC; optional LSE oscillator pin
+9,NC,not connected (firmware sets analog/pull-down),,,,,FT,NC; optional LSE oscillator pin
+10,GND,VSS (board ground = reference),0.000,0.000,,,S,Digital ground reference
+11,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,"Digital supply, internal VDDLDO / USB feed as applicable"
+12,HSE_IN,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT,8 MHz oscillator input
+13,HSE_OUT,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT,8 MHz oscillator output
+14,NRST,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,RST,Active-low system reset
+15,VBAT_SENSE,simulated node,2.020,2.540,,,FT_a,ADC123_INP10 pack voltage
+16,CUR_SENSE,simulated node,-0.023,1.091,,,FT_ha,ADC123_INP11 main ESC current
+17,NC,not connected (firmware sets analog/pull-down),,,,,TT_a,NC
+18,NC,not connected (firmware sets analog/pull-down),,,,,TT_a,NC
+19,GND,VSS (board ground = reference),0.000,0.000,,,S,Analog ground / ADC negative reference
+20,VDDA,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,ADC positive reference tied to VDDA
+21,VDDA,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,Analog supply
+22,STATUS,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_a,Status LED output
+23,RPM,simulated node,0.553,2.651,,,FT_ha,TIM5_CH2 governor capture
+24,UART2_TX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_a,Debug UART output
+25,UART2_RX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_ha,Debug UART input
+26,GND,VSS (board ground = reference),0.000,0.000,,,S,Digital ground reference
+27,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,"Digital supply, internal VDDLDO / USB feed as applicable"
+28,FLASH_CS,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,TT_a,SPI1 flash chip select
+29,FLASH_SCK,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,TT_ha,SPI1 flash clock
+30,FLASH_MISO,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_a,SPI1 flash data input
+31,FLASH_MOSI,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,TT_a,SPI1 flash data output
+32,IMU_INT,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,TT_a,IMU interrupt input
+33,NC,not connected (firmware sets analog/pull-down),,,,,TT_a,NC
+34,BUZZER,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_a,Low-side buzzer control
+35,NC,not connected (firmware sets analog/pull-down),,,,,TT_a,NC
+36,NC,not connected (firmware sets analog/pull-down),,,,,FT_ha,NC
+37,ESC_TLM,simulated node,-0.280,3.576,,,TT_ha,USART7_RX main ESC telemetry
+38,NC,not connected (firmware sets analog/pull-down),,,,,TT_ha,NC
+39,M1,simulated node,-0.001,3.279,,,TT_ha,Main ESC throttle
+40,MAG_INT,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_ha,Magnetometer interrupt input
+41,M2,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_ha,Aux motor output
+42,BARO_INT,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Barometer interrupt input
+43,M3,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Aux motor output
+44,M4,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Aux motor output
+45,RF_GDO2,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,CC2500 status input
+46,I2C2_SCL,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_f,I2C2_SCL
+47,I2C2_SDA,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_f,I2C2_SDA
+48,VCORE,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,S,Internal core LDO output and local decoupling
+49,GND,VSS (board ground = reference),0.000,0.000,,,S,Digital ground reference
+50,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,"Digital supply, internal VDDLDO / USB feed as applicable"
+51,IMU_CS,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,SPI2 IMU chip select
+52,IMU_SCK,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,SPI2 IMU clock
+53,IMU_MISO,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,SPI2 IMU data input
+54,IMU_MOSI,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,SPI2 IMU data output
+55,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+56,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+57,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+58,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+59,M5,simulated node,-0.000,3.277,,,FT_fh,Swash servo PWM
+60,M6,simulated node,-0.000,3.277,,,FT_fh,Swash servo PWM
+61,M7,simulated node,-0.000,3.277,,,FT_h,Swash servo PWM
+62,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+63,RC_TX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,USART6 CRSF output
+64,RC_RX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,USART6 CRSF input
+65,SD_D0,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,SD_D0
+66,SD_D1,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_fh,SD_D1
+67,NC,not connected (firmware sets analog/pull-down),,,,,FT_fha,NC
+68,USB_VBUS_SENSE,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,USB VBUS detector input
+69,NC,not connected (firmware sets analog/pull-down),,,,,FT_u,NC
+70,USB_DM,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,USB FS D−
+71,USB_DP,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_u,USB FS D+
+72,SWDIO,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT,SWD bidirectional data
+73,VCORE,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,S,Internal core LDO output and local decoupling
+74,GND,VSS (board ground = reference),0.000,0.000,,,S,Digital ground reference
+75,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,"Digital supply, internal VDDLDO / USB feed as applicable"
+76,SWCLK,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT,SWD clock
+77,M8,simulated node,-0.000,3.267,,,FT,Tail ESC throttle
+78,SD_D2,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_ha,SD_D2
+79,SD_D3,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,SD_D3
+80,SD_CLK,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,SDMMC1 clock
+81,GPS_RX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,UART4 GPS input
+82,GPS_TX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,UART4 GPS output
+83,SD_CMD,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,SDMMC1 command
+84,SD_DETECT,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Card-detect input
+85,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+86,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+87,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+88,NC,not connected (firmware sets analog/pull-down),,,,,FT_h,NC
+89,SWO,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT,SWD trace output
+90,NC,not connected (firmware sets analog/pull-down),,,,,FT,NC
+91,NC,not connected (firmware sets analog/pull-down),,,,,FT,NC
+92,I2C1_SCL,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_f,I2C1_SCL
+93,I2C1_SDA,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_fa,I2C1_SDA
+94,BOOT0,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,B,Boot mode strap
+95,NC,not connected (firmware sets analog/pull-down),,,,,FT_fh,NC
+96,NC,not connected (firmware sets analog/pull-down),,,,,FT_fh,NC
+97,UART8_RX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Peripheral UART input
+98,UART8_TX,"digital/on-board net, rail-referenced (0 .. +3V3)",0.000,3.281,,,FT_h,Peripheral UART output
+99,GND,VSS (board ground = reference),0.000,0.000,,,S,Digital ground reference
+100,+3V3,supply = +3V3 at MCU (VDDA via ferrite R8),3.281,3.281,,,S,"Digital supply, internal VDDLDO / USB feed as applicable"

@@ -1,0 +1,4678 @@
+{
+ "flight_2s": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.7487,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.7977,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.9432,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.9432,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3461,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3461,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.9429,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.9429,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.8824,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0002,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 5.6847,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 8.141,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 13.6125,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 4.8154,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 13.6862,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 4.8201,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 13.6831,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 4.8201,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 13.6831,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 2.9904,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.3197,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1655,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1707,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.1714,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0462,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.1646,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0463,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.1711,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0463,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0915,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 16.554,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 2.2303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 2.2303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 2.2303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.4009,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 14.6368,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5877,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.3184,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6523,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.526,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.5042,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 1.9744,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0963,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.043,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0485,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.3184,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6334,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.588,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0021,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.7946,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.323,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1708,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0064,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0052,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0068,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2525,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.028,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.6155,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_j3": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.6198,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.8154,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.9433,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R313"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.9433,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3462,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R316"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3462,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.943,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R319"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.943,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.4732,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R322"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0002,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R325"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R326"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 5.8264,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 8.1491,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 13.6148,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 4.8269,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 13.6885,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 4.8316,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 13.6854,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 4.8316,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 13.6854,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 2.9961,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.2926,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1427,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1335,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.1689,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.049,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.164,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0492,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.1686,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0492,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0905,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 34.1157,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 1.4303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0001,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 1.4303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0001,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 1.4303,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0001,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.4003,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 11.394,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.582,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.285,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6517,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5495,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.5122,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 2.0147,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.1008,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0304,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0506,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.285,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.635,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.6074,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.002,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.5916,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.2956,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1346,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0051,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0034,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0038,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2097,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.0261,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.5739,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_cap": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.7482,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.7783,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3524,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3525,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.8552,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0002,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 5.7012,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 8.2046,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 7.3102,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 5.2103,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 7.357,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 5.2161,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 7.354,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 5.2161,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 7.354,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 3.0035,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.319,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1663,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1605,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.2022,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0437,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.1756,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.2022,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0914,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 34.4807,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 2.0572,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 2.0572,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 2.0572,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.4007,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 14.4087,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5747,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.3105,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6508,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5262,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.5042,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 1.9751,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0912,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0403,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0485,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.3105,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6337,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.5901,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0021,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.8907,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.3196,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1657,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0058,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0047,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0104,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2438,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.028,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.6197,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_lightservo": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.7452,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.7031,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.2818,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.2819,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 0.7022,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 0.7022,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.2817,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.2817,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.5385,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0002,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 5.9031,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 8.1585,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 8.4648,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 5.6394,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 8.4627,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 5.5451,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 8.4626,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 5.6409,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 8.4626,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 3.0019,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.2866,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1655,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1268,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.2435,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0177,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.2019,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0178,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.2435,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0178,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0904,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 16.858,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1029,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 2.23,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1029,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 2.23,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1029,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 2.23,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.3997,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 14.6346,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0001,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5763,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.2799,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6508,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5527,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.5397,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 2.0199,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0908,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0235,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0485,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.2799,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6346,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.6035,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0021,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.2911,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.2869,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1269,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0046,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0035,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0038,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.1898,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.0278,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.6155,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_fixed": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.7482,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.7783,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3524,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3525,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.9499,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.8552,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0002,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 5.7012,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 8.2046,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 7.3102,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 5.2103,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 7.357,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 5.2161,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 7.354,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 5.2161,
+   "op": ">",
+   "limit": 4.8,
+   "result": "PASS",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 7.354,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 3.0035,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.3188,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1517,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1605,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.2022,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0437,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.1756,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.2022,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0914,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 13.1833,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 1.7395,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 1.7397,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 1.7397,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.7655,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 14.6596,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5677,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.2225,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6508,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5262,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.5042,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 1.9751,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0912,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0403,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0474,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.2225,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6337,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.5901,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0021,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.8907,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.3196,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1657,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0058,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0047,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0104,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2438,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.028,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.6202,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_low_fixed": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.8224,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.7751,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.949,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.9491,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3524,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3524,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.9492,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.9492,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.8962,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0003,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 4.1646,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 7.2208,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 7.2917,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 3.6955,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 7.3359,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 3.7013,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 7.3334,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 3.7013,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 7.3334,
+   "op": "<",
+   "limit": 8.4,
+   "result": "PASS",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 3.0065,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.3213,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1524,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1535,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.202,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0437,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.1756,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.202,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0438,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0913,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 18.6312,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 1.2941,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 1.2941,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1031,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 1.2941,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.7659,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 35.4317,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5648,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.2244,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.6506,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5243,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.2298,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 1.4818,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0905,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0411,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.0468,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.2244,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6316,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.5897,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0024,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.9069,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.3216,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1734,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0059,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0045,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.011,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2369,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.0338,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.7777,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ],
+ "flight_2s_low": [
+  {
+   "item": "current RMS: J2.1 VBAT_IN wire (ESC -> FC)",
+   "value": 0.8201,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R309"
+  },
+  {
+   "item": "current RMS: J2.2 GND wire (ESC -> FC)",
+   "value": 0.8083,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R310"
+  },
+  {
+   "item": "current RMS: S1 lead (+) J11.2",
+   "value": 0.8914,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R311"
+  },
+  {
+   "item": "current RMS: S1 lead (-) J11.3",
+   "value": 0.8914,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R312"
+  },
+  {
+   "item": "current RMS: S2 lead (+) J12.2",
+   "value": 1.3103,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R314"
+  },
+  {
+   "item": "current RMS: S2 lead (-) J12.3",
+   "value": 1.3104,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R315"
+  },
+  {
+   "item": "current RMS: S3 lead (+) J13.2",
+   "value": 0.8915,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R317"
+  },
+  {
+   "item": "current RMS: S3 lead (-) J13.3",
+   "value": 0.8915,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R318"
+  },
+  {
+   "item": "current RMS: tail ESC signal-lead GND J14.3",
+   "value": 0.858,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R320"
+  },
+  {
+   "item": "current RMS: tail ESC signal J14.1",
+   "value": 0.0003,
+   "op": "<",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "2.54 mm header contact 3 A",
+   "where": "R321"
+  },
+  {
+   "item": "current RMS: J2.4 ESC telemetry wire",
+   "value": 0.0,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R323"
+  },
+  {
+   "item": "current RMS: J2.3 ESC current wire",
+   "value": 0.0001,
+   "op": "<",
+   "limit": 1.0,
+   "result": "PASS",
+   "basis": "JST-SH contact 1 A (JST SH spec)",
+   "where": "R324"
+  },
+  {
+   "item": "+3V3 at MCU min",
+   "value": 3.2811,
+   "op": ">",
+   "limit": 3.0,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.0 V min for this design (SD card 2.7 V)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+3V3 at MCU max",
+   "value": 3.2811,
+   "op": "<",
+   "limit": 3.6,
+   "result": "PASS",
+   "basis": "STM32H743 VDD 3.6 V max (DS12110 Table 22)",
+   "where": "MCU3V3"
+  },
+  {
+   "item": "+5V min",
+   "value": 5.0,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V max",
+   "value": 5.0,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "5 V peripherals 5.5 V",
+   "where": "P5V"
+  },
+  {
+   "item": "+5V_PORTS min",
+   "value": 4.9624,
+   "op": ">",
+   "limit": 4.5,
+   "result": "PASS",
+   "basis": "receiver / GPS 4.5 V min",
+   "where": "P5V_PORTS"
+  },
+  {
+   "item": "U3 AP63203 VIN min (REG3V3_IN)",
+   "value": 4.6008,
+   "op": ">",
+   "limit": 3.8,
+   "result": "PASS",
+   "basis": "AP63203 VIN 3.8 V operating min (DS41326 p. 4)",
+   "where": "P5V_U3"
+  },
+  {
+   "item": "U10 VIN min",
+   "value": 4.4314,
+   "op": ">",
+   "limit": 2.5,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 2.5 V min (SLVSA92C)",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "U10 VIN max",
+   "value": 7.4209,
+   "op": "<",
+   "limit": 12.0,
+   "result": "PASS",
+   "basis": "TPS63061 VIN 12 V recommended max",
+   "where": "VBAT_U10"
+  },
+  {
+   "item": "SERVO_V at J17 max",
+   "value": 13.3518,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V",
+   "where": "J17_1"
+  },
+  {
+   "item": "S1 terminal voltage min",
+   "value": 1.4963,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S1 terminal voltage max",
+   "value": 13.4147,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S1_P-S1_N"
+  },
+  {
+   "item": "S2 terminal voltage min",
+   "value": 1.4988,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S2 terminal voltage max",
+   "value": 13.4117,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S2_P-S2_N"
+  },
+  {
+   "item": "S3 terminal voltage min",
+   "value": 1.4988,
+   "op": ">",
+   "limit": 4.8,
+   "result": "FAIL",
+   "basis": "servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min)",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "S3 terminal voltage max",
+   "value": 13.4117,
+   "op": "<",
+   "limit": 8.4,
+   "result": "FAIL",
+   "basis": "HV servo 8.4 V max rating",
+   "where": "S3_P-S3_N"
+  },
+  {
+   "item": "main ESC throttle (M1): high level min at receiver",
+   "value": 2.9862,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "main ESC throttle (M1): low level max at receiver",
+   "value": 0.3214,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "ESC_SIG-ESC_N"
+  },
+  {
+   "item": "tail ESC (M8): high level min at receiver",
+   "value": 3.1663,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "tail ESC (M8): low level max at receiver",
+   "value": 0.1839,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "TAIL_SIG-TAIL_N"
+  },
+  {
+   "item": "servo 1 (M5): high level min at receiver",
+   "value": 3.1764,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 1 (M5): low level max at receiver",
+   "value": 0.0452,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S1_SIG-S1_N"
+  },
+  {
+   "item": "servo 2 (M6): high level min at receiver",
+   "value": 3.1629,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 2 (M6): low level max at receiver",
+   "value": 0.0453,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S2_SIG-S2_N"
+  },
+  {
+   "item": "servo 3 (M7): high level min at receiver",
+   "value": 3.1761,
+   "op": ">",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "receiver VIH 2.0 V (TTL-compatible input, assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "servo 3 (M7): low level max at receiver",
+   "value": 0.0453,
+   "op": "<",
+   "limit": 0.8,
+   "result": "PASS",
+   "basis": "receiver VIL 0.8 V (assumed)",
+   "where": "S3_SIG-S3_N"
+  },
+  {
+   "item": "U1.39 M1 output current (settled)",
+   "value": 0.0905,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 edge current peak (info)",
+   "value": 35.7159,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.39 M1 pin min voltage",
+   "value": -0.0008,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_39"
+  },
+  {
+   "item": "U1.59 M5 output current (settled)",
+   "value": 0.1032,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 edge current peak (info)",
+   "value": 2.0405,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.59 M5 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_59"
+  },
+  {
+   "item": "U1.60 M6 output current (settled)",
+   "value": 0.1032,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 edge current peak (info)",
+   "value": 2.0408,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.60 M6 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_60"
+  },
+  {
+   "item": "U1.61 M7 output current (settled)",
+   "value": 0.1032,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 edge current peak (info)",
+   "value": 2.0408,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.61 M7 pin min voltage",
+   "value": -0.0,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_61"
+  },
+  {
+   "item": "U1.77 M8 output current (settled)",
+   "value": 0.401,
+   "op": "<",
+   "limit": 8.0,
+   "result": "PASS",
+   "basis": "STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 edge current peak (info)",
+   "value": 34.5714,
+   "op": "<",
+   "limit": 100.0,
+   "result": "PASS",
+   "basis": "edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.77 M8 pin min voltage",
+   "value": -0.0002,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V: below this the ESD diode injects",
+   "where": "U1_77"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX max (flight)",
+   "value": 3.5919,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.37 ESC_TLM USART7 RX min (flight)",
+   "value": -0.3128,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_37"
+  },
+  {
+   "item": "U1.23 RPM PA1 max (flight)",
+   "value": 2.652,
+   "op": "<",
+   "limit": 5.5,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.23 RPM PA1 min (flight)",
+   "value": 0.5243,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_23"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 max (flight)",
+   "value": 2.2298,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.15 VBAT_SENSE PC0 min (flight)",
+   "value": 1.5338,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_15"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 max (flight)",
+   "value": 1.0955,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.16 CUR_SENSE PC1 min (flight)",
+   "value": -0.0441,
+   "op": ">",
+   "limit": -0.3,
+   "result": "PASS",
+   "basis": "VSS-0.3 V (DS12110 Table 21)",
+   "where": "U1_16"
+  },
+  {
+   "item": "U1.37 ESC_TLM during FC boot (V above own VDD)",
+   "value": 0.048,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "FT pin: VIN <= VDD + 4 V; 4 V with VDD off",
+   "where": "U1_37-MCU3V3"
+  },
+  {
+   "item": "ESC telemetry low level at U1.37",
+   "value": -0.3128,
+   "op": ">",
+   "limit": -0.3,
+   "result": "FAIL",
+   "basis": "no injection on UART low bits",
+   "where": "U1_37"
+  },
+  {
+   "item": "RPM PA1 high level min (pulses)",
+   "value": 2.6323,
+   "op": ">",
+   "limit": 2.3099999999999996,
+   "result": "PASS",
+   "basis": "STM32 VIH 0.7 VDD = 2.31 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "RPM PA1 low level max (pulses)",
+   "value": 0.5897,
+   "op": "<",
+   "limit": 0.9899999999999999,
+   "result": "PASS",
+   "basis": "STM32 VIL 0.3 VDD = 0.99 V",
+   "where": "U1_23"
+  },
+  {
+   "item": "VBAT ADC error (PC0 x 3 vs VBAT)",
+   "value": 0.0028,
+   "op": "<",
+   "limit": 0.15,
+   "result": "PASS",
+   "basis": "divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed)",
+   "where": "U1_15"
+  },
+  {
+   "item": "ESC current ADC error during punch (A)",
+   "value": 0.4655,
+   "op": "<",
+   "limit": 2.0,
+   "result": "PASS",
+   "basis": "current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515)",
+   "where": "U1_16"
+  },
+  {
+   "item": "ground offset ESC_N vs FC ground (|max|)",
+   "value": 0.3229,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "ESC_N"
+  },
+  {
+   "item": "ground offset TAIL_N vs FC ground (|max|)",
+   "value": 0.1841,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "TAIL_N"
+  },
+  {
+   "item": "ground offset GJ2 vs FC ground (|max|)",
+   "value": 0.0065,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ2"
+  },
+  {
+   "item": "ground offset GJ14 vs FC ground (|max|)",
+   "value": 0.0058,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ14"
+  },
+  {
+   "item": "ground offset GJ17 vs FC ground (|max|)",
+   "value": 0.0073,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "GJ17"
+  },
+  {
+   "item": "ground offset PACK_N vs FC ground (|max|)",
+   "value": 0.2338,
+   "op": "<",
+   "limit": 0.4,
+   "result": "PASS",
+   "basis": "keeps signal noise margins (VIL 0.8 V) with 0.4 V left",
+   "where": "PACK_N"
+  },
+  {
+   "item": "Q1 AO3401A conduction loss, average (W)",
+   "value": 0.0336,
+   "op": "<",
+   "limit": 0.5,
+   "result": "PASS",
+   "basis": "AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",
+   "where": "Q1"
+  },
+  {
+   "item": "FC input current peak through Q1 (A)",
+   "value": 3.7737,
+   "op": "<",
+   "limit": 4.0,
+   "result": "PASS",
+   "basis": "AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1",
+   "where": "Q1"
+  }
+ ]
+}

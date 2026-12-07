@@ -5,6 +5,7 @@
 | | |
 |---|---|
 | Spec, pin map and decisions | [SPEC.md](SPEC.md) |
+| 2S helicopter wiring and bench checks | [INSTALL-HELI.md](INSTALL-HELI.md) |
 | Schematic (PDF) | [FC01-RevC-schematic.pdf](FC01-RevC-schematic.pdf) |
 | BOM (purchased parts) | [FC01-RevC-bom.csv](FC01-RevC-bom.csv): 144 parts / 73 lines. Pads, test points and Tag-Connect are excluded |
 | KiCad project | `kicad/FC01-RevC.kicad_pro` (KiCad 10.0.8) |
@@ -30,10 +31,10 @@ Current results: ERC **0**. DRC **0 violations, 0 schematic-parity issues**, 399
 - **Power:**
   - 1S–2S input through a P-FET reverse-polarity switch and a TVS, plus an RC snubber. A second TVS (D10) clamps the raw battery input at J3.
   - TPS63061 buck-boost to 5 V, then AP63203 to 3.3 V.
-  - USB-C powers the 3.3 V domain on its own (MCU, sensors, flash, SD, receiver) for setup, DFU and log download. D2 (USB VBUS) and D8 (+5V) form a B5819WS diode-OR into the AP63203 input only. USB never feeds +5V, the 5 V ports or the motors; connect the battery at J3 for those.
+  - USB-C powers the 3.3 V domain on its own (MCU, sensors, flash, SD, receiver) for setup, DFU and log download. D2 (USB VBUS) and D8 (+5V) form a B5819WS diode-OR into the AP63203 input only. USB never feeds +5V, the 5 V ports or the motors. For a 2S heli with an ESC harness, feed the FC through J2.1 and leave J3 unwired. For standalone battery wiring, use J3.
 - **Outputs:** 8 DShot/PWM outputs.
   - M1–M4 on TIM1: ESC connector plus pads.
-  - M5–M7 on TIM4: cyclic servo pads. M8 on TIM2: independent tail PWM. Pull-downs: 100 k on M5–M7, 10 k on M8 (PA15 has a pull-up at reset). **Servo power has its own input:** J17 pads (SERVO+, GND) next to the servo headers, for an external BEC, or a battery lead only with HV servos. Battery must enter via J3.
+  - M5–M7 on TIM4: cyclic servo pads. M8 on TIM2: independent tail PWM. Pull-downs are 100 kΩ on M5–M7 and 4.7 kΩ (R34) on M8, since PA15 has a pull-up at reset. **Servo power has its own input** at the J17 pads (SERVO+, GND) next to the servo headers. Use an external BEC for the 2S heli installation.
 - **On-board 2.4 GHz receiver:** TI CC2500 on SPI4 with the TI reference balun and filter and a u.FL antenna connector. Works with Betaflight's SPI receiver (FrSky D8/D16, SFHSS, Redpine). No PA/LNA yet; see SPEC §6a.
 - **Ports:**
   - JST-SH connectors: RC receiver (USART6), GPS + compass (UART4 + I2C2), spare UART8. Their 5 V comes through U13, a 0.5 A current-limited switch, so a shorted cable cannot brown out the FC.

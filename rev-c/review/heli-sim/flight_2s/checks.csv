@@ -1,0 +1,75 @@
+item,value,op,limit,result,basis,where
+current RMS: J2.1 VBAT_IN wire (ESC -> FC),0.7487,<,1.0,PASS,JST-SH contact 1 A (JST SH spec),R309
+current RMS: J2.2 GND wire (ESC -> FC),0.7977,<,1.0,PASS,JST-SH contact 1 A (JST SH spec),R310
+current RMS: S1 lead (+) J11.2,0.9432,<,3.0,PASS,2.54 mm header contact 3 A,R311
+current RMS: S1 lead (-) J11.3,0.9432,<,3.0,PASS,2.54 mm header contact 3 A,R312
+current RMS: S2 lead (+) J12.2,1.3461,<,3.0,PASS,2.54 mm header contact 3 A,R314
+current RMS: S2 lead (-) J12.3,1.3461,<,3.0,PASS,2.54 mm header contact 3 A,R315
+current RMS: S3 lead (+) J13.2,0.9429,<,3.0,PASS,2.54 mm header contact 3 A,R317
+current RMS: S3 lead (-) J13.3,0.9429,<,3.0,PASS,2.54 mm header contact 3 A,R318
+current RMS: tail ESC signal-lead GND J14.3,0.8824,<,3.0,PASS,2.54 mm header contact 3 A,R320
+current RMS: tail ESC signal J14.1,0.0002,<,3.0,PASS,2.54 mm header contact 3 A,R321
+current RMS: J2.4 ESC telemetry wire,0.0,<,1.0,PASS,JST-SH contact 1 A (JST SH spec),R323
+current RMS: J2.3 ESC current wire,0.0001,<,1.0,PASS,JST-SH contact 1 A (JST SH spec),R324
++3V3 at MCU min,3.2811,>,3.0,PASS,STM32H743 VDD 3.0 V min for this design (SD card 2.7 V),MCU3V3
++3V3 at MCU max,3.2811,<,3.6,PASS,STM32H743 VDD 3.6 V max (DS12110 Table 22),MCU3V3
++5V min,5.0,>,4.5,PASS,receiver / GPS 4.5 V min,P5V
++5V max,5.0,<,5.5,PASS,5 V peripherals 5.5 V,P5V
++5V_PORTS min,4.9624,>,4.5,PASS,receiver / GPS 4.5 V min,P5V_PORTS
+U3 AP63203 VIN min (REG3V3_IN),4.6008,>,3.8,PASS,AP63203 VIN 3.8 V operating min (DS41326 p. 4),P5V_U3
+U10 VIN min,5.6847,>,2.5,PASS,TPS63061 VIN 2.5 V min (SLVSA92C),VBAT_U10
+U10 VIN max,8.141,<,12.0,PASS,TPS63061 VIN 12 V recommended max,VBAT_U10
+SERVO_V at J17 max,13.6125,<,8.4,FAIL,HV servo 8.4 V max rating (KST A08 3.8-8.4 V); D6 only clamps from 10 V,J17_1
+S1 terminal voltage min,4.8154,>,4.8,PASS,servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min),S1_P-S1_N
+S1 terminal voltage max,13.6862,<,8.4,FAIL,HV servo 8.4 V max rating,S1_P-S1_N
+S2 terminal voltage min,4.8201,>,4.8,PASS,servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min),S2_P-S2_N
+S2 terminal voltage max,13.6831,<,8.4,FAIL,HV servo 8.4 V max rating,S2_P-S2_N
+S3 terminal voltage min,4.8201,>,4.8,PASS,servo brown-out guard 4.8 V (KST A08 3.8-8.4 V; typical receivers/servos 4.8 V min),S3_P-S3_N
+S3 terminal voltage max,13.6831,<,8.4,FAIL,HV servo 8.4 V max rating,S3_P-S3_N
+main ESC throttle (M1): high level min at receiver,2.9904,>,2.0,PASS,"receiver VIH 2.0 V (TTL-compatible input, assumed)",ESC_SIG-ESC_N
+main ESC throttle (M1): low level max at receiver,0.3197,<,0.8,PASS,receiver VIL 0.8 V (assumed),ESC_SIG-ESC_N
+tail ESC (M8): high level min at receiver,3.1655,>,2.0,PASS,"receiver VIH 2.0 V (TTL-compatible input, assumed)",TAIL_SIG-TAIL_N
+tail ESC (M8): low level max at receiver,0.1707,<,0.8,PASS,receiver VIL 0.8 V (assumed),TAIL_SIG-TAIL_N
+servo 1 (M5): high level min at receiver,3.1714,>,2.0,PASS,"receiver VIH 2.0 V (TTL-compatible input, assumed)",S1_SIG-S1_N
+servo 1 (M5): low level max at receiver,0.0462,<,0.8,PASS,receiver VIL 0.8 V (assumed),S1_SIG-S1_N
+servo 2 (M6): high level min at receiver,3.1646,>,2.0,PASS,"receiver VIH 2.0 V (TTL-compatible input, assumed)",S2_SIG-S2_N
+servo 2 (M6): low level max at receiver,0.0463,<,0.8,PASS,receiver VIL 0.8 V (assumed),S2_SIG-S2_N
+servo 3 (M7): high level min at receiver,3.1711,>,2.0,PASS,"receiver VIH 2.0 V (TTL-compatible input, assumed)",S3_SIG-S3_N
+servo 3 (M7): low level max at receiver,0.0463,<,0.8,PASS,receiver VIL 0.8 V (assumed),S3_SIG-S3_N
+U1.39 M1 output current (settled),0.0915,<,8.0,PASS,"STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",U1_39
+U1.39 M1 edge current peak (info),16.554,<,100.0,PASS,"edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",U1_39
+U1.39 M1 pin min voltage,-0.0008,>,-0.3,PASS,VSS-0.3 V: below this the ESD diode injects,U1_39
+U1.59 M5 output current (settled),0.1031,<,8.0,PASS,"STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",U1_59
+U1.59 M5 edge current peak (info),2.2303,<,100.0,PASS,"edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",U1_59
+U1.59 M5 pin min voltage,-0.0,>,-0.3,PASS,VSS-0.3 V: below this the ESD diode injects,U1_59
+U1.60 M6 output current (settled),0.1031,<,8.0,PASS,"STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",U1_60
+U1.60 M6 edge current peak (info),2.2303,<,100.0,PASS,"edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",U1_60
+U1.60 M6 pin min voltage,-0.0,>,-0.3,PASS,VSS-0.3 V: below this the ESD diode injects,U1_60
+U1.61 M7 output current (settled),0.1031,<,8.0,PASS,"STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",U1_61
+U1.61 M7 edge current peak (info),2.2303,<,100.0,PASS,"edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",U1_61
+U1.61 M7 pin min voltage,-0.0,>,-0.3,PASS,VSS-0.3 V: below this the ESD diode injects,U1_61
+U1.77 M8 output current (settled),0.4009,<,8.0,PASS,"STM32H743 8 mA for guaranteed VOH/VOL; 20 mA abs max (DS12110 Tables 21, 58)",U1_77
+U1.77 M8 edge current peak (info),14.6368,<,100.0,PASS,"edge charging of cable + input C; model edge is a step, real edge is ns-fast with the same charge",U1_77
+U1.77 M8 pin min voltage,-0.0002,>,-0.3,PASS,VSS-0.3 V: below this the ESD diode injects,U1_77
+U1.37 ESC_TLM USART7 RX max (flight),3.5877,<,4.0,PASS,"abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",U1_37
+U1.37 ESC_TLM USART7 RX min (flight),-0.3184,>,-0.3,FAIL,VSS-0.3 V (DS12110 Table 21),U1_37
+U1.23 RPM PA1 max (flight),2.6523,<,5.5,PASS,"abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",U1_23
+U1.23 RPM PA1 min (flight),0.526,>,-0.3,PASS,VSS-0.3 V (DS12110 Table 21),U1_23
+U1.15 VBAT_SENSE PC0 max (flight),2.5042,<,4.0,PASS,"abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",U1_15
+U1.15 VBAT_SENSE PC0 min (flight),1.9744,>,-0.3,PASS,VSS-0.3 V (DS12110 Table 21),U1_15
+U1.16 CUR_SENSE PC1 max (flight),1.0963,<,4.0,PASS,"abs max: PE7 is TT_ha 4.0 V; ADC (FT_a/FT_ha analog) 4.0 V; PA1 FT_ha 5.5 V (Codex limits_u1.csv, DS12110 Tables 9-12)",U1_16
+U1.16 CUR_SENSE PC1 min (flight),-0.043,>,-0.3,PASS,VSS-0.3 V (DS12110 Table 21),U1_16
+U1.37 ESC_TLM during FC boot (V above own VDD),0.0485,<,4.0,PASS,FT pin: VIN <= VDD + 4 V; 4 V with VDD off,U1_37-MCU3V3
+ESC telemetry low level at U1.37,-0.3184,>,-0.3,FAIL,no injection on UART low bits,U1_37
+RPM PA1 high level min (pulses),2.6334,>,2.3099999999999996,PASS,STM32 VIH 0.7 VDD = 2.31 V,U1_23
+RPM PA1 low level max (pulses),0.588,<,0.9899999999999999,PASS,STM32 VIL 0.3 VDD = 0.99 V,U1_23
+VBAT ADC error (PC0 x 3 vs VBAT),0.0021,<,0.15,PASS,divider reading within 0.15 V of VBAT filtered by the same 0.67 ms RC (the flight is time-compressed),U1_15
+ESC current ADC error during punch (A),0.7946,<,2.0,PASS,current reading within 2 A at 35 A steady (scale 60 mV/A x 0.515),U1_16
+ground offset ESC_N vs FC ground (|max|),0.323,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,ESC_N
+ground offset TAIL_N vs FC ground (|max|),0.1708,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,TAIL_N
+ground offset GJ2 vs FC ground (|max|),0.0064,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,GJ2
+ground offset GJ14 vs FC ground (|max|),0.0052,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,GJ14
+ground offset GJ17 vs FC ground (|max|),0.0068,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,GJ17
+ground offset PACK_N vs FC ground (|max|),0.2525,<,0.4,PASS,keeps signal noise margins (VIL 0.8 V) with 0.4 V left,PACK_N
+"Q1 AO3401A conduction loss, average (W)",0.028,<,0.5,PASS,"AO3401A 1.4 W at 25 C, SOT-23 derated: keep < 0.5 W (RDS(on) 50 mOhm)",Q1
+FC input current peak through Q1 (A),3.6155,<,4.0,PASS,AO3401A ID 4 A continuous at 25 C; peaks are the ESC's 24 kHz ripple shared through J2.1,Q1

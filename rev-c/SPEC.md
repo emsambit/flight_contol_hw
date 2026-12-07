@@ -126,7 +126,7 @@ The review covered `main` at `3933e5d`. I re-checked every finding against the n
 | — | Servo idle level during reset | **100 k pull-downs on M5–M8**, so servos see "no pulse" while the MCU is in reset |
 | P1 | Tail and cyclic outputs shared TIM4 | M5–M7 use TIM4 for cyclic servos. J14/M8 uses PA15/TIM2 for an independent tail rate. Use a Rotorflight H743 configuration with this mapping. |
 | added | 2S on standard (4.8–6 V) servos would destroy them | J17 ships unlinked; the silkscreen and README must warn: never link BAT+ → SERVO+ on 2S unless the servos are HV-rated |
-| added | J2 pin 1 (JST-SH, ~1 A per contact) must not carry servo current | **The battery must enter through J3**. J2's VBAT pin is then only a sense/feed for the FC (< 1 A) |
+| added | J2 pin 1 (JST-SH, 1 A per contact with 28 AWG) must not carry servo current | Feed servos separately at J17. For a standalone battery feed use J3. With a 2S heli ESC harness, feed the FC at J2.1 only and check the return current per [INSTALL-HELI.md](INSTALL-HELI.md). |
 
 Open after this review: hot-plug/load-release scoping of VBAT and Q1 VGS; the servo load-step bench gate (cold start and repeated servo steps at minimum 1S, logging VBAT, +5V, +3V3 and NRST); and the crystal part numbers. These need hardware or layout.
 
@@ -176,7 +176,7 @@ Changes made after the full review of `main` and the KiCad power-path simulation
 | **Buzzer on PB0 (TIM3_CH3)**, Q2 now **AO3400A** (R<sub>DS(on)</sub> specified at 2.5 V gate) | PD11 has no timer, so a passive buzzer could not sound; the 2N7002 was only specified at ≥ 4.5 V gate |
 | **D10 SMF9.0CA** TVS on raw VBAT_IN at J3 | J2 pin 1 and the battery pads were unclamped ahead of Q1/D1 |
 | **J17 = SERVO+ / GND** pads (2.0 × 2.8 mm, 3.0 mm pitch) beside the servo headers; BAT+ pad removed | Servo current now has its own feed. Simulation showed servo steps on the shared path reset the FC at 1S |
-| **M8 pull-down 10 k** (was 100 k) | PA15 has an internal pull-up at reset (JTDI); 100 k could not hold the tail servo line low |
+| **R34 M8 pull-down 4.7 kΩ** | PA15 has a JTDI pull-up at reset. With the DS12110 Table 50 minimum 30 kΩ pull-up, 3.6 V and a 4.780 kΩ R34 bound (+1% tolerance, +0.7% from ±200 ppm/°C over 35 °C), the divider gives `3.6 × 4.780 / (30 + 4.780) = 0.495 V`, below the modeled ESC's 0.8 V low limit. |
 | **HSE load caps 15 pF** (was 12 pF) for the 12 pF-CL 8 MHz crystal; **Y2 = 26 MHz, CL 16 pF (YXC X322526MQB4SI; was Epson X1E0000210666)** to suit the CC2500 reference's 27 pF caps | Load capacitance matched to CL with about 5 pF stray |
 | **Board 40 × 40 mm**, same 30.5 mm M3 pattern; all parts re-placed and the board re-routed | The parts did not fit 36 × 36 (or 38 × 36) with routing room |
 | **JLC 6-layer stackup** in the board file (F / GND / 3V3 / signal / GND / B, 1.6 mm, ENIG), filled and capped vias (IPC-4761 Type VII) | Defines the 50 Ω RF and 90 Ω USB widths and allows via-in-pad |
