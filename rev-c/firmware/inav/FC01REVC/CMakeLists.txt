@@ -1,0 +1,1 @@
+target_stm32h743xi(FC01REVC)

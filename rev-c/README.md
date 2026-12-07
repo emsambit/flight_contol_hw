@@ -8,6 +8,7 @@
 | Schematic (PDF) | [FC01-RevC-schematic.pdf](FC01-RevC-schematic.pdf) |
 | BOM (purchased parts) | [FC01-RevC-bom.csv](FC01-RevC-bom.csv): 144 parts / 73 lines. Pads, test points and Tag-Connect are excluded |
 | KiCad project | `kicad/FC01-RevC.kicad_pro` (KiCad 10.0.8) |
+| Firmware targets | [firmware/](firmware/README.md): Betaflight, Rotorflight 4.6, ArduPilot, INAV 8 (pin and timer checks in `firmware/check/`) |
 | Source of truth | `tools/gen_revc.py` holds the parts list and pin→net map. **Edit it, then regenerate.** `design.json` is its readable dump |
 
 ## Regenerate and check

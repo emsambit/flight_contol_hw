@@ -1,0 +1,71 @@
+AF: ST DS12110 Rev 11 Table 10. DMAMUX1: ST RM0433 Rev 9 Table 124.
+Rate groups are the reference installation. M1-M4 share TIM1 intentionally.
+M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.
+TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.
+
+Rotorflight
+Port    Pin    Function     AF     Rate group     DMA stream / request
+M1      PE9    TIM1_CH1     1      ESC            DMA1 S0 / 11 (TIM1_CH1)
+M2      PE11   TIM1_CH2     1      ESC            spare; DMA unused (descriptor DMA1 S1 / 12 (TIM1_CH2))
+M3      PE13   TIM1_CH3     1      ESC            spare; DMA unused (descriptor DMA1 S2 / 13 (TIM1_CH3))
+M4      PE14   TIM1_CH4     1      ESC            spare; DMA unused (descriptor DMA1 S3 / 14 (TIM1_CH4))
+M5      PD12   TIM4_CH1     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S4 / 29 (TIM4_CH1))
+M6      PD13   TIM4_CH2     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S5 / 30 (TIM4_CH2))
+M7      PD14   TIM4_CH3     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S6 / 31 (TIM4_CH3))
+M8      PA15   TIM2_CH1     1      Tail           PWM; DMA unused (descriptor DMA1 S7 / 18 (TIM2_CH1))
+Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused (descriptor DMA2 S2 / 25 (TIM3_CH3))
+RPM     PA1    TIM5_CH2     2      Capture        IRQ; DMA unused (descriptor DMA2 S1 / 56 (TIM5_CH2))
+ADC1: DMA2 S0 / 9 (ADC1). SDMMC1 uses its internal DMA.
+Burst off. Dormant update descriptors: DMA2 S3 / 15 (TIM1_UP); DMA2 S5 / 22 (TIM2_UP); DMA2 S7 / 27 (TIM3_UP); DMA2 S4 / 32 (TIM4_UP); DMA2 S6 / 59 (TIM5_UP)
+Default M1 is 250 Hz PWM; optional channel-DMA DShot/bidir uses M1's listed stream.
+M2-M4 are unassigned by default. Swash and tail servo PWM use no DMA.
+PASS: channel streams are unique and rate groups are isolated in the stated configuration.
+
+ArduPilot
+Port    Pin    Function     AF     Rate group     DMA stream / request
+M1      PE9    TIM1_CH1     1      ESC            bank DShot TX DMA1 S0 / 15 (TIM1_UP); bidir RX DMA1 S0 / 11 (TIM1_CH1)
+M2      PE11   TIM1_CH2     1      ESC            bank DShot TX DMA1 S0 / 15 (TIM1_UP)
+M3      PE13   TIM1_CH3     1      ESC            bank DShot TX DMA1 S0 / 15 (TIM1_UP)
+M4      PE14   TIM1_CH4     1      ESC            bank DShot TX DMA1 S0 / 15 (TIM1_UP)
+M5      PD12   TIM4_CH1     2      Swash 333 Hz   bank DShot TX DMA1 S2 / 32 (TIM4_UP)
+M6      PD13   TIM4_CH2     2      Swash 333 Hz   bank DShot TX DMA1 S2 / 32 (TIM4_UP)
+M7      PD14   TIM4_CH3     2      Swash 333 Hz   bank DShot TX DMA1 S2 / 32 (TIM4_UP)
+M8      PA15   TIM2_CH1     1      Tail           bank DShot TX DMA1 S1 / 22 (TIM2_UP)
+Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused
+RPM     PA1    GPIO IRQ     GPIO   Capture        DMA unused; optional TIM5_CH2 AF2, request 56
+PWM uses no DMA. M2-M4 are spare in the reference heli; only M1 is the main ESC.
+TIM1 burst sends one transfer for the bank. The stock H7 backend switches its stream
+to capture M1 after TX. Independent per-pin streams for M1-M4 are unavailable in stock hwdef.
+Other generated DMA clients: ADC1 DMA1 S5, SPI1_RX DMA1 S6, SPI1_TX DMA1 S7, SPI2_RX DMA1 S3, SPI2_TX DMA1 S4, UART4_RX DMA2 S1, UART4_TX DMA2 S6, UART8_RX DMA2 S2, UART8_TX DMA2 S5, USART2_RX DMA2 S3, USART2_TX DMA2 S4, USART6_RX DMA2 S0, USART6_TX DMA2 S7
+PASS for the reference heli: one DShot output, isolated bank streams and no TIM5 collision.
+
+INAV
+Port    Pin    Function     AF     Rate group     DMA stream / request
+M1      PE9    TIM1_CH1     1      ESC            DMA1 S0 / 11 (TIM1_CH1)
+M2      PE11   TIM1_CH2     1      ESC            DMA1 S1 / 12 (TIM1_CH2)
+M3      PE13   TIM1_CH3     1      ESC            DMA1 S2 / 13 (TIM1_CH3)
+M4      PE14   TIM1_CH4     1      ESC            DMA1 S3 / 14 (TIM1_CH4)
+M5      PD12   TIM4_CH1     2      Swash 333 Hz   DMA1 S4 / 29 (TIM4_CH1)
+M6      PD13   TIM4_CH2     2      Swash 333 Hz   DMA1 S5 / 30 (TIM4_CH2)
+M7      PD14   TIM4_CH3     2      Swash 333 Hz   DMA1 S6 / 31 (TIM4_CH3)
+M8      PA15   TIM2_CH1     1      Tail           DMA1 S7 / 18 (TIM2_CH1)
+Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused (descriptor DMA2 S1 / 25 (TIM3_CH3))
+RPM     PA1 TIM5_CH2 AF2 available; stock pulse input absent
+ADC1: DMA2 S0 / 9 (ADC1). SDMMC1 uses its internal DMA.
+M1-M8 list channel DMA for unidirectional DShot; all ordinary PWM uses no DMA.
+For mixed outputs use TIM1 motor bank and TIM4/TIM2 servo banks. Servo rate is global.
+PASS: channel streams are unique and rate groups are isolated in the stated configuration.
+
+Betaflight (read-only comparison)
+Port    Pin    Function     AF     Rate group     DMA stream / request
+M1      PE9    TIM1_CH1     1      ESC            DMA1 S0 / 11 (TIM1_CH1)
+M2      PE11   TIM1_CH2     1      ESC            DMA1 S1 / 12 (TIM1_CH2)
+M3      PE13   TIM1_CH3     1      ESC            DMA1 S2 / 13 (TIM1_CH3)
+M4      PE14   TIM1_CH4     1      ESC            DMA1 S3 / 14 (TIM1_CH4)
+M5      PD12   TIM4_CH1     2      Swash 333 Hz   DMA1 S4 / 29 (TIM4_CH1)
+M6      PD13   TIM4_CH2     2      Swash 333 Hz   DMA1 S5 / 30 (TIM4_CH2)
+M7      PD14   TIM4_CH3     2      Swash 333 Hz   DMA1 S6 / 31 (TIM4_CH3)
+M8      PA15   TIM2_CH1     1      Tail           DMA1 S7 / 18 (TIM2_CH1)
+Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused
+RPM     PA1 TIM5_CH2 AF2 available; stock pulse input absent
+PASS for timer-channel DMA in config.h. The table assumes timer DShot and burst off.

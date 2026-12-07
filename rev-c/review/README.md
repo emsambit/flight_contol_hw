@@ -30,3 +30,5 @@ Disposition of the findings marked BLOCKER or MAJOR:
 | H | BMP390 chip ID 0x60 rejected by Rotorflight 4.6 | Fixed: U9 → BMP388 (same land and wiring). BMP388 is EOL at Bosch: LCSC C779278, check stock |
 | H | RPM ESD margin at PA1 | Debated in round 2 (`codex-I_rpm_debate.md`): 10 k / 220 pF / BZX38450-B3V0 chosen, limits documented |
 | H | Open-drain sensors with short highs | Accepted limit: ≥ 40 µs released-high; push-pull to 10 kHz |
+| J | Firmware targets (Rotorflight 4.6, ArduPilot, INAV 8) | Done: `../firmware/`. Rotorflight and INAV built to HEX; ArduPilot hwdef generated, binary build unverified. Pin and timer/DMA checks PASS (`../firmware/check/`) |
+| J | INAV has no CC2500 SPI RX, MMC5983 driver or PA1 RPM input | Accepted: INAV builds use CRSF on J7, a GPS-module compass and ESC-telemetry RPM |
