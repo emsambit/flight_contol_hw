@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FC-01 Rev C User Guide</title>
+<style>
+:root{--ink:#17262c;--sub:#40545a;--teal:#075c59;--light:#eaf4f2;--line:#a5b9bb;--red:#8f341e;--warn:#fcf0e7;--paper:#fff}
+*{box-sizing:border-box}
+html{background:#e9eeee}
+body{margin:0;color:var(--ink);font:10.75pt/1.38 "Segoe UI",Arial,sans-serif;background:var(--paper)}
+main{max-width:210mm;margin:auto}
+section.page{padding:14mm 15mm;border-bottom:1px solid var(--line)}
+h1,h2,h3,p,ul,ol,figure,pre{margin:0 0 .72em}
+h1,h2,h3{line-height:1.12}
+h1{font-size:49pt;letter-spacing:-.045em;margin:.08em 0 .14em}
+h2{font-size:27pt;letter-spacing:-.028em;margin:.12em 0 .43em}
+h3{font-size:14pt;margin:.85em 0 .36em}
+p:last-child,li:last-child{margin-bottom:0}
+ol,ul{padding-left:1.45em}
+li{padding-left:.12em;margin-bottom:.32em}
+a{color:var(--teal);text-underline-offset:.18em}
+strong,b{font-weight:650}
+code,pre{font-family:Consolas,"Courier New",monospace}
+pre{background:var(--light);border-left:2px solid var(--teal);padding:.62em .85em;white-space:pre-wrap}
+.eyebrow{color:var(--teal);font-size:9pt;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.subtitle{font-size:18pt;color:var(--sub);margin-bottom:.4em}
+.rule{border-top:2px solid var(--teal);padding-top:.6em}
+.note,.warning{padding:.64em .82em;margin:.7em 0;border-left:3px solid var(--teal);background:var(--light)}
+.warning{border-color:var(--red);background:var(--warn)}
+.note p,.warning p{margin-bottom:.42em}
+.note p:last-child,.warning p:last-child{margin-bottom:0}
+.warning strong{color:var(--red)}
+.cover-image{display:block;width:100%;height:96mm;object-fit:contain;margin:.3em 0 .75em}
+.images,.split{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.images img{display:block;width:100%;height:63mm;object-fit:contain}
+figure{margin:.65em 0}
+svg{display:block;width:100%;height:auto}
+figcaption,.small{color:var(--sub);font-size:9.5pt;margin:.3em 0 .65em}
+table{width:100%;border-collapse:collapse;margin:.5em 0 .84em;break-inside:auto}
+th,td{border:1px solid var(--line);padding:.35em .52em;text-align:left;vertical-align:top}
+th{background:var(--light);color:#174440;font-weight:700}
+.pins{font-size:10.5pt;line-height:1.28}
+.pins td:nth-child(2),.pins td:nth-child(3){white-space:nowrap}
+.pins td,.pins th{padding:.25em .45em}
+.tight td,.tight th{padding:.3em .48em}
+tr,figure,.note,.warning,pre{break-inside:avoid}
+h2,h3{break-after:avoid}
+.toc{list-style:none;padding:0;margin:1em 0 1.5em}
+.toc li{border-bottom:1px solid var(--line);margin:0;padding:.53em 0}
+.toc a{display:grid;grid-template-columns:2.7em 1fr auto;gap:.6em;text-decoration:none}
+.toc .number,.toc .page-number{color:var(--sub);font-variant-numeric:tabular-nums}
+.checklist{list-style:none;padding:0}
+.checklist li{padding-left:1.55em;position:relative}
+.checklist li::before{content:"";position:absolute;top:.22em;left:0;border:1px solid var(--teal);width:.78em;height:.78em}
+.diagram text{font-family:"Segoe UI",Arial,sans-serif;fill:var(--ink)}
+.diagram .board{fill:var(--light);stroke:var(--teal)}
+.diagram .part{fill:#fff;stroke:#537274}
+.diagram .label{fill:var(--teal);font-weight:700}
+.diagram .trace{fill:none;stroke:#355b61;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.diagram .power{stroke:#a14022;stroke-width:2.2}
+.diagram .ground{stroke:#24373b;stroke-width:2}
+.diagram .optional{stroke-dasharray:4 3}
+.diagram .label-bg{fill:white}
+.diagram .accent{fill:#9c3e20}
+@page{size:A4;margin:15mm}
+@page{
+ @top-left{content:"FC-01 Rev C  /  USER GUIDE";font:8pt "Segoe UI",Arial,sans-serif;color:#40545a}
+ @bottom-right{content:counter(page) " / " counter(pages);font:8pt "Segoe UI",Arial,sans-serif;color:#40545a}
+}
+@page:first{@top-left{content:none} @bottom-right{content:none}}
+@media print{
+ html,body{background:#fff}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{max-width:none;margin:0}
+ section.page{padding:0;border:0}
+ section.page+section.page{break-before:page}
+ a{color:var(--teal)}
+}
+@media screen and (max-width:640px){
+ section.page{padding:7mm 4mm}
+ h1{font-size:39pt}
+ .images img,.cover-image{height:auto}
+ .table-wrap{overflow-x:auto}
+}
+</style>
+</head>
+<body>
+<main>
+<section id="cover" class="page">
+  <p class="eyebrow">Flight controller · User guide</p>
+  <h1>FC-01 Rev C</h1>
+  <p class="subtitle">From unboxing to your first 2S helicopter hover</p>
+  <p>Includes wiring, Rotorflight setup, and quick notes for multirotor and fixed-wing builds.</p>
+  <img class="cover-image" src="img/assembled-iso.png" alt="Isometric render of the assembled FC-01 Rev C">
+  <div class="warning">
+    <p><strong>Before applying power</strong></p>
+    <ul>
+      <li>Remove the main and tail rotor blades or all propellers for powered setup. Disconnect drive power while wiring or adjusting the linkages. Treat any powered ESC as able to start its motor.</li>
+      <li>Use a healthy 1S or 2S LiPo only. Check polarity with a meter before plugging in. Use a LiPo balance charger set for the pack, supervise charging and retire damaged or swollen packs.</li>
+      <li>Never try to power servos from USB. Use a separate servo BEC on J17 for this 2S installation. A full 2S pack is 8.4 V and can damage standard servos.</li>
+      <li>Disconnect both USB and battery before soldering. Insulate exposed joints and secure wiring clear of moving parts.</li>
+    </ul>
+  </div>
+</section>
+<section id="contents" class="page">
+  <p class="eyebrow">FC-01 Rev C</p>
+  <h2>Contents</h2>
+  <ol class="toc">
+    <li><a href="#cover"><span class="number">01</span><span>Safety</span><span class="page-number">1</span></a></li>
+    <li><a href="#overview"><span class="number">02</span><span>Unboxing and board overview</span><span class="page-number">3</span></a></li>
+    <li><a href="#pinout"><span class="number">03</span><span>Pinout maps and connector tables</span><span class="page-number">4</span></a></li>
+    <li><a href="#mount"><span class="number">04</span><span>Mounting and orientation</span><span class="page-number">7</span></a></li>
+    <li><a href="#wiring"><span class="number">05</span><span>Wiring a 2S electric helicopter</span><span class="page-number">8</span></a></li>
+    <li><a href="#firmware"><span class="number">06</span><span>Firmware and Rotorflight setup</span><span class="page-number">10</span></a></li>
+    <li><a href="#preflight"><span class="number">07</span><span>Bench checks and first hover</span><span class="page-number">13</span></a></li>
+    <li><a href="#troubleshooting"><span class="number">08</span><span>Troubleshooting</span><span class="page-number">14</span></a></li>
+    <li><a href="#other"><span class="number">09</span><span>Multirotor and fixed-wing</span><span class="page-number">15</span></a></li>
+    <li><a href="#specifications"><span class="number">10</span><span>Specifications and support</span><span class="page-number">16</span></a></li>
+  </ol>
+  <h3>Setup order</h3>
+  <p>Identify the connectors, mount the board, then lay out the harness with the LiPo disconnected. Use USB for firmware and initial orientation. Qualify the servo rail, ESC return and radio failsafe on the bench before installing the blades for flight.</p>
+  <h3>Terms used in this guide</h3>
+  <table>
+    <tbody>
+      <tr><th scope="row">FC</th><td>The flight controller.</td></tr>
+      <tr><th scope="row">ESC</th><td>Electronic speed controller for a motor.</td></tr>
+      <tr><th scope="row">BEC</th><td>Regulated supply for the servos in this installation.</td></tr>
+      <tr><th scope="row">LVC</th><td>Low-voltage cutoff, configured on the ESC.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="overview" class="page">
+  <p class="eyebrow">02 · Unboxing</p>
+  <h2>Meet your flight controller</h2>
+  <p>Identify the FC-01 Rev C board and compare it with the renders below. Check the seller’s packing list for harnesses, antenna, headers and mounting hardware. Inspect both faces for damage and check whether the four servo headers are fitted before planning your wiring.</p>
+  <div class="images">
+    <figure><img src="img/assembled-top.png" alt="Top assembly render with USB-C, ESC harness connector and servo headers"><figcaption>Top assembly · USB-C, main ESC, cyclic and tail outputs, servo power pads.</figcaption></figure>
+    <figure><img src="img/assembled-bottom.png" alt="Bottom assembly render with the microSD socket and underside parts"><figcaption>Bottom assembly · microSD slot, gyro, receiver and spare UART sockets.</figcaption></figure>
+  </div>
+  <table class="tight">
+    <tbody>
+      <tr><th scope="row">Processor and sensors</th><td>STM32H743VIT6, ICM-42688-P gyro/accelerometer, BMP388 barometer, MMC5983MA compass and TMP117 temperature sensor in the Rev C design. Sensor availability in the configurator depends on firmware and fitted parts.</td></tr>
+      <tr><th scope="row">Logging and radio</th><td>16 MB W25Q128 flash and a 4-bit microSD socket. The built-in 2.4 GHz CC2500 uses a u.FL antenna at J16. J7 accepts a separate serial receiver.</td></tr>
+      <tr><th scope="row">Power</th><td>1S–2S LiPo, 3.0–8.4 V. TPS63061 makes 5 V, AP63203 makes 3.3 V and TPS2051C supplies a shared 0.5 A peripheral budget. The <a href="#specifications">limits table</a> gives the conditions for the regulator ratings.</td></tr>
+      <tr><th scope="row">Size</th><td>40 × 40 × 1.6 mm PCB, four M3 mounts on a 30.5 × 30.5 mm pattern.</td></tr>
+      <tr><th scope="row">Green LED D3</th><td>Bottom side. Lights when the 3.3 V rail is powered, including USB-only operation.</td></tr>
+      <tr><th scope="row">Amber LED D4</th><td>Top side. Firmware-controlled status indicator. Use the configurator to confirm mode or arming status.</td></tr>
+    </tbody>
+  </table>
+  <h3>Have these ready for the 2S build</h3>
+  <p>A compatible main ESC and harness, tail ESC, three cyclic servos, external servo BEC, 1000 µF/16 V low-ESR capacitor, healthy 2S pack, USB-C data cable and radio gear. Use an external receiver or fit a compatible 2.4 GHz u.FL antenna for the built-in receiver. An RPM sensor is optional.</p>
+  <p>For card logging, insert the microSD card with power off. Match the card to the bottom socket and press gently until it latches. Push again to release it.</p>
+</section>
+<section id="pinout" class="page">
+  <p class="eyebrow">03 · Pinout</p>
+  <h2>Find each connector</h2>
+  <p>Hold the board with the USB-C edge at the top. The bottom drawing shows the board flipped left to right with that edge kept at the top. The highlighted pads mark pin 1, or A1/B1 on USB-C. Through-hole servo pins are shown on the mating side.</p>
+  <figure>
+    <svg class="diagram" viewBox="0 0 112 59" role="img" aria-labelledby="pin-title pin-desc">
+      <title id="pin-title">FC-01 Rev C top and bottom pinout maps</title>
+      <desc id="pin-desc">Two 40 millimetre square outlines with the USB edge up. Filled rust pads mark pin one and USB A1 and B1. The bottom is mirrored left to right.</desc>
+      <text x="28" y="4.1" class="label" text-anchor="middle" font-size="2.45">Top · connector side</text>
+      <text x="84" y="4.1" class="label" text-anchor="middle" font-size="2.45">Bottom · card side</text>
+      <g transform="translate(8 11)">
+        <rect class="board" x="0" y="0" width="40" height="40" rx="0" stroke-width=".23"/><circle cx="4.75" cy="4.75" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="35.25" cy="4.75" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="4.75" cy="35.25" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="35.25" cy="35.25" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/>
+        <rect class="part" x="30.4" y="17.84" width="6.81" height="1.76" rx="0.45" stroke-width=".23"/><rect x="30.73" y="18.2" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="33.27" y="18.2" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="35.81" y="18.2" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="29.8" y="19.36" text-anchor="end" class="label" font-size="1.86">J11</text>
+        <rect class="part" x="30.4" y="21.52" width="6.81" height="1.76" rx="0.45" stroke-width=".23"/><rect x="30.73" y="21.88" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="33.27" y="21.88" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="35.81" y="21.88" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="29.8" y="23.04" text-anchor="end" class="label" font-size="1.86">J12</text>
+        <rect x="28.52" y="32.72" width="1.56" height="1.56" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="28.52" y="35.72" width="1.56" height="1.56" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="29.3" y="39.4" text-anchor="middle" class="label" font-size="1.86">J17</text>
+        <rect class="part" x="9.1" y="31.45" width="1.8" height="1.1" rx="0.45" stroke-width=".23"/><text x="11.7" y="32.65" text-anchor="start" class="label" font-size="1.86">D4</text>
+        <rect class="part" x="35.35" y="11.85" width="3.7" height="3.4" rx="0.45" stroke-width=".23"/><rect x="37.665" y="13.03" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="36.14" y="14.505" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="36.14" y="11.555" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="36.65" y="10.9" text-anchor="middle" class="label" font-size="1.86">J16</text>
+        <rect x="4.98" y="28.98" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><text x="6.45" y="30.14" text-anchor="start" class="label" font-size="1.86">TP1</text>
+        <rect class="part" x="0.6" y="18.9" width="5.4" height="9.2" rx="0.45" stroke-width=".23"/><rect x="5.04" y="20.66" width="0.68" height="0.68" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="5.04" y="21.66" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="5.04" y="22.66" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="5.04" y="23.66" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="5.04" y="24.66" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="5.04" y="25.66" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="6.65" y="24.1" text-anchor="start" class="label" font-size="1.86">J8</text>
+        <rect class="part" x="15.4" y="-1" width="9.2" height="7.4" rx="0.45" stroke-width=".23"/><rect x="22.68" y="8.05" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="16.28" y="8.05" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><text x="20" y="-2.6" text-anchor="middle" class="label" font-size="1.86">J1 · USB-C</text>
+        <rect class="part" x="15.5" y="34" width="11" height="5.15" rx="0.45" stroke-width=".23"/><rect x="17.16" y="34.29" width="0.68" height="0.68" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="18.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="19.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="20.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="21.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="22.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="23.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="24.16" y="34.29" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="21" y="42.9" text-anchor="middle" class="label" font-size="1.86">J2 · ESC</text>
+        <rect x="9.27" y="34.62" width="1.56" height="1.56" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="12.27" y="34.62" width="1.56" height="1.56" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="11.55" y="39.4" text-anchor="middle" class="label" font-size="1.86">J3</text>
+        <rect class="part" x="30.4" y="28.88" width="6.81" height="1.76" rx="0.45" stroke-width=".23"/><rect x="30.73" y="29.24" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="33.27" y="29.24" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="35.81" y="29.24" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="29.8" y="30.4" text-anchor="end" class="label" font-size="1.86">J14</text>
+        <rect class="part" x="30.4" y="25.2" width="6.81" height="1.76" rx="0.45" stroke-width=".23"/><rect x="30.73" y="25.56" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="33.27" y="25.56" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="35.81" y="25.56" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="29.8" y="26.72" text-anchor="end" class="label" font-size="1.86">J13</text>
+        <text x="31.25" y="32.65" text-anchor="middle" font-size="1.6">S</text><text x="33.79" y="32.65" text-anchor="middle" font-size="1.6">+</text><text x="36.33" y="32.65" text-anchor="middle" font-size="1.6">G</text>
+        <text x="10.05" y="33.78" text-anchor="middle" font-size="1.6">+</text><text x="13.05" y="33.78" text-anchor="middle" font-size="1.6">−</text>
+        <text x="31" y="34" text-anchor="start" font-size="1.6">+</text><text x="31" y="37" text-anchor="start" font-size="1.6">−</text>
+      </g>
+      <g transform="translate(64 11)">
+        <rect class="board" x="0" y="0" width="40" height="40" rx="0" stroke-width=".23"/><circle cx="4.75" cy="4.75" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="35.25" cy="4.75" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="4.75" cy="35.25" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/><circle cx="35.25" cy="35.25" r="1.6" fill="#fff" stroke="#537274" stroke-width=".23"/>
+        <path d="M15.4 0v-1h9.2v1" fill="none" stroke="#537274" stroke-width=".25" stroke-dasharray=".4 .35"/>
+        <text x="20" y="-2.6" text-anchor="middle" font-size="1.6">USB edge</text>
+        <rect class="part" x="10.8" y="0.55" width="3.4" height="5.25" rx="0.45" stroke-width=".23"/><circle cx="11.43" cy="5.271" r=".3" fill="#a14022"/><circle cx="11.43" cy="1.121" r=".3" fill="#a14022"/><text x="12.7" y="8.4" text-anchor="middle" class="label" font-size="1.86">SW1</text>
+        <rect class="part" x="11.8" y="20.85" width="15" height="16.9" rx="0.45" stroke-width=".23"/><rect x="21.735" y="20.975" width="0.68" height="0.68" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="20.635" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="19.535" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="18.435" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="17.335" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="16.235" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="15.135" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="14.035" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="13.085" y="20.975" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="12.135" y="31.475" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="19.3" y="30" text-anchor="middle" class="label" font-size="1.86">J6 · microSD</text>
+        <rect class="part" x="34.05" y="8.85" width="5.15" height="6.8" rx="0.45" stroke-width=".23"/><rect x="38.28" y="10.41" width="0.68" height="0.68" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="38.28" y="11.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="38.28" y="12.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="38.28" y="13.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="33.4" y="12.9" text-anchor="end" class="label" font-size="1.86">J9</text>
+        <rect class="part" x="34.05" y="16.85" width="5.15" height="6.8" rx="0.45" stroke-width=".23"/><rect x="38.28" y="18.41" width="0.68" height="0.68" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="38.28" y="19.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="38.28" y="20.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="38.28" y="21.41" width="0.68" height="0.68" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="33.4" y="20.9" text-anchor="end" class="label" font-size="1.86">J7</text>
+        <rect x="21.33" y="18.83" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="21.33" y="17.33" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="23.2" y="19.2" text-anchor="start" class="label" font-size="1.86">J15</text>
+        <rect x="24.105" y="1.031" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><text x="25.6" y="2.16" text-anchor="start" class="label" font-size="1.86">TP3</text>
+        <rect x="18.709" y="5.199" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="20.209" y="5.199" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="21.709" y="5.199" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="22.2" y="8.1" text-anchor="middle" class="label" font-size="1.86">J5</text>
+        <rect class="part" x="28.1" y="33.95" width="1.8" height="1.1" rx="0.45" stroke-width=".23"/><text x="29" y="32.9" text-anchor="middle" class="label" font-size="1.86">D3</text>
+        <rect x="1.03" y="28.98" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="1.03" y="27.48" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="1.03" y="25.98" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="1.03" y="24.48" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="1.03" y="22.98" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="2.9" y="27.1" text-anchor="start" class="label" font-size="1.86">J10</text>
+        <rect class="part" x="28.55" y="25.65" width="3.4" height="4.4" rx="0.45" stroke-width=".23"/><rect x="29.095" y="26.06" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="30.365" y="26.06" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="29.095" y="27.33" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="30.365" y="27.33" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="29.095" y="28.6" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><rect x="30.365" y="28.6" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="30.25" y="24.8" text-anchor="middle" class="label" font-size="1.86">J4</text>
+        <rect x="4.395" y="8.625" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><text x="6" y="9.8" text-anchor="start" class="label" font-size="1.86">TP2</text>
+        <rect x="29.98" y="35.98" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><text x="31.25" y="39.1" text-anchor="middle" class="label" font-size="1.86">TP4</text>
+        <rect x="37.88" y="35.68" width="1.04" height="1.04" rx="0.14" fill="#a14022" stroke="white" stroke-width=".12"/><rect x="37.88" y="34.18" width="1.04" height="1.04" rx="0.24" fill="#527574" stroke="none" stroke-width=".12"/><text x="39" y="39.1" text-anchor="end" class="label" font-size="1.86">J18</text>
+        <rect class="part" x="11.1" y="15.36" width="2.6" height="3.28" rx="0.45" stroke-width=".23"/><text x="14.2" y="17.6" text-anchor="start" class="label" font-size="1.86">U7</text>
+      </g>
+      <rect x="8" y="55.05" width="1.25" height="1.25" rx=".18" class="accent"/>
+      <text x="10.25" y="56.28" text-anchor="start" font-size="1.6">Pin 1 / A1 / B1</text><text x="104" y="56.28" text-anchor="end" font-size="1.6">Board 40 × 40 mm · views enlarged</text>
+    </svg>
+    <figcaption>Connector and test-pad positions follow the routed PCB. Diagrams are enlarged. The USB-C outline is shown for orientation in both views.</figcaption>
+  </figure>
+  <table class="tight">
+    <thead><tr><th>Top face</th><th>Bottom face</th></tr></thead>
+    <tbody>
+      <tr><td>J1 USB-C, J2 ESC, J3 flight battery, J8 GPS/compass, J11–J14 servo bank, J16 antenna, J17 servo supply, TP1 ground.</td><td>J4 SWD, J5 debug UART, J6 microSD, J7 receiver, J9 UART8, J10 motor pads, J15 buzzer, J18 RPM, SW1 BOOT, TP2–TP4.</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><p><strong>Use the limits alongside the pin tables.</strong> The net names are printed as they appear in the electrical design. RX and TX are named from the FC’s point of view. Use 3.3 V logic on digital wiring unless the row gives a different signal range. Signal pins are for compatible inputs and outputs. Use the designated supply connections for power.</p></div>
+</section>
+<section id="power-pins" class="page">
+  <p class="eyebrow">03 · Pinout</p>
+  <h2>Power, motor and radio pins</h2>
+  <div class="table-wrap">
+    <table class="pins">
+      <thead><tr><th>Connector</th><th>Pin</th><th>Net</th><th>Function and connection limit</th></tr></thead>
+      <tbody>
+        <tr><th rowspan="9" scope="rowgroup">J2<br>Main ESC<br>JST-SH</th><td>1</td><td>VBAT_IN</td><td>Raw pack positive to FC, 3.0–8.4 V. Sole FC pack feed in the 2S heli harness installation.</td></tr>
+        <tr><td>2</td><td>GND</td><td>Main ESC signal reference. Qualify at ≤1.00 A RMS under representative sustained full load.</td></tr>
+        <tr><td>3</td><td>ESC_CUR</td><td>ESC analog current signal into FC. 0–5 V.</td></tr>
+        <tr><td>4</td><td>ESC_TLM</td><td>ESC serial telemetry into UART7 RX. Use 3.3 V logic. Bench limits in <a href="#preflight">chapter 7</a>.</td></tr>
+        <tr><td>5</td><td>M1</td><td>TIM1 CH1 output. Main ESC signal in Rotorflight.</td></tr>
+        <tr><td>6</td><td>M2</td><td>TIM1 CH2 output. Spare with the helicopter target.</td></tr>
+        <tr><td>7</td><td>M3</td><td>TIM1 CH3 output. Spare with the helicopter target.</td></tr>
+        <tr><td>8</td><td>M4</td><td>TIM1 CH4 output. Spare with the helicopter target.</td></tr>
+        <tr><td>MP</td><td>GND</td><td>Grounded mounting tabs.</td></tr>
+        <tr><th rowspan="2" scope="rowgroup">J3<br>Battery pads</th><td>1</td><td>VBAT_IN</td><td>Standalone battery positive, 3.0–8.4 V. Use J3 for 1S.</td></tr>
+        <tr><td>2</td><td>GND</td><td>Standalone battery negative.</td></tr>
+        <tr><th rowspan="5" scope="rowgroup">J10<br>Motor pads</th><td>1</td><td>M1</td><td>Same signal as J2.5.</td></tr>
+        <tr><td>2</td><td>M2</td><td>Same signal as J2.6.</td></tr>
+        <tr><td>3</td><td>M3</td><td>Same signal as J2.7.</td></tr>
+        <tr><td>4</td><td>M4</td><td>Same signal as J2.8.</td></tr>
+        <tr><td>5</td><td>GND</td><td>ESC signal return.</td></tr>
+        <tr><th rowspan="2" scope="rowgroup">J17<br>BEC input</th><td>1</td><td>SERVO_V</td><td>BEC positive to J11–J14 pin 2. Board guidance ≤8.4 V. Follow the servos’ lower limit.</td></tr>
+        <tr><td>2</td><td>GND</td><td>BEC negative. Use 20 AWG or heavier on both leads.</td></tr>
+        <tr><th rowspan="2" scope="rowgroup">J18<br>RPM pads</th><td>1</td><td>RPM_IN</td><td>3.3 V or 5 V push-pull pulse signal, below 10 kHz with Rotorflight. Open-collector requires ≥40 µs high time.</td></tr>
+        <tr><td>2</td><td>GND</td><td>Sensor ground reference. Check return current if routed to the main ESC.</td></tr>
+        <tr><th rowspan="2" scope="rowgroup">J16<br>u.FL</th><td>1</td><td>RF_ANT</td><td>2.4 GHz RF centre contact. Fit a suitable antenna.</td></tr>
+        <tr><td>2</td><td>GND</td><td>RF shield/ground pads.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">JST-SH contacts on J2, J7, J8 and J9 are rated 1 A per contact with 28 AWG. Power for the ESCs and motors runs directly from the pack distribution point. J3, J10, J17 and J18 have no published board-level current rating in the design records.</p>
+</section>
+<section id="signal-pins" class="page">
+  <p class="eyebrow">03 · Pinout</p>
+  <h2>Servos, ports and service pins</h2>
+  <div class="table-wrap">
+    <table class="pins">
+      <thead><tr><th>Connector</th><th>Pin</th><th>Net</th><th>Function and connection limit</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">J11 · row 5</th><td>1 / 2 / 3</td><td>M5 / SERVO_V / GND</td><td>S1, TIM4 CH1 / BEC + / ground.</td></tr>
+        <tr><th scope="row">J12 · row 6</th><td>1 / 2 / 3</td><td>M6 / SERVO_V / GND</td><td>S2, TIM4 CH2 / BEC + / ground.</td></tr>
+        <tr><th scope="row">J13 · row 7</th><td>1 / 2 / 3</td><td>M7 / SERVO_V / GND</td><td>S3, TIM4 CH3 / BEC + / ground.</td></tr>
+        <tr><th scope="row">J14 · row 8</th><td>1 / 2 / 3</td><td>M8 / SERVO_V / GND</td><td>Tail, TIM2 CH1 / BEC + / ground. ESC uses pins 1 and 3 in this guide.</td></tr>
+        <tr><th rowspan="4" scope="rowgroup">J7, J8, J9<br>JST-SH</th><td>1 / 2</td><td>+5V_PORTS / GND</td><td>5 V out / ground. 0.5 A total across all three ports.</td></tr>
+        <tr><td>J7 · 3 / 4</td><td>RC_RX / RC_TX</td><td>UART6 receiver TX into FC / FC TX to receiver RX.</td></tr>
+        <tr><td>J8 · 3 / 4 / 5 / 6</td><td>GPS_RX / GPS_TX<br>I2C2_SCL / I2C2_SDA</td><td>UART4 GPS TX into FC / FC TX to GPS RX / compass clock / compass data.</td></tr>
+        <tr><td>J9 · 3 / 4<br>MP (all)</td><td>UART8_RX / UART8_TX<br>GND</td><td>Spare UART8 RX into FC / FC TX out.<br>Grounded mounting tabs.</td></tr>
+        <tr><th scope="row">J15 · buzzer</th><td>1 / 2</td><td>+5V / BUZZ_N</td><td>5 V positive / switched negative. Use a compatible active or passive 5 V buzzer. Board load limit unspecified.</td></tr>
+        <tr><th scope="row">J5 · debug</th><td>1 / 2 / 3</td><td>GND / UART2_TX / UART2_RX</td><td>Ground / 3.3 V UART2 out / 3.3 V UART2 in.</td></tr>
+        <tr><th scope="row">J4 · SWD<br>TC2030-NL</th><td>1 / 2 / 3<br>4 / 5 / 6</td><td>+3V3 / SWDIO / NRST<br>SWCLK / GND / SWO</td><td>Target voltage reference / data / reset; clock / ground / trace. Connect a 3.3 V debugger to a separately powered FC.</td></tr>
+        <tr><th scope="row">SW1 · BOOT</th><td>1 / 2</td><td>BOOT0 / +3V3</td><td>Button closes BOOT0 to 3.3 V for reset-time boot selection. NRST is available at J4.3.</td></tr>
+        <tr><th scope="row">TP1–TP4</th><td>1 each</td><td>GND / VBAT / +5V / +3V3</td><td>In order, ground / protected pack rail / 5 V rail / 3.3 V rail. Probe points.</td></tr>
+        <tr><th rowspan="5" scope="rowgroup">J1 · USB-C</th><td>A1/A12/B1/B12/SH</td><td>GND</td><td>Return and grounded shell.</td></tr>
+        <tr><td>A4/A9/B4/B9</td><td>USB_VBUS</td><td>5 V from USB host for the 3.3 V domain.</td></tr>
+        <tr><td>A5 / B5</td><td>CC1 / CC2</td><td>Configuration channels.</td></tr>
+        <tr><td>A6/B6 / A7/B7</td><td>USB_DP / USB_DM</td><td>Full-speed USB D+ / D−.</td></tr>
+        <tr><td>A8 / B8</td><td>Unconnected</td><td>Netlist no-connects.</td></tr>
+        <tr><th rowspan="3" scope="rowgroup">J6 · microSD</th><td>1 / 2 / 3 / 4</td><td>SD_D2 / SD_D3 / SD_CMD / +3V3</td><td>Data 2 / data 3 / command / card power.</td></tr>
+        <tr><td>5 / 6 / 7 / 8</td><td>SD_CLK_CARD / GND / SD_D0 / SD_D1</td><td>Clock / return / data 0 / data 1.</td></tr>
+        <tr><td>9 / 10 / SH</td><td>GND / SD_DETECT / GND</td><td>Detect switch common / active-low detect / shell.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">J11–J14 output 3.3 V logic. Pin 2 follows J17. USB and microSD use standard mating plugs/cards. Board-level load ratings for USB-powered auxiliaries, card, service pads and signal pins are unspecified.</p>
+</section>
+<section id="mount" class="page">
+  <p class="eyebrow">04 · Mechanical installation</p>
+  <h2>Mounting and orientation</h2>
+  <figure>
+    <svg class="diagram" viewBox="0 0 145 75" role="img" aria-labelledby="mount-title mount-desc">
+      <title id="mount-title">FC-01 mounting hole pattern and suggested orientation</title>
+      <desc id="mount-desc">Four M3 mounting holes at 30.5 millimetres on a 40 millimetre board. USB-C points to the nose in this example. A side view shows the gyro underneath and clearance below it.</desc>
+      <g transform="translate(13 15)">
+        <rect class="board" width="40" height="40" stroke-width=".3"/>
+        <rect class="part" x="15.4" y="-1" width="9.2" height="6.7" rx=".48" stroke-width=".25"/>
+        <path d="M20 20V8m-2.5 3 2.5-3 2.5 3" fill="none" stroke="#075c59" stroke-width=".85" stroke-linejoin="round"/>
+        <text x="20" y="24" font-size="2.35" class="label" text-anchor="middle">NOSE</text>
+        <g fill="white" stroke="#537274" stroke-width=".23">
+          <circle cx="4.75" cy="4.75" r="1.6"/><circle cx="35.25" cy="4.75" r="1.6"/>
+          <circle cx="4.75" cy="35.25" r="1.6"/><circle cx="35.25" cy="35.25" r="1.6"/>
+        </g>
+        <g fill="none" stroke="#537274" stroke-width=".25">
+          <path d="M4.75 37v10m30.5-10v10m-30.5-2h30.5m-28.5-.8-2 .8 2 .8m26.5-1.6 2 .8-2 .8"/>
+          <path d="M3.1 4.75H-8m11.1 30.5H-8m2-30.5v30.5m-.8-28.5.8-2 .8 2m-1.6 26.5.8 2 .8-2"/>
+        </g>
+        <text x="20" y="43.9" font-size="2.25" text-anchor="middle">30.5 mm</text>
+        <text x="-7" y="20" font-size="2.25" text-anchor="middle" transform="rotate(-90 -7 20)">30.5 mm</text>
+        <text x="20" y="-4.2" font-size="2.25" text-anchor="middle">USB-C edge</text>
+        <text x="20" y="52.5" font-size="2.25" text-anchor="middle">4 × Ø3.2 mm · M3</text>
+      </g>
+      <g transform="translate(69 17)">
+        <text x="0" y="0" class="label" font-size="2.6">Side view · example mount</text>
+        <rect class="board" x="0" y="15" width="64" height="2.55" stroke-width=".32"/>
+        <rect class="part" x="14" y="10" width="10" height="5" stroke-width=".25"/>
+        <rect x="42.5" y="17.55" width="4.5" height="1.6" fill="#075c59"/>
+        <rect class="part" x="51" y="17.55" width="8" height="4" stroke-width=".25"/>
+        <rect x="5.2" y="13.7" width="5.5" height="14.3" rx="2" fill="#c0d7d3" stroke="#537274" stroke-width=".27"/>
+        <rect x="55.2" y="13.7" width="5.5" height="14.3" rx="2" fill="#c0d7d3" stroke="#537274" stroke-width=".27"/>
+        <path d="M8 11v17m50-17v17M5.5 11h5m45 0h5" fill="none" stroke="#355b61" stroke-width=".5"/>
+        <rect x="0" y="28" width="64" height="2.4" fill="#65797d"/>
+        <path d="M44.5 19.4v4h-13m-16 6.5v7h-6m46-13h9v12" fill="none" stroke="#537274" stroke-width=".27"/>
+        <text x="30.6" y="24.15" font-size="2.24" text-anchor="end">U7 gyro under PCB</text>
+        <text x="9" y="40.5" font-size="2.24">Frame and soft standoffs</text>
+        <text x="73" y="39" font-size="2.24" text-anchor="end">Clearance below parts</text>
+      </g>
+    </svg>
+    <figcaption>Suggested installation with the top side up and the USB-C edge toward the nose. The arrow is a guide reference. The routed board artwork has no dedicated nose arrow.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Fit the board to the frame.</strong> Use the four Ø3.2 mm holes on 30.5 mm centres with M3 hardware. Use soft grommets or vibration-isolating standoffs if they fit the frame. Tighten enough to locate the board while leaving the isolation working.</li>
+    <li><strong>Check underside clearance.</strong> Leave room for the bottom-side components, card and cable bends. Keep screws, conductive carbon and metal clear of both populated faces. Leave access to USB, BOOT, the microSD slot and the BEC/capacitor joints.</li>
+    <li><strong>Route the wiring.</strong> Strain-relieve the harness at the frame and leave enough slack for the mount to move. Keep the receiver antenna clear of carbon and motor power wiring. Fit the u.FL plug squarely and secure its pigtail.</li>
+    <li><strong>Set orientation on the bench.</strong> U7 is on the bottom. The Rotorflight target starts with <code>CW0_DEG_FLIP</code>. For a different mounting direction, adjust board yaw in Configuration (<code>align_board_yaw</code> in the CLI). Calibrate the accelerometer on a level, stationary frame and compare the on-screen model with physical roll, pitch and yaw. Verify all three axes before arming.</li>
+  </ol>
+  <div class="note"><p><strong>Conformal coating is optional.</strong> Confirm compatibility with the seller and the coating maker first. Mask the barometer opening, USB, SD, antenna jack, buttons and mating or probe surfaces. Keep the board dry and clear of conductive debris.</p></div>
+</section>
+<section id="wiring" class="page">
+  <p class="eyebrow">05 · 2S helicopter</p>
+  <h2>Wire the power and controls</h2>
+  <figure>
+    <svg class="diagram" viewBox="0 0 750 425" role="img" aria-labelledby="wiring-title wiring-desc">
+      <title id="wiring-title">2S helicopter pack, ESC, BEC, receiver and cyclic wiring</title>
+      <desc id="wiring-desc">The 2S pack feeds a shared positive and negative distribution. The main and tail ESCs and external BEC connect there. The main ESC harness alone powers the board at J2. The BEC and capacitor share J17. Three cyclic servos plug into J11 through J13. The tail ESC takes signal and ground from J14. J7 serial receiver or J16 antenna is fitted. J18 is an optional RPM connection.</desc>
+      <rect class="part" x="301" y="3" width="153" height="39" rx="4"/>
+      <text x="377.5" y="20" text-anchor="middle" class="label" font-size="15">2S LiPo pack</text>
+      <text x="357" y="36" text-anchor="middle" class="accent" font-size="14">+</text>
+      <text x="398" y="36" text-anchor="middle" font-size="14">−</text>
+      <path class="trace power" d="M357 42v13H79v40m278-40h277v40m-277-40v40"/>
+      <path class="trace ground" d="M398 42v30H100v23m298-23h257v23m-257-23v23"/>
+      <g class="accent"><circle cx="357" cy="55" r="3.25"/></g>
+      <circle cx="398" cy="72" r="3.25" fill="#24373b"/>
+      <text x="675" y="55" font-size="12" class="accent">Pack +</text>
+      <text x="675" y="75" font-size="12">Pack −</text>
+      <text x="198" y="87" font-size="11.5" text-anchor="middle">Short, thick main ESC negative</text>
+      <g>
+        <rect class="part" x="18" y="95" width="162" height="54" rx="4"/>
+        <text x="99" y="118" text-anchor="middle" class="label" font-size="15">Main ESC</text>
+        <text x="99" y="137" text-anchor="middle" font-size="12">Motor wires → main motor</text>
+        <rect class="part" x="301" y="95" width="153" height="54" rx="4"/>
+        <text x="377.5" y="117" text-anchor="middle" class="label" font-size="15">External servo BEC</text>
+        <text x="377.5" y="136" text-anchor="middle" font-size="12">Output to J17 + / −</text>
+        <rect class="part" x="573" y="95" width="162" height="54" rx="4"/>
+        <text x="654" y="118" text-anchor="middle" class="label" font-size="15">Tail ESC</text>
+        <text x="654" y="137" text-anchor="middle" font-size="12">Motor wires → tail motor</text>
+      </g>
+      <rect class="board" x="270" y="169" width="200" height="200" stroke-width="1.2"/>
+      <rect class="part" x="347" y="164" width="46" height="28" rx="2"/>
+      <text x="370" y="183" text-anchor="middle" font-size="11">USB-C</text>
+      <text x="336" y="216" text-anchor="middle" class="label" font-size="16">FC-01 Rev C</text>
+      <text x="336" y="232" text-anchor="middle" font-size="10.5">40 × 40 mm · top up</text>
+      <path class="trace" d="M132 149v26h98v230h144v-38"/>
+      <path class="trace optional" d="M72 149v25H8v150h10"/>
+      <rect class="part" x="18" y="299" width="147" height="49" rx="4"/>
+      <text x="91.5" y="319" text-anchor="middle" class="label" font-size="14">Optional RPM sensor</text>
+      <text x="91.5" y="336" text-anchor="middle" font-size="11.5">Signal / main ESC reference</text>
+      <path class="trace optional" d="M165 331h39v49h74v-30"/>
+      <circle cx="278" cy="350" r="3" class="accent"/>
+      <text x="290" y="350" class="label" font-size="12">J18</text>
+      <rect class="part" x="18" y="193" width="147" height="51" rx="4"/>
+      <text x="91.5" y="214" text-anchor="middle" class="label" font-size="14">CRSF receiver</text>
+      <text x="91.5" y="232" text-anchor="middle" font-size="11.5">5 V / GND / TX / RX</text>
+      <path d="M165 218h78v44.75h33.9" fill="none" stroke="#fff" stroke-width="5"/>
+      <path class="trace optional" d="M165 218h78v44.75h33.9"/>
+      <circle cx="276.9" cy="262.75" r="3" class="accent"/>
+      <text x="285" y="266.75" class="label" font-size="12">J7</text>
+      <text x="288" y="295" font-size="9.8">J7 and J18</text>
+      <text x="288" y="307" font-size="9.8">on underside</text>
+      <path class="trace optional" d="M461 237h43m0-13v26m0-26 9 8m-9-1 9-8"/>
+      <circle cx="461" cy="237" r="3" class="accent"/>
+      <text x="468" y="225" class="label" font-size="12">J16</text>
+      <text x="519" y="224" font-size="11.5">FrSky</text>
+      <text x="519" y="238" font-size="11.5">antenna</text>
+      <path class="trace" d="M726 149v58h-161v111h-113"/>
+      <text x="573" y="185" font-size="11.5">PWM and GND to J14.1/.3</text>
+      <text x="573" y="199" font-size="11">Leave J14.2 open</text>
+      <g>
+        <path d="M453 262.6h135m-135 18.4h135m-135 18.4h135" fill="none" stroke="#fff" stroke-width="5.3"/>
+        <path class="trace" d="M453 262.6h135m-135 18.4h135m-135 18.4h135"/>
+        <rect class="part" x="588" y="245" width="147" height="77" rx="4"/>
+        <text x="598" y="264" class="label" font-size="13">S1 cyclic servo</text>
+        <text x="598" y="283" class="label" font-size="13">S2 cyclic servo</text>
+        <text x="598" y="302" class="label" font-size="13">S3 cyclic servo</text>
+        <text x="598" y="315" font-size="11">All three · S / + / G</text>
+        <text x="425" y="256.3" class="label" font-size="10.5">J11</text>
+        <text x="425" y="274.7" class="label" font-size="10.5">J12</text>
+        <text x="425" y="293.1" class="label" font-size="10.5">J13</text>
+        <text x="425" y="311.7" class="label" font-size="10.5">J14</text>
+        <g fill="#527574"><circle cx="439" cy="262.6" r="2.6"/><circle cx="452" cy="262.6" r="2.6"/><circle cx="439" cy="281" r="2.6"/><circle cx="452" cy="281" r="2.6"/><circle cx="439" cy="299.4" r="2.6"/><circle cx="452" cy="299.4" r="2.6"/><circle cx="439" cy="318" r="2.6"/><circle cx="452" cy="318" r="2.6"/></g>
+        <g class="accent"><circle cx="426.25" cy="262.6" r="3.1"/><circle cx="426.25" cy="281" r="3.1"/><circle cx="426.25" cy="299.4" r="3.1"/><circle cx="426.25" cy="318" r="3.1"/></g>
+      </g>
+      <path class="trace power" d="M406 149v7h-7v43h-11v132.5h28.5v5h73.5v38h36"/>
+      <path d="M409 327v10" fill="none" stroke="white" stroke-width="5"/>
+      <path class="trace ground" d="M424 149v7h-15v195.5h73v39h44"/>
+      <circle cx="416.5" cy="336.5" r="3.4" class="accent"/>
+      <circle cx="416.5" cy="351.5" r="3" fill="#24373b"/>
+      <text x="427" y="347" class="label" font-size="12">J17</text>
+      <rect class="part" x="526" y="356" width="209" height="48" rx="4"/>
+      <text x="536" y="377" class="label" font-size="14">+ 1000 µF / 16 V low-ESR</text>
+      <text x="536" y="393" font-size="11.5">− Stripe to J17.2 ground</text>
+      <rect x="354" y="338" width="49" height="21" rx="2" fill="#fff" stroke="#537274" stroke-width=".9"/>
+      <circle cx="357.5" cy="342.15" r="2.7" class="accent"/>
+      <text x="374" y="354" text-anchor="middle" class="label" font-size="12">J2</text>
+      <path class="trace" d="M374 359v12"/>
+      <circle cx="320.25" cy="346" r="3" fill="white" stroke="#537274"/>
+      <circle cx="335.25" cy="346" r="3" fill="white" stroke="#537274"/>
+      <text x="328" y="363" text-anchor="middle" class="label" font-size="10.5">J3 empty</text>
+      <text x="244" y="420" font-size="11.3">J2.1 pack + · J2.2 GND · J2.5 main signal · J2.3 current · J2.4 telemetry (optional 1 kΩ series)</text>
+    </svg>
+    <figcaption>Power and signal routing for a motorized tail. Each ESC’s own motor wires run directly to its motor. Dashed paths are optional. J7 and J16 are alternative receiver inputs.</figcaption>
+  </figure>
+  <ol>
+    <li><strong>Make a pack distribution point.</strong> Run both pack conductors to the main ESC, tail ESC and BEC inputs. Return all three power negatives to the same pack point. Keep the main ESC negative especially short and thick.</li>
+    <li><strong>Check the J2 harness wire by wire.</strong> Use J2.1 for pack positive to the FC and J2.2 for main ESC signal ground. Leave both J3 pads unwired. Main control is J2.5, analog current is J2.3 and telemetry is J2.4. Check the ESC maker’s order against the <a href="#power-pins">pin table</a> before plugging in.</li>
+    <li><strong>Wire the swash and tail.</strong> With USB at the top, the top header columns read <b>S / + / G</b> from left to right. Connect S1/S2/S3 to J11/J12/J13. Give the tail ESC its own pack feed. Connect its PWM signal to J14.1 and signal ground to J14.3. Leave J14.2 unused for the tail ESC and isolate any supply wire in its signal plug. <a href="#rotorflight-setup">Check the J14 tail setup</a> before energizing the tail drive.</li>
+    <li><strong>Choose a receiver.</strong> For CRSF, connect J7.1 to the receiver’s 5 V input and J7.2 to ground. Cross receiver TX to J7.3 and receiver RX to J7.4. For built-in FrSky, fit the u.FL antenna at J16 and select the correct SPI receiver protocol in firmware.</li>
+  </ol>
+</section>
+<section id="servo-power" class="page">
+  <p class="eyebrow">05 · 2S helicopter</p>
+  <h2>Finish the servo supply</h2>
+  <h3>Feed J17 and install the capacitor</h3>
+  <p>Solder BEC positive to J17.1 (+) and negative to J17.2 (−). Use 20 AWG copper or heavier, with each output lead at most 15 cm. With the battery disconnected, fit a Panasonic <b>EEUFR1C102</b> radial low-ESR electrolytic, <b>1000 µF, 16 V, ±20%</b>, directly across J17. Put capacitor + on J17.1 and the striped negative lead on J17.2. If space is tight, splice it into the BEC output pair immediately beside J17. Keep its leads short, insulate the joints and secure the body against vibration.</p>
+  <p>The capacitor absorbs energy when several servos brake together. The simulation went from 13.6 V to 7.47 V at J17 with the capacitor. Short output leads also help limit voltage drop under combined servo loads. Check startup and measure the actual transient against your servos’ limits.</p>
+  <h3>Choose the pack and BEC together</h3>
+  <ul>
+    <li>Choose a healthy, low-resistance 2S pack. At low charge and your coldest intended operating temperature, measure a representative load step. Estimate pack resistance as <b>ΔV ÷ ΔI</b>. A first-pass budget is <b>(open-circuit voltage − required loaded voltage) ÷ total pack current</b>. Account for shared wiring drop and every load.</li>
+    <li>Pick a BEC whose datasheet supports your required servo voltage and combined current at about <b>4 V input</b>. A <b>5.0–5.5 V</b> setpoint can help if the servos meet their voltage and torque requirements there and the BEC retains headroom. Check real dropout under simultaneous servo load at late-pack voltage.</li>
+    <li>The healthy simulation used 7.6 V / 30 mΩ. A tired 6.8 V / 45 mΩ pack fell to 4.7 V during a 35 A main-motor punch. Servo supply fell to 1.50 V, and even the wider-input BEC case dipped to 3.70 V. Use a pack that holds voltage under load.</li>
+    <li>Set the ESC’s 2S cutoff to <b>at least 6.4 V (3.2 V per cell)</b>. Check that the ESC detects two cells and that loaded voltage remains above cutoff in the intended flight envelope.</li>
+  </ul>
+  <h3>Optional RPM and telemetry wiring</h3>
+  <p>Connect a conditioned main RPM signal to J18.1. When referenced to the main ESC, take J18.2 back to sensor ground at that ESC. Keep the main power return in place and measure both J2.2 and J18.2 if using this path. J18 has signal and ground. Power the sensor as its maker specifies.</p>
+  <p>For an ESC with UART telemetry, you may put <b>1 kΩ in series with J2.4</b> near the FC. Heat-shrink and strain-relieve the splice. The resistor limits transient injection. Correct the ground wiring and scope telemetry at the FC even with the resistor installed.</p>
+  <div class="warning"><p><strong>Check ground current on your build.</strong> In the simulated punch, J2.2 carried 1.05 A RMS through the J2-only harness and 1.36 A RMS with J3 also wired. The JST-SH limit is 1.00 A with 28 AWG. Follow the <a href="#preflight">bench pass criteria</a> before flight.</p></div>
+</section>
+<section id="firmware" class="page">
+  <p class="eyebrow">06 · Firmware</p>
+  <h2>Build and flash the target</h2>
+  <table class="tight">
+    <thead><tr><th>Firmware</th><th>Rev C target status</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Rotorflight 4.6.0 / RF 2.3</th><td>Built with GCC 9.3.1. Pin and timer checks passed. Use for the traditional helicopter setup.</td></tr>
+      <tr><th scope="row">INAV 8.0.1</th><td>Built with GCC 13.2.1. Pin and timer checks passed. Use J7 for a serial receiver. See <a href="#other">airframe notes</a>.</td></tr>
+      <tr><th scope="row">Betaflight</th><td>Configuration pins checked. Build pending.</td></tr>
+      <tr><th scope="row">ArduPilot</th><td>Private ID 65000. Hardware definitions generated. Application and bootloader builds pending.</td></tr>
+    </tbody>
+  </table>
+  <p>These are source and build results. Qualify the assembled hardware and its configuration before flying.</p>
+  <h3>Build Rotorflight 4.6.0</h3>
+  <ol>
+    <li>Get the Rotorflight firmware source at release <code>release/4.6.0</code>, including its submodules. Use a GNU Make build environment such as Linux or Windows WSL.</li>
+    <li>Copy the complete <code>rev-c/firmware/rotorflight/FC01REVC/</code> directory from the FC-01 repository into the upstream project’s <code>src/main/target/</code> folder.</li>
+    <li>From the upstream source root, install the matching Arm toolchain and build the target. Use the resulting <code>obj/rotorflight_4.6.0_FC01REVC.hex</code>.</li>
+  </ol>
+  <pre>make arm_sdk_install
+make TARGET=FC01REVC hex</pre>
+  <h3>Enter STM32 DFU</h3>
+  <p>Disconnect flight and servo power, unplug USB, then hold the bottom-side <b>BOOT</b> button (SW1) while plugging a data-capable cable into J1. Release BOOT after power comes up. Look for <b>DFU</b> or <b>STM32 BOOTLOADER</b>. If firmware is already running, Rotorflight’s Setup tab can also request DFU. Use SW1 for manual entry.</p>
+  <h3>Flash with either tool</h3>
+  <ul>
+    <li><strong>Rotorflight Configurator 2.3.</strong> In Firmware Flasher, use <b>Load Firmware [Local]</b> to load the FC01REVC HEX, then select <b>Flash Firmware</b> in DFU. Wait for completion.</li>
+    <li><strong>STM32CubeProgrammer.</strong> Select USB, refresh and connect to the DFU device. Open the FC01REVC Intel HEX in Erasing &amp; Programming, use its embedded addresses, enable verification and start programming. Leave option bytes alone.</li>
+  </ul>
+  <p>Unplug and reconnect USB with BOOT released. Connect in Configurator and confirm board ID <code>FC1C</code> and firmware version. Save a CLI <code>diff all</code> before replacing a working setup.</p>
+</section>
+<section id="rotorflight-setup" class="page">
+  <p class="eyebrow">06 · Rotorflight setup</p>
+  <h2>Set up radio, swash and tail</h2>
+  <div class="warning"><p><strong>Keep drive power disconnected for these steps.</strong> Remove main and tail blades for powered setup. For static pitch-gauge measurements using a blade, physically isolate both drives first and remove the blade again before any powered motor test.</p></div>
+  <ol>
+    <li><strong>Setup.</strong> With the airframe level and still, calibrate the accelerometer. Apply the board alignment from <a href="#mount">chapter 4</a> and confirm the display follows the airframe on each axis.</li>
+    <li><strong>Ports and Receiver.</strong> For external CRSF, use Serial RX on UART6 and select Serial / CRSF. Power J7 from the flight pack supply with the drives isolated. For built-in CC2500, enable SPI receiver mode, select the matching FrSky D or X protocol and bind with your transmitter. Verify channel order, directions, endpoints, centres, arm switch and throttle hold. Use a fresh radio model with swash mixing disabled in the transmitter.</li>
+    <li><strong>Servos.</strong> J11–J13 are S1–S3 and share TIM4. The target documentation lists 333 Hz cyclic. With servos unplugged, verify the configured rate and centre pulse against the actual servo data, then save and reboot. Power the qualified BEC before checking motion. Centre the horns mechanically and level the swash with the links. Set each servo direction and travel limits to prevent linkage binding throughout combined collective and cyclic movement.</li>
+    <li><strong>Mixer.</strong> Select <b>CCPM 120°</b> if that matches the airframe. Follow the mixer diagram for S1, S2 and S3 and set the actual main rotor direction. Confirm commanded roll, pitch and collective move the swash in the intended direction. Level it at centre, set zero pitch there, then calibrate collective and cyclic with a pitch gauge. Set travel limits for your mechanics. Tip the model by hand and verify the correction opposes the disturbance.</li>
+    <li><strong>Motorized tail on J14.</strong> The FC01REVC target is ready for a motorized tail out of the box: J14/PA15 is <b>MOTOR 2</b> (TIM2 CH1, its own timebase) and the Mixer tail mode defaults to <b>Motorized</b>. Nothing needs remapping. With the drives disconnected, confirm in the CLI with <code>resource</code> that MOTOR 2 is A15, and check that Mixer shows Motorized tail.</li>
+  </ol>
+  <p>Verify motor 1 drives only J2.5 and motor 2 only J14.1. Use the Motors tab and verify the tail output is a compatible PWM signal, starts at the correct stop command, and responds in the correct direction. Set the tail idle and centre trim in Mixer.</p>
+  <p><strong>Mechanical (variable-pitch) tail servo instead?</strong> Move J14 back to servo 4 and select <b>Variable</b> tail in Mixer, then configure the servo's centre and rate within its maker's limits:</p>
+  <pre>resource MOTOR 2 NONE
+resource SERVO 4 A15
+save</pre>
+</section>
+<section id="motors-governor" class="page">
+  <p class="eyebrow">06 · Rotorflight setup</p>
+  <h2>Set up ESCs and failsafe</h2>
+  <h3>Motors and telemetry</h3>
+  <p>The main ESC is Motor 1 on J2.5. The target defaults to 250 Hz unsynchronized PWM. For the J14 motorized tail (motor 2), pick PWM settings supported by both ESCs and verify stop and response at both outputs. Set motor-off, low and high throttle values using the ESC makers’ procedures. With blades removed and the airframe secured, verify motor assignment, direction and stop behavior. Disable motor overrides after testing.</p>
+  <p>The target defaults J2.4 to ESC Sensor on UART7 RX. Set the correct telemetry protocol for the ESC, check that both share a signal reference, and confirm stable readings as drive load changes. Treat serialized ESC telemetry, bidirectional DShot and an external RPM pulse as different sources and select the one actually wired and configured.</p>
+  <h3>Governor and RPM</h3>
+  <ol>
+    <li>Confirm a steady RPM reading before enabling the Rotorflight closed-loop governor. For J18, confirm <code>resource FREQ 1 A01</code> and select the frequency-input RPM source for the main motor. Use a 3.3 V or 5 V push-pull source below 10 kHz. With open collector, confirm the FC pull-up is enabled and measure at least 40 µs high per pulse. At 25% high duty that allows up to 6.25 kHz.</li>
+    <li>Set the number of pulses per motor revolution for the fitted source. For the Rotorflight frequency input, the first <code>motor_poles</code> entry is twice the measured pulses per mechanical revolution. Use the actual main gear ratio and cross-check indicated motor and head RPM against an independent reading.</li>
+    <li>Set the electric governor mode, spool-up and head-speed targets for the airframe in Governor and Profiles. If using the ESC’s own governor, use a compatible direct throttle mode. Confirm throttle hold stops the drive and check loss-of-RPM behavior before flight.</li>
+  </ol>
+  <h3>Voltage, current and failsafe</h3>
+  <ul>
+    <li><strong>Battery.</strong> Select ADC sources for the pack divider and ESC current input. Start with the target voltage scale of 30 and compare against a multimeter at the pack. For current, zero the offset with motors stopped and compare with a trusted meter under load. The target’s example current scale is 2062 for an ESC that outputs 400 mV/A. Calibrate for your ESC. Regeneration can read as zero.</li>
+    <li><strong>Modes and Failsafe.</strong> Assign a deliberate arm switch and accessible throttle hold/cut. Configure receiver link loss to let the FC detect failsafe and use a motor-stop failsafe for the initial heli setup. Test link loss with blades removed and both motors under safe control. Confirm both drives stop, stay stopped when the link comes back and require deliberate rearming.</li>
+  </ul>
+</section>
+<section id="preflight" class="page">
+  <p class="eyebrow">07 · Bench to field</p>
+  <h2>Bench checks and first hover</h2>
+  <h3>First power and load checks</h3>
+  <ol>
+    <li><strong>First power.</strong> With drive power disconnected, check J17 polarity and continuity. Use a current-limited supply for initial power-up. Confirm the BEC starts and reaches its setpoint with the capacitor and servos connected.</li>
+    <li><strong>Servo rail.</strong> Scope J17.1 to J17.2 with a short probe ground. Record repeated fast collective stops and the minimum during combined servo load. Repeat at the farthest servo and at late-pack input voltage. Pass at <b>4.8–8.4 V</b> or within the fitted servos’ narrower specified range. The modeled peak with the added capacitor was 7.47 V.</li>
+    <li><strong>J2 ground return.</strong> Have the full-load test done on a secured, guarded fixture with representative drive load. Use a true-RMS AC+DC clamp meter with sufficient bandwidth, or a current probe and scope. Measure <b>J2.2 alone</b> during the sustained full-load interval. Pass at <b>≤1.00 A RMS</b>. Rework the main ESC return and retest if over 1 A. Check J18.2 too if its reference goes back to the main ESC. Use a qualified bench if you lack a guarded load fixture.</li>
+    <li><strong>ESC telemetry.</strong> If fitted, scope J2.4 relative to FC ground during that run. At nominal 3.3 V MCU supply, keep the signal within <b>−0.30 to +4.00 V</b>, confirm valid decoding through load steps, and check actual ESC signal level and power sequencing.</li>
+  </ol>
+  <h3>Before fitting the blades</h3>
+  <ul class="checklist">
+    <li>Check arms, links, fasteners, motor directions and control directions. Confirm full combined motion clears the mechanics and that gyro correction opposes the tilt or yaw you apply.</li>
+    <li>Check transmitter range using its maker’s range-test procedure. Confirm throttle hold, arming and link-loss behavior. Clear all motor, servo and mixer overrides.</li>
+    <li>Confirm a healthy pack and 2S cutoff setting, working RPM feedback if governing, and stable power through servo and motor load changes. Check for loose wires and verify the battery and antenna are secure.</li>
+  </ul>
+  <h3>First hover</h3>
+  <p>Fit and secure the blades with the pack disconnected. Use a clear flying area away from people and obstacles. Start with throttle hold on. Stand clear, spool up smoothly and lift into a brief low hover. Land promptly if you see vibration, swash oscillation, yaw drift you cannot comfortably control, or RPM sag. Disarm and unplug the pack before approaching to adjust anything. Check logs, connectors and pack condition before the next flight.</p>
+</section>
+<section id="troubleshooting" class="page">
+  <p class="eyebrow">08 · Fault finding</p>
+  <h2>Troubleshooting</h2>
+  <p>Start with blades or props removed and drive power disconnected. Verify wiring before changing firmware settings.</p>
+  <table>
+    <thead><tr><th>Symptom</th><th>What to check</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">No USB connection</th><td>Try a known data cable and a direct computer port. Check the bottom green LED. Release BOOT for normal USB. If firmware is blank or damaged, hold BOOT during plug-in and check for STM32 BOOTLOADER. On Windows, check the DFU driver for the flashing tool you chose.</td></tr>
+      <tr><th scope="row">Receiver or GPS dark on USB</th><td>J7/J8/J9 need pack-powered 5 V. Isolate the drives, then check +5V_PORTS, connector orientation and the combined 0.5 A load budget.</td></tr>
+      <tr><th scope="row">Servos dead or twitch at boot</th><td>Check J17 polarity, BEC startup and capacitor orientation. Check pin order S / + / G and the configured pulse centre and rate. Rev C uses output pull-downs during reset. Confirm the actual output with a scope before reattaching the load.</td></tr>
+      <tr><th scope="row">Tail ESC silent or wrong response</th><td>Check J14.1 signal and J14.3 ground, motor 2 on A15 (<code>resource</code>) and Motorized tail selected in Mixer. Confirm the common PWM settings and both ESCs’ stop and arm ranges with blades off.</td></tr>
+      <tr><th scope="row">No ESC telemetry</th><td>Verify UART7 RX on J2.4, the ESC’s telemetry protocol, wire order and ground. Check any 1 kΩ splice. Scope at the FC and confirm power sequencing and voltage during motor load.</td></tr>
+      <tr><th scope="row">Servo brownout or FC resets</th><td>Scope J17 and the farthest servo, check BEC dropout and verify pack sag, the 6.4 V cutoff, and the short 20 AWG or heavier BEC leads. Check J2.2 RMS current and main return wiring. An FC that stays connected can still have a collapsing servo rail.</td></tr>
+      <tr><th scope="row">Gyro movement reversed</th><td>Check the bottom-side flip and yaw alignment. Compare all three axes with the Setup display. Check physical gyro compensation separately from radio stick directions.</td></tr>
+      <tr><th scope="row">RPM missing or unstable</th><td>Check J18.1 signal and J18.2 reference, source selection, pulse frequency and high time. Confirm the pulse count and gear ratio. Keep closed-loop governing off until the reading is reliable.</td></tr>
+      <tr><th scope="row">Card or log missing</th><td>With power off, reseat the microSD card. Verify the Blackbox device in firmware. Rotorflight and INAV targets default to SD logging.</td></tr>
+    </tbody>
+  </table>
+</section>
+<section id="other" class="page">
+  <p class="eyebrow">09 · Other airframes</p>
+  <h2>Multirotor and fixed-wing</h2>
+  <h3>Multirotor</h3>
+  <p>Use an airframe-appropriate firmware target and confirm its output map. The built INAV 8.0.1 target has automatic output mapping. The repository includes a pin-checked Betaflight configuration with its build pending. Fit a serial receiver at J7 for INAV.</p>
+  <ol>
+    <li>Wire M1–M4 on the J2 harness or the matching J10 pads. J10.1–4 are M1–M4 and J10.5 is signal ground. Check the 4-in-1 ESC harness pinout against J2 before plugging in. Use J3 for standalone FC power, or use one verified pack feed through the harness on a 2S build.</li>
+    <li>Use the chosen firmware’s airframe mixer. Check each output against the motor position and rotation with the props off. J11–J14 provide four more mapped signal outputs. Verify the motor/servo modes and timer grouping for the selected target.</li>
+    <li>Use a suitable protocol supported by the ESCs and firmware. The Betaflight target configures channel DShot with burst disabled. Validate telemetry and failsafe on the bench.</li>
+  </ol>
+  <h3>Fixed-wing</h3>
+  <p>In the built INAV target, TIM1 covers M1–M4 and can be assigned to motors. Use TIM4/TIM2 in servo mode for mixed builds. Feed control-surface servos from a compatible BEC at J17 and use the S / + / G orientation on J11–J14. INAV 8.0.1 uses a global servo PWM rate. Match it to the fitted servos and check surface direction, travel, stabilizing corrections and failsafe with the propeller removed.</p>
+  <h3>GPS, compass and firmware differences</h3>
+  <ul>
+    <li><strong>INAV 8.0.1.</strong> Use UART6/J7 for external CRSF and an INAV-supported compass on J8 I²C2 if required. The target uses UART7 for ESC telemetry. Traditional helicopter swash mixing and governing are outside this INAV target’s setup.</li>
+    <li><strong>ArduPilot.</strong> The private hardware definition maps SERIAL1 to J7, SERIAL2 to J8, SERIAL3 to J9 and SERIAL5 to J2 telemetry. It requires a matching private bootloader (ID 65000) and application build. Verify gyro and compass orientation during bring-up.</li>
+  </ul>
+  <div class="note"><p><strong>1S installations.</strong> Use J3 and keep loaded cell voltage above 3.0 V. Use separate BEC power for servos. At low 1S voltage, validate full-load regulator temperature and peripheral behavior before flight.</p></div>
+</section>
+<section id="specifications" class="page">
+  <p class="eyebrow">10 · Reference</p>
+  <h2>Specifications and support</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Rev C specification or installation limit</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Flight battery</th><td>1S–2S LiPo, 3.0–8.4 V. Engineering design range 2.8–9.0 V. Keep a 1S cell above 3.0 V under load and use J3. In the 2S heli harness installation use J2.1 only.</td></tr>
+      <tr><th scope="row">5 V regulator · TPS63061</th><td>Component ratings at 5 V output are 2 A in buck mode (VIN &lt;10 V) and 1.3 A in boost mode (VIN &gt;4 V). Average switch limit 2.25 A typical. Available board current depends on input, temperature and on-board loads. Boost capacity below 4 V needs validation.</td></tr>
+      <tr><th scope="row">3.3 V regulator · AP63203</th><td>2 A component rating. The rail powers on-board electronics. USB-C also feeds this domain. TP4 is for measurement.</td></tr>
+      <tr><th scope="row">Peripheral 5 V · TPS2051C</th><td>0.5 A shared across J7/J8/J9. A short at minimum 1S can cause a reset. USB-only power runs the 3.3 V domain.</td></tr>
+      <tr><th scope="row">Servo rail · J17</th><td>External BEC, up to 8.4 V per fabrication guidance and within the connected servo specs. 2S heli bench target 4.8–8.4 V, tightened to the servos’ limits. Fit the 1000 µF/16 V capacitor and qualify BEC load and dropout.</td></tr>
+      <tr><th scope="row">Signal outputs</th><td>Eight 3.3 V logic outputs. M1–M4 TIM1, M5–M7 TIM4, M8 TIM2. PWM and DShot choices depend on firmware and mapping.</td></tr>
+      <tr><th scope="row">Peripheral connections</th><td>JST-SH 1.0 mm on J2, J7–J9, rated 1 A/contact with 28 AWG. Servo headers 2.54 mm. J16 u.FL RF. USB-C full speed. 4-bit microSD.</td></tr>
+      <tr><th scope="row">Mechanical and ambient</th><td>40 × 40 × 1.6 mm, six-layer PCB. Four Ø3.2 mm holes on a 30.5 mm square for M3. Intended operating ambient −10 to +60 °C.</td></tr>
+    </tbody>
+  </table>
+  <h3>Revision and support</h3>
+  <p>This guide covers the FC-01 Rev C fabrication design. Confirm the board revision before using its pin tables. For support, include the board revision, firmware version, photos of both board faces and the harness, and any voltage or log captures.</p>
+  <p><strong>Seller contact</strong> · [Seller support email or URL]</p>
+</section>
+</main>
+</body>
+</html>

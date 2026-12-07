@@ -15,7 +15,7 @@ const timerHardware_t timerHardware[USABLE_TIMER_CHANNEL_COUNT] = {
     DEF_TIM(TIM4, CH1, PD12, TIM_USE_SERVO,  0, 4, 12), // M5, swash S1 (J11.1)
     DEF_TIM(TIM4, CH2, PD13, TIM_USE_SERVO,  0, 5, 12), // M6, swash S2 (J12.1)
     DEF_TIM(TIM4, CH3, PD14, TIM_USE_SERVO,  0, 6, 12), // M7, swash S3 (J13.1)
-    DEF_TIM(TIM2, CH1, PA15, TIM_USE_SERVO,  0, 7, 13), // M8, tail servo S4 (J14.1)
+    DEF_TIM(TIM2, CH1, PA15, TIM_USE_MOTOR,  0, 7, 13), // M8, tail motor ESC = MOTOR 2 (J14.1); own TIM2 timebase
     DEF_TIM(TIM5, CH2, PA1,  TIM_USE_FREQ,   0, 9, 14), // FREQ 1, AF2, edge IRQ
     DEF_TIM(TIM3, CH3, PB0,  TIM_USE_BEEPER, 0, 10, 15), // Passive beeper PWM, AF2
 };

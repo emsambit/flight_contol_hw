@@ -26,7 +26,7 @@ REQUEST = {
 PORTS = ("M1", "M2", "M3", "M4", "M5", "M6", "M7", "M8", "Beeper", "RPM")
 GROUPS = dict(zip(PORTS, ("ESC",) * 4 + ("Swash 333 Hz",) * 3 + ("Tail", "Tone", "Capture")))
 EXPECTED_USAGE = {
-    "Rotorflight": ["MOTOR", "NONE", "NONE", "NONE", "SERVO", "SERVO", "SERVO", "SERVO", "BEEPER", "FREQ"],
+    "Rotorflight": ["MOTOR", "NONE", "NONE", "NONE", "SERVO", "SERVO", "SERVO", "MOTOR", "BEEPER", "FREQ"],
     "INAV": ["OUTPUT_AUTO"] * 8 + ["BEEPER"],
 }
 C_TIMER = re.compile(
@@ -121,8 +121,8 @@ def c_target(name):
     if update:
         print("Burst off. Dormant update descriptors: " +
               "; ".join(mux(value, key) for key, value in sorted(update.items())))
-        print("Default M1 is 250 Hz PWM; optional channel-DMA DShot/bidir uses M1's listed stream.")
-        print("M2-M4 are unassigned by default. Swash and tail servo PWM use no DMA.")
+        print("Default M1 (main) and M8 (tail, MOTOR 2) are 250 Hz PWM; optional channel-DMA DShot/bidir uses their listed streams.")
+        print("M2-M4 are unassigned by default. Swash servo PWM uses no DMA.")
     else:
         print("M1-M8 list channel DMA for unidirectional DShot; all ordinary PWM uses no DMA.")
         print("For mixed outputs use TIM1 motor bank and TIM4/TIM2 servo banks. Servo rate is global.")

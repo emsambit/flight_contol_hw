@@ -12,7 +12,7 @@ right U1 net in `../design.json`; `python check/calc_timers.py` lists every outp
 fails on a stream clash. Outputs: `check/pins_check.txt`, `check/timers_check.txt`.
 
 Default heli mapping (Rotorflight, NEXUS-XR style): M1 (J2.5) main ESC; M5/M6/M7 (J11–J13) swash S1–S3 on TIM4 at
-333 Hz; M8 (J14) tail on its own TIM2; M2–M4 spare. RX: CRSF on UART6 (J7), or the on-board CC2500 (SPI4) in
+333 Hz; M8 (J14) tail ESC = MOTOR 2 on its own TIM2 with Motorized tail mode by default (servo tail: `resource MOTOR 2 NONE`, `resource SERVO 4 A15`, tail mode Variable); M2–M4 spare. RX: CRSF on UART6 (J7), or the on-board CC2500 (SPI4) in
 Rotorflight/Betaflight. ESC telemetry: UART7 RX (J2.4). Governor RPM: PA1 / TIM5_CH2 (J18), Rotorflight FREQ 1.
 
 Set at bring-up on every firmware: gyro orientation (U7 is on the bottom side), compass orientation (ArduPilot),

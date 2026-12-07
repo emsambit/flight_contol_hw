@@ -12,13 +12,13 @@ M4      PE14   TIM1_CH4     1      ESC            spare; DMA unused (descriptor 
 M5      PD12   TIM4_CH1     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S4 / 29 (TIM4_CH1))
 M6      PD13   TIM4_CH2     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S5 / 30 (TIM4_CH2))
 M7      PD14   TIM4_CH3     2      Swash 333 Hz   PWM; DMA unused (descriptor DMA1 S6 / 31 (TIM4_CH3))
-M8      PA15   TIM2_CH1     1      Tail           PWM; DMA unused (descriptor DMA1 S7 / 18 (TIM2_CH1))
+M8      PA15   TIM2_CH1     1      Tail           DMA1 S7 / 18 (TIM2_CH1)
 Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused (descriptor DMA2 S2 / 25 (TIM3_CH3))
 RPM     PA1    TIM5_CH2     2      Capture        IRQ; DMA unused (descriptor DMA2 S1 / 56 (TIM5_CH2))
 ADC1: DMA2 S0 / 9 (ADC1). SDMMC1 uses its internal DMA.
 Burst off. Dormant update descriptors: DMA2 S3 / 15 (TIM1_UP); DMA2 S5 / 22 (TIM2_UP); DMA2 S7 / 27 (TIM3_UP); DMA2 S4 / 32 (TIM4_UP); DMA2 S6 / 59 (TIM5_UP)
-Default M1 is 250 Hz PWM; optional channel-DMA DShot/bidir uses M1's listed stream.
-M2-M4 are unassigned by default. Swash and tail servo PWM use no DMA.
+Default M1 (main) and M8 (tail, MOTOR 2) are 250 Hz PWM; optional channel-DMA DShot/bidir uses their listed streams.
+M2-M4 are unassigned by default. Swash servo PWM uses no DMA.
 PASS: channel streams are unique and rate groups are isolated in the stated configuration.
 
 ArduPilot
