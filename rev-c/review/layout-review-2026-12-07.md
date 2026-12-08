@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** Applies to the pre-fix observations. The Applied section records the changes introduced at this commit.
+
 # FC01 Rev C pre-Gerber layout review (2026-12-07, commit 8c0b465)
 
 Two independent layout reviews of the routed board (`kicad/FC01-RevC.kicad_pcb`): Claude, and Codex Task O

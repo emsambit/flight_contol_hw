@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** See the pinned Rev C validation run for current evidence.
+
 # FC01 Rev C fab circuit verification · Section D
 
 ## Scope

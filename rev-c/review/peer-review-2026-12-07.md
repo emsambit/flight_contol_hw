@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** Applies to the layout observations. See the pinned run for the schematic evidence.
+
 # FC01 Rev C pre-fab peer review (2026-12-07, commit 15053fc)
 
 Two independent reviews of the same design: Claude (senior HW) and Codex (Task N, `codex-junior/N_peer_review/REPORT.md`,

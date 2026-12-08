@@ -1,3 +1,5 @@
+> **Historical — FC-01 Rev A archive (76d9246519f39f75be45877dcd198cc5107eab76).** Evidence applies to Rev A only. Use revision-pinned Rev C evidence for Rev C gate decisions.
+
 # Rev A design validation
 
 ## Phase 1 — Requirements and parts
