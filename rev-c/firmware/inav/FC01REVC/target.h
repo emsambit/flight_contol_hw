@@ -29,6 +29,9 @@
 #define USE_IMU_ICM42605 // This backend also probes the ICM-42688-P.
 #define ICM42605_SPI_BUS BUS_SPI2
 #define ICM42605_CS_PIN PB12
+// FIX-011: U7.4 INT1 (IMU_INT) on PC4, recorded as the bus-device IRQ pin. INAV 8.0.1 bus.c stores it but no
+// driver initialises or reads it (no gyro EXTI sync in INAV 8); the pin stays an input.
+#define ICM42605_EXTI_PIN PC4
 #define IMU_ICM42605_ALIGN CW0_DEG_FLIP // VERIFY yaw and axis signs on the bottom-side U7.
 
 // INAV 8 has no MMC5983MA backend. Supported external compasses go on J8.
@@ -40,14 +43,18 @@
 #define I2C2_SCL PB10
 #define I2C2_SDA PB11
 #define USE_BARO
-#define USE_BARO_BMP388
+#define USE_BARO_BMP388 // 8.0.1 driver accepts chip ID 0x50 (BMP388) and 0x60 (BMP390, D-14).
 #define BARO_I2C_BUS BUS_I2C1
+// FIX-011 BARO_INT PE12 / MAG_INT PE10: not assigned. INAV 8.0.1 baro and compass drivers poll; no driver
+// reads busDev->irqPin, and there is no MMC5983MA backend.
 #define USE_MAG
 #define USE_MAG_ALL
 #define MAG_I2C_BUS BUS_I2C2
 
-// INAV 8 has no CC2500 SPI RX. Use the serial receiver at J7.
+// INAV 8 has no CC2500 SPI RX. Use the serial receiver at J7. FIX-011: RF_GDO2 PE15 unused.
 #define USE_VCP
+// FIX-028: USB_VBUS_SENSE (PA9, R15 3.3k / R16 5.6k) is deliberately not USB_DETECT_PIN. INAV 8.0.1
+// drivers/usb_io.c usbCableDetectInit() configures that pin IOCFG_OUT_PP (an output). VCP works without it.
 #define USE_UART2
 #define UART2_TX_PIN PA2
 #define UART2_RX_PIN PA3

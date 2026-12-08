@@ -59,7 +59,10 @@ for bus, prefix in ((1, "FLASH"), (2, "IMU"), (4, "RF")):
              f"{signal}_PIN" if bus != 4 else "", f"SPI{bus}_{bf_line}_PIN")
 role("FLASH_CS", "FLASH_CS_PIN", "FLASH_CS boot:FLASH_CS", "M25P16_CS_PIN", "FLASH_CS_PIN")
 role("IMU_CS", "GYRO_1_CS_PIN", "IMU_CS boot:IMU_CS", "ICM42605_CS_PIN", "GYRO_1_CS_PIN")
-role("IMU_INT", "GYRO_1_EXTI_PIN", "IMU_DRDY", "", "GYRO_1_EXTI_PIN")
+role("IMU_INT", "GYRO_1_EXTI_PIN", "IMU_DRDY", "ICM42605_EXTI_PIN", "GYRO_1_EXTI_PIN")
+role("MAG_INT", "", "MAG_INT")
+role("BARO_INT", "", "BARO_INT")
+role("RF_GDO2", "", "RF_GDO2")
 role("RF_CS", "RX_NSS_PIN", "RF_CS boot:RF_CS", "", "RX_SPI_CS_PIN")
 role("RF_GDO0", "RX_SPI_EXTI_PIN", "", "", "RX_SPI_EXTI_PIN")
 for signal in ("D0", "D1", "D2", "D3", "CK", "CMD"):
@@ -68,7 +71,7 @@ for signal in ("D0", "D1", "D2", "D3", "CK", "CMD"):
 role("SD_DETECT", "SDCARD_DETECT_PIN", "SDCARD_DETECT", "SDCARD_DETECT_PIN", "SDCARD_DETECT_PIN")
 role("VBAT_SENSE", "VBAT_ADC_PIN", "BATT_VOLTAGE_SENS", "ADC_CHANNEL_1_PIN", "ADC_VBAT_PIN")
 role("CUR_SENSE", "CURRENT_METER_ADC_PIN", "BATT_CURRENT_SENS", "ADC_CHANNEL_2_PIN", "ADC_CURR_PIN")
-role("USB_VBUS_SENSE", "USB_DETECT_PIN", "", "", "USB_DETECT_PIN")
+role("USB_VBUS_SENSE", "USB_DETECT_PIN", "VBUS", "", "USB_DETECT_PIN")
 for signal in ("DM", "DP"):
     role(f"USB_{signal}", f"fixed:USB_{signal}", f"OTG_FS_{signal} boot:OTG_FS_{signal}",
          f"fixed:USB_{signal}", f"fixed:USB_{signal}")
@@ -81,6 +84,21 @@ role("SWO", "", "TRACESWO")
 USB = {"fixed:USB_DM": "PA11", "fixed:USB_DP": "PA12"}
 INAV_SD = {f"fixed:SDMMC1_{signal}": pin for signal, pin in
            zip(("D0", "D1", "D2", "D3", "CK", "CMD"), ("PC8", "PC9", "PC10", "PC11", "PC12", "PD2"))}
+
+
+# FIX-011 / FIX-028: interrupt and sense lines that every target must either assign (checked in the
+# table above) or leave unassigned with a written disposition in its own source. A disposition is a
+# source line (comments included) carrying the FIX tag, the net name and the GPIO name.
+DISPOSITION = {"IMU_INT": ("PC4", "FIX-011"), "MAG_INT": ("PE10", "FIX-011"),
+               "BARO_INT": ("PE12", "FIX-011"), "RF_GDO2": ("PE15", "FIX-011"),
+               "USB_VBUS_SENSE": ("PA9", "FIX-028")}
+SOURCES = {
+    "Rotorflight": ("rotorflight/FC01REVC/target.h", "rotorflight/FC01REVC/target.c"),
+    "ArduPilot": ("ardupilot/FC01REVC/hwdef.dat",),
+    "INAV": ("inav/FC01REVC/target.h", "inav/FC01REVC/target.c"),
+}
+# Divider expectations, read back from design.json (R15/R16 VBUS sense, R3/R4 VBAT sense).
+DIVIDERS = {"USB_VBUS_SENSE": ("R15", "R16", "3.3 k", "5.6 k"), "VBAT_SENSE": ("R3", "R4", "41.2 k", "10 k")}
 
 
 def c_lines(path):
@@ -190,7 +208,82 @@ def table(design, betaflight):
         print(f"{name}: {'FAIL' if errors[name] else 'PASS'} ({totals[name]} mappings)")
         for issue in errors[name]:
             print(f"  {issue}")
-    return int(any(errors.values()))
+    disposition_errors = dispositions(json.loads(design.read_text(encoding="utf-8-sig")), betaflight, nets)
+    return int(any(errors.values()) or bool(disposition_errors))
+
+
+def raw_sources(name, betaflight):
+    paths = [betaflight] if name == "Betaflight" else [ROOT / item for item in SOURCES[name]]
+    return [line for path in paths for line in path.read_text(encoding="utf-8-sig").splitlines()]
+
+
+def assigned_pin(name, net, betaflight):
+    """Return the pin a target assigns to the net (comments stripped), or None."""
+    keys = [key for key in ROLES[net][name] if not key.startswith(("boot:", "fixed:"))]
+    for line in raw_sources(name, betaflight):
+        code = line.split("#", 1)[0] if name == "ArduPilot" else line.split("//", 1)[0]
+        fields = code.split()
+        for key in keys:
+            if name == "ArduPilot" and len(fields) >= 2 and fields[1] == key:
+                return fields[0]
+            if name != "ArduPilot" and len(fields) >= 3 and fields[:2] == ["#define", key]:
+                return fields[2]
+    return None
+
+
+def value_ohms(text):
+    match = re.match(r"\s*([0-9.]+)\s*([kM]?)", text)
+    return float(match[1]) * {"": 1, "k": 1e3, "M": 1e6}[match[2]]
+
+
+def dispositions(design, betaflight, nets):
+    """FIX-011/FIX-028: every listed net is assigned to its GPIO or carries a tagged disposition."""
+    errors = []
+    print("\nFIX-011 / FIX-028 interrupt and sense-line dispositions")
+    print("Cell: assigned GPIO, or 'doc' = unassigned, with a source line naming the FIX tag, net and GPIO.")
+    template = "{:<15} {:<5} {:<12} {:<12} {:<12} {:<12}"
+    print(template.format("Net", "GPIO", *FIRMWARE))
+    for net, (pin, tag) in DISPOSITION.items():
+        land = LANDS[pin]
+        if nets.get(str(land)) != net:
+            errors.append(f"design: {pin}/U1.{land} is {nets.get(str(land))!r}, expected {net}")
+        cells = []
+        for name in FIRMWARE:
+            lines = raw_sources(name, betaflight)
+            assigned = assigned_pin(name, net, betaflight)
+            if assigned is not None:
+                cells.append(assigned + ("" if assigned == pin else "!"))
+                if assigned != pin:
+                    errors.append(f"{name} {net}: assigned {assigned}, expected {pin}")
+                continue
+            documented = any(tag in line and net in line and pin in line for line in lines)
+            if name == "Betaflight" and not documented:
+                # Generated header: one tagged heading line, then one line per net with its GPIO.
+                documented = any(tag in line for line in lines) and \
+                    any(net in line and pin in line and "//" in line for line in lines)
+            cells.append("doc" if documented else "MISSING")
+            if not documented:
+                errors.append(f"{name} {net}: neither assigned nor documented ({tag}, {pin})")
+        print(template.format(net, pin, *cells))
+    print("\nDivider documentation (values from design.json)")
+    for net, (top, bottom, top_value, bottom_value) in DIVIDERS.items():
+        actual = (design[top]["value"], design[bottom]["value"])
+        if not (actual[0].startswith(top_value) and actual[1].startswith(bottom_value)):
+            errors.append(f"design {top}/{bottom} = {actual}, expected {top_value}/{bottom_value}")
+        ratio = (value_ohms(actual[0]) + value_ohms(actual[1])) / value_ohms(actual[1])
+        print(f"{net}: {top} {actual[0]} / {bottom} {actual[1]} -> (Rtop + Rbot) / Rbot = {ratio:.4f}")
+    for name in FIRMWARE:
+        if not any("VBUS" in line and "3.3k" in line and "5.6k" in line for line in raw_sources(name, betaflight)):
+            errors.append(f"{name}: no line documents the VBUS divider as 3.3k/5.6k")
+    docs = [path for path in sorted(ROOT.rglob("*")) if path.is_file() and path.suffix in (".h", ".c", ".dat", ".md")]
+    for path in docs + [betaflight]:
+        for number, line in enumerate(path.read_text(encoding="utf-8-sig", errors="replace").splitlines(), 1):
+            if re.search(r"15\s*k\s*/\s*22\s*k", line, re.I):
+                errors.append(f"stale 15k/22k divider text at {path.name}:{number}")
+    print(f"Dispositions and divider text: {'FAIL' if errors else 'PASS'}")
+    for issue in errors:
+        print(f"  {issue}")
+    return errors
 
 
 def main():

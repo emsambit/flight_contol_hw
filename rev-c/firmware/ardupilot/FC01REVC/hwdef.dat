@@ -19,6 +19,9 @@ PA12 OTG_FS_DP OTG1
 PA13 JTMS-SWDIO SWD
 PA14 JTCK-SWCLK SWD
 PB3 TRACESWO SWD
+# FIX-028: USB VBUS sense through R15 3.3k / R16 5.6k (x0.629: 4.40 V -> 2.77 V, 5.0 V -> 3.15 V; PA9 is FT_u).
+# Gives HAL_GPIO_PIN_VBUS, which AnalogIn.cpp reports as MAV_POWER_STATUS_USB_CONNECTED.
+PA9 VBUS INPUT
 PC6 USART6_TX USART6
 PC7 USART6_RX USART6
 PD1 UART4_TX UART4
@@ -44,15 +47,22 @@ PB10 I2C2_SCL I2C2 NODMA
 PB11 I2C2_SDA I2C2 NODMA
 define HAL_I2C_INTERNAL_MASK 1
 define AP_COMPASS_PROBING_ENABLED 1
+# D-14: AP_Baro_BMP388 accepts chip ID 0x50 (BMP388) and 0x60 (BMP390) at e4bb1f3f.
 BARO BMP388 I2C:0:0x76
 # VERIFY U8 board rotation by sampling its axes against the IMU.
 COMPASS MMC5XX3 I2C:0:0x30 false ROTATION_NONE
+# FIX-011: interrupt lines declared as plain inputs (no DEFAULTGPIO pull-down against the push-pull outputs).
+# AP_Baro_BMP388, AP_Compass_MMC5xx3 and AP_InertialSensor_Invensensev3 poll on periodic callbacks and
+# never read these lines; the CC2500 is unused in ArduPilot.
+PE10 MAG_INT INPUT
+PE12 BARO_INT INPUT
+PE15 RF_GDO2 INPUT
 
 PB12 IMU_CS CS
 PB13 SPI2_SCK SPI2
 PB14 SPI2_MISO SPI2
 PB15 SPI2_MOSI SPI2
-PC4 IMU_DRDY INPUT
+PC4 IMU_DRDY INPUT  # FIX-011: U7.4 INT1; Invensensev3 reads the FIFO and does not use DRDY.
 SPIDEV icm42688 SPI2 DEVID1 IMU_CS MODE3 2*MHZ 8*MHZ
 # VERIFY bottom-side U7 rotation and yaw against the board's selected forward axis.
 IMU Invensensev3 SPI:icm42688 ROTATION_ROLL_180
