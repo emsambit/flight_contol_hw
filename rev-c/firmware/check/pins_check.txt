@@ -1,5 +1,5 @@
-Design: C:\Personal\New folder\flight_contol_hw\rev-c\design.json
-Betaflight: C:\Personal\New folder\flight_contol_hw\rev-c\firmware\betaflight\FC01REVC\config.h
+Design: C:\Personal\New folder\fc01-work\WP07-fw\rev-c\design.json
+Betaflight: C:\Personal\New folder\fc01-work\WP07-fw\rev-c\firmware\betaflight\FC01REVC\config.h
 Pin numbers: ST DS12110 Rev 11 Fig. 5 and Table 9 (LQFP100).
 Cell: GPIO/U1 land. A = ArduPilot application; B = bootloader; * = fixed upstream pin.
 A dash means the target assigns no resource to that net.
@@ -41,7 +41,10 @@ RF_MISO           PE5/4          -                       -              PE5/4
 RF_MOSI           PE6/5          -                       -              PE6/5         
 FLASH_CS          PA4/28         A PA4/28, B PA4/28      PA4/28         PA4/28        
 IMU_CS            PB12/51        A PB12/51, B PB12/51    PB12/51        PB12/51       
-IMU_INT           PC4/32         A PC4/32                -              PC4/32        
+IMU_INT           PC4/32         A PC4/32                PC4/32         PC4/32        
+MAG_INT           -              A PE10/40               -              -             
+BARO_INT          -              A PE12/42               -              -             
+RF_GDO2           -              A PE15/45               -              -             
 RF_CS             PE4/3          A PE4/3, B PE4/3        -              PE4/3         
 RF_GDO0           PE3/2          -                       -              PE3/2         
 SD_D0             PC8/65         A PC8/65                PC8/65*        PC8/65        
@@ -53,7 +56,7 @@ SD_CMD            PD2/83         A PD2/83                PD2/83*        PD2/83
 SD_DETECT         PD3/84         A PD3/84                PD3/84         PD3/84        
 VBAT_SENSE        PC0/15         A PC0/15                PC0/15         PC0/15        
 CUR_SENSE         PC1/16         A PC1/16                PC1/16         PC1/16        
-USB_VBUS_SENSE    PA9/68         -                       -              PA9/68        
+USB_VBUS_SENSE    PA9/68         A PA9/68                -              PA9/68        
 USB_DM            PA11/70*       A PA11/70, B PA11/70    PA11/70*       PA11/70*      
 USB_DP            PA12/71*       A PA12/71, B PA12/71    PA12/71*       PA12/71*      
 SWDIO             -              A PA13/72, B PA13/72    -              -             
@@ -61,6 +64,20 @@ SWCLK             -              A PA14/76, B PA14/76    -              -
 SWO               -              A PB3/89                -              -             
 
 Rotorflight: PASS (51 mappings)
-ArduPilot: PASS (65 mappings)
-INAV: PASS (43 mappings)
+ArduPilot: PASS (69 mappings)
+INAV: PASS (44 mappings)
 Betaflight: PASS (58 mappings)
+
+FIX-011 / FIX-028 interrupt and sense-line dispositions
+Cell: assigned GPIO, or 'doc' = unassigned, with a source line naming the FIX tag, net and GPIO.
+Net             GPIO  Rotorflight  ArduPilot    INAV         Betaflight  
+IMU_INT         PC4   PC4          PC4          PC4          PC4         
+MAG_INT         PE10  doc          PE10         doc          doc         
+BARO_INT        PE12  doc          PE12         doc          doc         
+RF_GDO2         PE15  doc          PE15         doc          doc         
+USB_VBUS_SENSE  PA9   PA9          PA9          doc          PA9         
+
+Divider documentation (values from design.json)
+USB_VBUS_SENSE: R15 3.3 k 1% / R16 5.6 k 1% -> (Rtop + Rbot) / Rbot = 1.5893
+VBAT_SENSE: R3 41.2 k 1% / R4 10 k 1% -> (Rtop + Rbot) / Rbot = 5.1200
+Dispositions and divider text: PASS

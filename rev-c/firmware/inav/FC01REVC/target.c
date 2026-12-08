@@ -8,7 +8,7 @@
 #include "drivers/timer.h"
 
 BUSDEV_REGISTER_SPI_TAG(busdev_icm42688, DEVHW_ICM42605, ICM42605_SPI_BUS,
-                        ICM42605_CS_PIN, NONE, 0, DEVFLAGS_NONE, IMU_ICM42605_ALIGN);
+                        ICM42605_CS_PIN, ICM42605_EXTI_PIN, 0, DEVFLAGS_NONE, IMU_ICM42605_ALIGN);
 
 // INAV 8 H7 DEF_TIM arguments end in flags and channel DMA option.
 timerHardware_t timerHardware[] = {

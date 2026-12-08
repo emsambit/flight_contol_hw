@@ -85,6 +85,7 @@ def c_target(name):
     usage = {}
     dma = []
     update = {}
+    banks = {}
     adc_stream = "DMA2 S0"
     if name == "Rotorflight":
         header = (path.parent / "target.h").read_text()
@@ -113,6 +114,7 @@ def c_target(name):
             mode = "PWM" if flag != "NONE" else "spare"
             descriptor = f"{mode}; DMA unused (descriptor {descriptor})"
         entries[port] = (pin, function, descriptor)
+        banks[port] = (tim, int(option))
     require([usage.get(port) for port in PORTS if port in usage] == EXPECTED_USAGE[name],
             f"{name} timer usage flags changed")
     unique_streams(dma + [(value, key) for key, value in update.items()] + [(adc_stream, "ADC1")])
@@ -127,6 +129,7 @@ def c_target(name):
         print("M1-M8 list channel DMA for unidirectional DShot; all ordinary PWM uses no DMA.")
         print("For mixed outputs use TIM1 motor bank and TIM4/TIM2 servo banks. Servo rate is global.")
     print("PASS: channel streams are unique and rate groups are isolated in the stated configuration.")
+    return banks
 
 
 def ardupilot(generated):
@@ -136,6 +139,7 @@ def ardupilot(generated):
     for name, controller, index in re.findall(pattern, content, re.M):
         allocations[name] = f"DMA{controller} S{index}"
     rows = {}
+    banks = {}
     bidir = set()
     for line in (ROOT / "ardupilot/FC01REVC/hwdef.dat").read_text().splitlines():
         fields = line.split("#", 1)[0].split()
@@ -153,6 +157,7 @@ def ardupilot(generated):
                 require(f"STM32_DMAMUX1_{function}" in content, f"missing generated request {function}")
                 transfers += f"; bidir RX {mux(allocations[function], function)}"
             rows[port] = (pin, function, transfers)
+            banks[port] = (tim, allocations[update])
         elif "ALARM" in flags:
             require(function not in allocations, "unexpected alarm DMA")
             rows["Beeper"] = (pin, function, "PWM; DMA unused")
@@ -179,6 +184,7 @@ def ardupilot(generated):
     print("Other generated DMA clients: " + ", ".join(f"{key} {value}" for key, value in allocations.items()
                                                          if not key.startswith("TIM")))
     print("PASS for the reference heli: one DShot output, isolated bank streams and no TIM5 collision.")
+    return banks, bidir
 
 
 def betaflight(config, upstream):
@@ -187,6 +193,7 @@ def betaflight(config, upstream):
         tim, ch, pin, *_ = match.groups()
         definitions[pin].append(f"{tim}_{ch}")
     rows = {}
+    banks = {}
     streams = []
     text = config.read_text()
     for match in re.finditer(r"TIMER_PIN_MAP\(\s*(\d+),\s*(\w+)\s*,\s*(\d+),\s*(-?\d+)\)", text):
@@ -200,11 +207,101 @@ def betaflight(config, upstream):
         else:
             dma = "PWM; DMA unused"
         rows[port] = (pin, function, dma)
+        banks[port] = (function.split("_")[0], int(option))
     require(set(rows) == set(PORTS[:-1]), "Betaflight output is missing")
     adc_stream = stream(int(re.search(r"#define ADC1_DMA_OPT\s+(\d+)", text)[1]))
     unique_streams(streams + [(adc_stream, "ADC1")])
     show_table("Betaflight (read-only comparison)", rows)
     print("PASS for timer-channel DMA in config.h. The table assumes timer DShot and burst off.")
+    return banks
+
+
+# FIX-029: output/protocol matrix. Each configuration assigns a rate class to outputs.
+# Hardware rule: every output on one timer shares one rate class (one prescaler/period per timer).
+# ESC = main/tail ESC PWM; SERVO = swash rate; TAIL = tail-servo rate (independent); DSHOT = DShot.
+SWASH3 = {"M5": "SERVO", "M6": "SERVO", "M7": "SERVO"}
+SWASH4 = {**SWASH3, "M8": "SERVO"}
+CONFIGS = (
+    ("Heli H3 swash + motor tail", "heli3", {"M1": "ESC", **SWASH3, "M8": "ESC"}, False),
+    ("Heli H3 swash + servo tail", "heli3", {"M1": "ESC", **SWASH3, "M8": "TAIL"}, False),
+    ("Heli H3 + bidir DShot main ESC", "heli3", {"M1": "DSHOT", **SWASH3, "M8": "TAIL"}, True),
+    ("Heli H4 swash + motor tail", "heli4", {"M1": "ESC", "M2": "ESC", **SWASH4}, False),
+    ("Heli H4 swash + servo tail", "heli4", {"M1": "ESC", "M2": "TAIL", **SWASH4}, False),
+    ("Quad DShot M1-M4", "multi", {f"M{i}": "DSHOT" for i in range(1, 5)}, False),
+    ("Hex DShot M1-M6", "multi", {f"M{i}": "DSHOT" for i in range(1, 7)}, False),
+    ("Octo DShot M1-M8", "multi", {f"M{i}": "DSHOT" for i in range(1, 9)}, False),
+    ("Quad bidir DShot M1-M4", "multi", {f"M{i}": "DSHOT" for i in range(1, 5)}, True),
+    ("Octo bidir DShot M1-M8", "multi", {f"M{i}": "DSHOT" for i in range(1, 9)}, True),
+)
+# Firmware capabilities at the pinned upstream commits (sources in firmware/README.md, FIX-029 section).
+CAPS = {
+    "Rotorflight": {"heli3": "YES", "heli4": "COND: no 4-servo swash type; SWASH_TYPE_THRU + custom mixer rules",
+                    "multi": "NO: helicopter-only mixer", "dshot": "channel", "bidir": "channel"},
+    "ArduPilot": {"heli3": "YES", "heli4": "YES", "multi": "YES", "dshot": "bank", "bidir": "flag"},
+    "INAV": {"heli3": "NO: no helicopter mixer", "heli4": "NO: no helicopter mixer", "multi": "YES",
+             "dshot": "channel", "bidir": "NO: 8.0.1 has no bidirectional DShot"},
+    "Betaflight": {"heli3": "NO: no helicopter mixer (use Rotorflight)", "heli4": "NO: no helicopter mixer",
+                   "multi": "YES", "dshot": "channel", "bidir": "channel"},
+}
+# Expected verdict letters (Y = YES, C = CONDITIONAL, N = NO), one per configuration, in CONFIGS order.
+EXPECTED_MATRIX = {
+    "Rotorflight": "YYYCNNNNNN",
+    "ArduPilot":   "YYYYCYYYNN",
+    "INAV":        "NNNNNYYYNN",
+    "Betaflight":  "NNNNNYYYYY",
+}
+
+
+def verdict(name, config, banks, bidir_ports):
+    label, kind, plan, bidir = config
+    capability = CAPS[name][kind]
+    if capability.startswith("NO"):
+        return capability
+    timers = defaultdict(set)
+    for port, rate in plan.items():
+        require(port in banks, f"{name}: {port} has no timer in the target")
+        timers[banks[port][0]].add(rate)
+    mixed = {timer: rates for timer, rates in timers.items() if len(rates) > 1}
+    notes = [] if capability == "YES" else [capability[6:]]
+    if mixed:
+        timer, rates = next(iter(mixed.items()))
+        if name == "ArduPilot":
+            notes.append(f"{timer} carries {'+'.join(sorted(rates))}: one rate per timer, main ESC must accept it")
+        else:
+            return f"NO: {timer} would carry {'+'.join(sorted(rates))}; one rate per timer"
+    dshot = [port for port, rate in plan.items() if rate == "DSHOT"]
+    if dshot:
+        if CAPS[name]["dshot"] == "channel":
+            streams = [banks[port][1] for port in dshot]
+            if any(option < 0 for option in streams) or len(set(streams)) != len(streams):
+                return "NO: DShot output without a unique channel DMA stream"
+        # "bank": ArduPilot() already required a generated TIMx_UP stream for every PWM timer.
+    if bidir:
+        if CAPS[name]["bidir"].startswith("NO"):
+            return CAPS[name]["bidir"]
+        if CAPS[name]["bidir"] == "flag" and not set(dshot) <= bidir_ports:
+            missing = ", ".join(sorted(set(dshot) - bidir_ports))
+            return f"NO: hwdef has BIDIR only on {', '.join(sorted(bidir_ports))} (needs {missing})"
+    return ("COND: " + "; ".join(notes)) if notes else "YES"
+
+
+def protocol_matrix(boards):
+    print("\nFIX-029 output/protocol matrix (static; Y = YES, C = CONDITIONAL, N = NO)")
+    print("Rule: one rate class per timer. TIM1 = M1-M4, TIM4 = M5-M7, TIM2 = M8 (see tables above).")
+    failures = []
+    for name, (banks, bidir_ports) in boards.items():
+        print(f"\n{name}")
+        letters = ""
+        for config in CONFIGS:
+            result = verdict(name, config, banks, bidir_ports)
+            letters += result[0]
+            print(f"  {config[0]:<32} {result}")
+        if letters != EXPECTED_MATRIX[name]:
+            failures.append(f"{name}: matrix {letters} differs from documented {EXPECTED_MATRIX[name]}")
+    for failure in failures:
+        print(f"FAIL: {failure}")
+    require(not failures, "output/protocol matrix changed; update firmware/README.md and EXPECTED_MATRIX")
+    print("\nPASS: matrix matches the documented FIX-029 table in firmware/README.md.")
 
 
 def main():
@@ -219,10 +316,11 @@ def main():
     print("M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.")
     print("TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.")
     try:
-        c_target("Rotorflight")
-        ardupilot(args.ap_hwdef)
-        c_target("INAV")
-        betaflight(args.betaflight, args.betaflight_timers)
+        boards = {"Rotorflight": (c_target("Rotorflight"), set())}
+        boards["ArduPilot"] = ardupilot(args.ap_hwdef)
+        boards["INAV"] = (c_target("INAV"), set())
+        boards["Betaflight"] = (betaflight(args.betaflight, args.betaflight_timers), set())
+        protocol_matrix(boards)
     except (OSError, ValueError, KeyError, TypeError, IndexError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1

@@ -33,7 +33,7 @@
 #define USE_GYRO_EXTI
 #define GYRO_1_SPI_INSTANCE SPI2
 #define GYRO_1_CS_PIN PB12
-#define GYRO_1_EXTI_PIN PC4
+#define GYRO_1_EXTI_PIN PC4 // FIX-011: U7.4 INT1 (IMU_INT, U1.32) drives gyro sync.
 #define GYRO_1_ALIGN CW0_DEG_FLIP // VERIFY yaw and axis signs on the bottom-side U7.
 
 #define USE_SPI_DEVICE_4
@@ -49,6 +49,8 @@
 #define RX_NSS_PIN PE4
 #define RX_SPI_EXTI_PIN PE3
 #define RX_SPI_DEFAULT_PROTOCOL RX_SPI_FRSKY_X
+// FIX-011 RF_GDO2 PE15 (U11.3): not assigned. The Rotorflight 4.6.0 CC2500 drivers use only GDO0
+// (RX_SPI_EXTI_PIN) and never program IOCFG2, so no resource exists for GDO2. Leave PE15 an input.
 
 #define USE_I2C
 #define USE_I2C_DEVICE_1
@@ -60,12 +62,16 @@
 #define I2C2_SDA PB11
 #define I2C2_CLOCKSPEED 400
 #define USE_BARO
-#define USE_BARO_BMP388
+#define USE_BARO_BMP388 // D-14: a BMP390 (chip ID 0x60) needs patches/0001-bmp388-accept-bmp390-chip-id.patch on 4.6.0.
 #define BARO_I2C_INSTANCE I2CDEV_1
+// FIX-011 BARO_INT PE12 (U9.7): not assigned as BARO_EOC_PIN. The 4.6.0 BMP388 EXTI handler only reads
+// INT_STATUS with a blocking I2C read in interrupt context; the baro task still polls. No benefit, extra I2C1 traffic.
+// FIX-011 MAG_INT PE10 (U8.15): not assigned as MAG_INT_EXTI. 4.6.0 has no MMC5983MA driver; only the HMC5883L
+// driver reads MAG_INT_EXTI, and an external HMC5883L would not be wired to PE10.
 
 #define USE_VCP
 #define USE_USB_DETECT
-#define USB_DETECT_PIN PA9
+#define USB_DETECT_PIN PA9 // FIX-028: VBUS via R15 3.3k / R16 5.6k (x0.629; 5.0 V -> 3.15 V). PA9 is FT_u.
 #define USE_UART2
 #define UART2_TX_PIN PA2
 #define UART2_RX_PIN PA3

@@ -40,6 +40,7 @@ EXPECT = {
     "SD_D2": ("PC10", "SD_D2"), "SD_D3": ("PC11", "SD_D3"), "SD_DETECT": ("PD3", "SD_DETECT"),
     "VBAT": ("PC0", "VBAT_SENSE"), "CURR": ("PC1", "CUR_SENSE"), "BEEPER": ("PB0", "BUZZER"), "LED0": ("PA0", "STATUS"),
     "USB_DETECT": ("PA9", "USB_VBUS_SENSE"), "BARO_INT": ("PE12", "BARO_INT"), "MAG_INT": ("PE10", "MAG_INT"),
+    "RX_GDO2": ("PE15", "RF_GDO2"),
 }
 
 def main():
@@ -74,12 +75,18 @@ def main():
 #define USE_GYRO
 #define USE_GYRO_SPI_ICM42688P
 #define USE_BARO
-#define USE_BARO_BMP388                 // U9 is a BMP388 (chip ID 0x50); a BMP390 fitted on the same land (0x60) uses the same driver
+#define USE_BARO_BMP388                 // U9 BMP390 per D-14: chip ID 0x60 (Bosch BST-BMP390-DS002-07 rev 1.7, p. 30); the
+                                        // Betaflight 4.5.2 driver accepts 0x50 (BMP388) and 0x60 (BMP390). Qualify on hardware.
 #define USE_FLASH
 #define USE_FLASH_W25Q128FV             // W25Q128JV is ID-compatible
 #define USE_SDCARD
 #define USE_SDCARD_SDIO
 // Compass: MMC5983MA (I2C1, INT on {P['MAG_INT']}) - no Betaflight driver assumed; used by ArduPilot. USE_MAG left off.
+// FIX-011 interrupt lines (see README.md):
+//   {P['MAG_INT']} MAG_INT: not MAG_INT_EXTI - only the HMC5883L driver reads it, and an external HMC5883L is not wired here.
+//   {P['BARO_INT']} BARO_INT: not BARO_EOC_PIN - the BMP388 EXTI handler only reads INT_STATUS over I2C inside the ISR;
+//              the baro task still polls. No benefit; extra I2C1 traffic in interrupt context.
+//   {P['RX_GDO2']} RF_GDO2: not assigned - the CC2500 drivers use GDO0 only and never program IOCFG2.
 
 // ---- on-board CC2500 SPI receiver (FrSky D8/D16, SFHSS, Redpine) -------------------------
 #define USE_RX_SPI
@@ -136,7 +143,7 @@ def main():
 #define GYRO_1_EXTI_PIN     {P['GYRO_EXTI']}
 #define RX_SPI_CS_PIN       {P['RX_CS']}
 #define RX_SPI_EXTI_PIN     {P['RX_EXTI']}       // CC2500 GDO0
-#define USB_DETECT_PIN      {P['USB_DETECT']}         // VBUS via 15k/22k divider
+#define USB_DETECT_PIN      {P['USB_DETECT']}         // VBUS via R15 3.3k / R16 5.6k divider (x0.629; PA9 is FT_u)
 
 // ---- timers / DMA (H7 DMAMUX: one stream per motor) ----------------------------------------
 // M1-M4 on TIM1, M5-M7 on TIM4, M8 on TIM2 (independent tail PWM in Rotorflight)
@@ -168,12 +175,13 @@ def main():
 #define LED0_INVERTED                        // VERIFY: status LED is active-high (PA0 -> 1k -> LED -> GND)
 
 #define DEFAULT_VOLTAGE_METER_SOURCE  VOLTAGE_METER_ADC
-#define DEFAULT_VOLTAGE_METER_SCALE   51     // (41.2k + 10k) / 10k = 5.12 -> scale 51 (calibrate with a multimeter)
+#define DEFAULT_VOLTAGE_METER_SCALE   128    // ratio = scale / divider = 128 / 25 = 5.12 = (41.2k + 10k) / 10k exactly
+#define DEFAULT_VOLTAGE_METER_DIVIDER 25     // (vbat_scale / vbat_divider; both uint8). Calibrate with a multimeter.
 #define DEFAULT_CURRENT_METER_SOURCE  CURRENT_METER_ADC
 #define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 
 #define DEFAULT_DSHOT_BURST           DSHOT_DMAR_OFF  // only channel DMA (DMA1 S0-S7) is mapped; burst needs TIMUP DMA this target lacks
-#define ESC_SENSOR_UART               SERIAL_PORT_UART7
+#define ESC_SENSOR_UART               SERIAL_PORT_USART7  // BF 4.5.2 io/serial.h names UART7 SERIAL_PORT_USART7
 
 // I2C1 carries TMP117 and MMC5983MA (both 400 kHz max); Betaflight's default is 800 kHz. I2C2 is the external GPS/compass.
 #define I2C1_CLOCKSPEED               400
