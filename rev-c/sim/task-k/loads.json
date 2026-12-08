@@ -1,0 +1,84 @@
+{
+  "status": "Independent screening inputs. UNVERIFIED values are assumptions to measure on the owner's hardware.",
+  "sources": {
+    "pack": "GensTattu TA-75C-650-2S1P-XT30 product Specs, https://genstattu.com/tattu-650mah-2s1p-75c-7-4v-lipo-battery-pack-with-xt30-plug.html",
+    "xt30": "Amass XT30U 2023V2 p. 1 section IV, https://www.china-amass.com/public/upload/20240608/810c62b3f7ace2287989748538eb2a6b.pdf",
+    "wire": "PowerStream wire manufacturer AWG copper resistance table at 20 C, https://www.powerstream.com/Wire_Size.htm",
+    "esc": "Hobbywing Skywalker V2 manual p. 1, sections 02, 03 and programmed items 1, 5, 6, 8, https://www.hobbywing.com/en/uploads/file/20250930/64b726be7a56c9f415385f77683cdc46.pdf",
+    "rpm": "Hobbywing Platinum V3 manual p. 1, Output Port for RPM Signals, https://www.hobbywing.com/en/uploads/file/20221025/9a5dc7a676bdc2910f0ee2c35441d1c3.pdf",
+    "bec": "Castle CC BEC 010-0004-00 Technical Specs and airflow footnote, https://www.castlecreations.com/en/cc-bec-010-0004-00",
+    "servo": "KST A08 V6.0 technical specifications, https://kstdigital.com/products/a08-v6-0-coreless-metal-gear-hv-micro-servo-3-2kgf-cm-0-09sec-for-glider-dlg",
+    "servo_current_examples": "Hitec D131MW performance specs, https://hitecrcd.com/d131mw/ ; Hitec D89MW performance specs, https://hitecrcd.com/d89mw-32-bit-wide-voltage-metal-gear-servo/",
+    "jst": "JST SH catalog p. 1 Specifications, https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf",
+    "header": "Samtec TSW/HTSW catalog p. 1, Current Rating (per pin), https://suddendocs.samtec.com/catalog_english/tsw_th.pdf",
+    "servo_cap": "Samsung CL31A226KAHNNN# characteristics, https://product.samsungsem.com/mlcc/CL31A226KAHNNN.do",
+    "tvs": "Littelfuse SMF datasheet pp. 1–2, https://www.littelfuse.com/assetdocs/tvs-diodes-smf-datasheet?assetguid=7eb8a5b6-bdd0-4561-8f19-0c3cc6f9b2af",
+    "copper": "Senior copper_fab.json tracks/vias only for positive paths. No GND extraction. design.json current fab branch."
+  },
+  "pack": {"capacity_Ah": 0.65, "rated_C": 75, "nominal_V": 7.4, "connector": "XT30", "pack_wire_AWG": 16, "pack_wire_oneway_m": 0.045, "source": "pack", "full_2s_V": 8.4, "screen_open_circuit_V": [8.4, 7.4, 7.0], "Rint_ohm": [0.025, 0.04, 0.08, 0.105], "Rint_source": "UNVERIFIED screening values, no pack DCIR in spec. Include charge state, temperature and aging in measurement."},
+  "wire": {
+    "copper_ohm_per_m_20C": {"14": 0.008286, "16": 0.01317, "26": 0.1339, "28": 0.2129, "30": 0.3386},
+    "R_source": "wire, rounded table converted from ohm/1000 ft, one-way; stranded/tinned harness must be measured",
+    "signal_or_servo_oneway_m": [0.10, 0.15], "main_harness_oneway_m": 0.12,
+    "length_source": "Task K length range; 0.12 m model choice",
+    "twowire_loop_uH_per_m": [0.4, 1.0], "L_source": "UNVERIFIED geometry-dependent paired-wire screening range; estimate from mu0/pi acosh(D/d) plus internal inductance; double only resistance, this L already applies to loop",
+    "XT30_pair_ohm": 0.002, "XT30U_catalog_contact_limit_ohm": 0.0015, "XT30U_catalog_16AWG_30K_A": 15, "XT30U_catalog_16AWG_85K_A": 20,
+    "XT30_source": "xt30; UNVERIFIED 2 mΩ pair assumption for owner's installed XT30; catalog maximum per contact yields 3 mΩ for two in series if genuine XT30U",
+    "JST_SH_initial_max_ohm": 0.02, "JST_SH_environmental_max_ohm": 0.04, "JST_SH_AWG28_contact_A": 1.0, "JST_SH_source": "jst; 30 AWG is accepted mechanically; ampacity at 30 AWG unresolved",
+    "servo_header_design_screen_A": 3.0, "servo_header_assumed_contact_ohm": 0.01, "servo_header_source": "3 A per Task K; UNVERIFIED for installed mate. Samtec TSW gives 4.3–6.3 A depending on tested mate, two powered positions."
+  },
+  "main": {
+    "reference_ESC": "Hobbywing Skywalker 20A V2, 2–3S, 20 A continuous and 40 A published peak; example electrical envelope only", "reference_source": "esc sec. 03",
+    "hover_A": 7.0, "punch_A": 20.0, "peak_A": 30.0, "punch_duration_ms": 100, "punch_rise_ms": 2.0, "spool_start_to_hover_ms": 200, "source": "UNVERIFIED pack-side screening loads; 200 ms loosely anchored to Skywalker Normal 0–100% response setting; motor, gearing and pitch determine actual trace",
+    "input_cap_uF": 220, "input_cap_ESR_ohm": 0.018, "cap_source": "UNVERIFIED board capacitance and ESR at 24 kHz; sweep and measure",
+    "pwm_Hz": 24000, "pwm_duty": 0.5, "pwm_on_A": 40.0, "pwm_source": "UNVERIFIED bridge pulse surrogate, duty times on-current equals 20 A average; phase current and pack ripple differ",
+    "chop_regen_A": -5.0, "chop_ms": 1.0, "chop_no_regen_A": 0.0, "chop_source": "UNVERIFIED sensitivity; Hobbywing documents brake modes and default-enabled DEO. Pack-directed regen and its magnitude are unverified. Use both coast and regen cases."
+  },
+  "tail": {
+    "hover_A": 1.0, "punch_A": 2.5, "peak_A": 5.0, "step_ms": 1.0, "peak_duration_ms": 20, "command_Hz": 250, "normal_reversal_Hz": 0, "reversal_if_bidirectional": "Use signed current profile and measured timing if the owner actually enables reversal",
+    "input_cap_uF": 100, "input_cap_ESR_ohm": 0.035, "pwm_Hz": 24000, "pwm_duty": 0.5, "pwm_on_A": 5.0,
+    "source": "UNVERIFIED screening values. Fixed-pitch motor tail varies speed in one direction in the baseline; a 1-to-5 A / 1 ms step is 4 A/ms. Actual ESC, motor and command rate unresolved."
+  },
+  "bec": {
+    "reference": "Castle CC BEC 010-0004-00, 5.1 V factory output; 5–25.2 V input; 7 A continuous below 12 V and 10 A peak, ratings at 25 C with 5 mph airflow", "reference_source": "bec",
+    "set_V": 6.0, "current_limit_A": 7.0, "output_cap_uF": 100, "output_cap_ESR_ohm": 0.025, "conversion_eta": 0.85, "sink_A": 0.0,
+    "source": "UNVERIFIED actual BEC. 6 V is a scenario setpoint. 7 A is a modeled source ceiling, distinct from the reference BEC's specified continuous capability. Output cap/ESR/efficiency/dropout need measurement. Zero sink is the owner's condition."
+  },
+  "servo": {
+    "count": 3, "command_Hz": 333, "center_us": 1520, "operating_supply_V": [3.8, 8.4], "reference": "KST A08 V6.0 digital HV micro, 333 Hz; operating voltage range is used as a first screen only", "reference_source": "servo; Task K",
+    "idle_A_each": 0.05, "moving_A_each": 0.65, "stall_A_each": 2.0, "brake_source_A_each": 0.25, "brake_duration_us": 250,
+    "published_comparators_A_idle_noload_stall": {"Hitec D131MW at 7.4 V": [0.03, 0.11, 0.90], "Hitec D89MW separate performance example": [0.03, 0.30, 2.90]},
+    "input_VIH_V": 2.0, "input_VIL_V": 0.8, "input_R_ohm": 47000, "input_C_pF": 30,
+    "source": "UNVERIFIED placeholder load, brake current, signal levels and impedance. No such electrical limits in the reference listing. 8.4 V is a published operating ceiling, not a published stress rating."
+  },
+  "board_servo": {
+    "nominal_cap_uF_each": 22, "cap_rating_V": 25, "cap_tolerance_pct": 10, "source": "servo_cap / design.json C15/C16",
+    "effective_pair_uF_screen": [15, 22, 44], "pair_ESR_ohm": 0.004, "cap_model_source": "UNVERIFIED sensitivity values including nominal zero-bias case; no fitted C(V,T,f,age) or ESL",
+    "D6_VRWM_V": 9, "D6_breakdown_V": [10.0, 11.1], "D6_breakdown_test_A": 0.001, "D6_clamp_V": 15.4, "D6_clamp_test_A": 13, "D6_source": "tvs p. 2, 10/1000 us clamp rating"
+  },
+  "signal": {
+    "esc_VIH_V": 2.0, "esc_VIL_V": 0.8, "esc_input_R_ohm": 47000, "logic_low_V": 0.0, "logic_high_V": 3.3,
+    "remote_driver_plus_wire_ohm": 30, "negative_clamp_proxy_V": 0.3, "adc_Vref_V": 3.3,
+    "current_zero_V": 0.0, "current_V_per_A": 0.1, "current_source_max_V": 3.3, "current_source_R_ohm": 30,
+    "source": "UNVERIFIED ESC logic levels/impedance and example analog sensor transfer; Vref is nominal board VDDA; negative clamp knee proxy only. Firmware's documented example scale is 400 mV/A."
+  },
+  "rpm": {
+    "motor_poles": 2, "mechanical_RPM": [10000, 30000, 50000], "pulses_per_electrical_rev": 1, "duty": 0.17, "high_V": 3.3, "low_V": 0.0,
+    "source": "rpm example waveform: 3.3 V and 17%, electrical RPM; one pulse per electrical rev interpreted from frequency encoding. Speeds UNVERIFIED screening values. Owner's separate sensor topology unresolved."
+  },
+  "network": {
+    "FC_input_W": 3.5, "receiver_5V_A": 0.10, "shared_pack_lead_R_ohm": 0.005, "shared_pack_loop_uH": 0.15,
+    "main_positive_R_ohm": 0.006, "J2_positive_harness_R_ohm": 0.0455, "J3_positive_harness_R_ohm": 0.012,
+    "ground_R_ohm": {
+      "main": {"own": 0.006, "lead": 0.0255, "contact": 0.02, "board": 0.005},
+      "tail": {"own": 0.015, "lead": 0.0161, "contact": 0.01, "board": 0.005},
+      "bec": {"own": 0.015, "lead": 0.0161, "contact": 0.0, "board": 0.003},
+      "rx": {"own": 0.040, "lead": 0.0255, "contact": 0.02, "board": 0.005},
+      "J3": {"own": 0.0, "lead": 0.012, "contact": 0.0, "board": 0.003},
+      "rpm": {"own": 0.0, "lead": 0.0255, "contact": 0.0, "board": 0.005}
+    },
+    "raw_copper_R_ohm": {"J2_to_J3": 0.020517863, "J3_to_Q1": 0.019691478, "Q1_to_U10": 0.005086183},
+    "Q1_screen_R_ohm": 0.05,
+    "source": "UNVERIFIED harness, 3–5 mΩ FC ground branches, and FC/RX power. Positive copper from senior copper_fab.json; J2→J3→Q1 is an assumed track-only topology, no credit for VBAT_IN pour. Q1 50 mΩ is AOS 25 C max at VGS=-4.5 V, not a cold/hot or low-voltage guarantee."
+  }
+}

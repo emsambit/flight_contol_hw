@@ -1,0 +1,83 @@
+* AP63203 behavioural model (peak-current-mode synchronous buck, fixed 3.3 V)
+* Built for FC-01 power-path simulation in KiCad's ngspice (needs XSPICE digital.cm).
+* NOT a vendor model. Parameters from Diodes DS41326 Rev 3-2 (Nov 2024), Electrical Characteristics:
+*   fSW 1.1 MHz typ, RDS(on) HS 125 mOhm / LS 68 mOhm, HS peak limit 2.8 A typ (2.5 min, 3.1 max),
+*   VIN UVLO rising 3.50 V typ (3.30..3.70), hysteresis 440 mV, tSS 4 ms, tON(min) 80 ns,
+*   VOUT 3.30 V typ (3.27..3.33 in CCM), internal 0.8 V reference, internal compensation and slope comp.
+* Modelling assumptions (not in the datasheet - change here):
+*   - compensation (gm, Rc, Cc, Cp), current-sense gain RI and slope ramp are chosen for a ~50 kHz crossover;
+*   - minimum off-time 100 ns (max duty ~89 %); no frequency spread spectrum; forced CCM (PFM light-load mode
+*     is not modelled, so results below ~0.2 A load are not representative); no dead time; ideal gate drive (BST unused).
+*
+* Pins: VIN EN SW GND VOUT(FB sense of fixed output) BST
+.subckt AP63203 VIN EN SW GND VOUT BST
++ params: fsw=1.1Meg ron_hs=0.125 ron_ls=0.068 ilim=2.8 uvlo_r=3.5 uvlo_hys=0.44 tss=4m
++ ri=0.4 sramp=0.5 gm=200u rc=104k cc=510p cp=3p toffmin=100n tonmin=80n
+
+.param tper={1/fsw}
+
+* ---- UVLO (with hysteresis) and EN (EN logic high 1.18 V) ----
+Vone one GND DC 1
+* comparator with hysteresis: threshold = rising (uvlo_r) while off, rising - hysteresis while on (1 us filter)
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_r}-{uvlo_hys}*V(uvf)))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_en en_ok GND V = 0.5*(1+tanh((V(EN,GND)-1.18)/0.01))
+B_ok ok GND V = 0.5*(1+tanh((V(uvf,GND)-0.5)/0.05))*V(en_ok)
+
+* ---- soft-start: reference ramps 0 -> 0.8 V in tss, reset (smoothly) when disabled ----
+C_ss ss GND 1n
+B_ssch GND ss I = V(ok)*0.5*(1-tanh((V(ss)-0.8)/0.002))*1n*0.8/{tss} - (1-V(ok))*V(ss)/10k
+B_nok nok GND V = 1-V(ok)
+B_ref vref GND V = min(V(ss),0.8)
+
+* ---- error amplifier (transconductance) with type-II network, soft-clamped ----
+B_fb vfb GND V = V(VOUT,GND)*0.8/3.3
+G_ea GND comp vref vfb {gm}
+R_c comp cz {rc}
+C_c cz GND {cc}
+C_p comp GND {cp}
+* clamps: comp limited to about -0.05..2.0 V; discharged while disabled
+D_hi comp chi DCLMP
+V_chi chi GND DC 1.45
+D_lo clo comp DCLMP
+V_clo clo GND DC 0.5
+B_crst comp GND I = V(nok)*V(comp)/10k
+B_czrst cz GND I = V(nok)*V(cz)/10k
+.model DCLMP D(Is=1e-14 N=1 Rs=100)
+
+* ---- clock, slope ramp, minimum on-time blanking, minimum off-time ----
+V_clk clk GND PULSE(0 1 0 1n 1n {tonmin} {tper})
+V_ramp ramp GND PULSE(0 {sramp} 0 {tper-2n} 1n 0 {tper})
+V_mx mxd GND PULSE(0 1 {tper-toffmin} 1n 1n {toffmin-8n} {tper})
+
+* ---- current sense in the high-side path, PWM and current-limit comparators ----
+V_sns VIN hsin DC 0
+B_pwm trip GND V = 0.5*(1+tanh(({ri}*I(V_sns)+V(ramp)-V(comp))/0.004))
+B_lim lim GND V = 0.5*(1+tanh((I(V_sns)-{ilim})/0.01))
+B_rst rsta GND V = max(max(V(trip),V(lim))*(1-V(clk)), max(V(mxd),V(nok)))
+
+* ---- digital PWM latch: set on clock edge, async reset ----
+.model ADCB adc_bridge(in_low=0.4 in_high=0.6)
+.model DACB dac_bridge(out_low=0 out_high=1 t_rise=2n t_fall=2n)
+.model DFF d_dff(clk_delay=2n set_delay=2n reset_delay=2n rise_delay=1n fall_delay=1n)
+A_adc [clk rsta one] [dclk drst done] ADCB
+A_ff done dclk dzero drst dq dqn DFF
+A_zero [GND] [dzero] ADCB
+A_dac [dq] [q] DACB
+
+* ---- power switches: smooth conductances (q from the DAC has 2 ns edges); the 6th power gives a
+* few-ns effective dead time around each transition, during which the body diodes conduct ----
+B_hs hsg GND V = pow(min(max(V(q),0),1),6)*V(ok)
+B_ls lsg GND V = pow(min(max(1-V(q),0),1),6)*V(ok)
+B_shs hsin SW I = V(hsin,SW)*(V(hsg)/{ron_hs} + 1e-7)
+B_sls SW GND I = V(SW,GND)*(V(lsg)/{ron_ls} + 1e-7)
+D_bhs SW hsin DBODY
+D_bls GND SW DBODY
+.model DBODY D(Is=1e-9 N=1.5 Rs=0.05 Cjo=200p)
+C_sw SW GND 300p
+
+* quiescent / BST pin placeholder
+R_q VIN GND 220k
+R_bst BST SW 10Meg
+.ends AP63203

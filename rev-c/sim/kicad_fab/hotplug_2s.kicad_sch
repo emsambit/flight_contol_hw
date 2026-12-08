@@ -1,0 +1,1566 @@
+(kicad_sch (version 20250114) (generator "fc01c_sim_gen") (generator_version "10.0") (uuid 18916362-b0a4-9e1f-4dcd-ffc39bc06de0) (paper "A1")
+(title_block (title "FC-01 Rev C power-path simulation: hotplug_2s") (rev "C") (date "2026-12-05"))
+(lib_symbols
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:L"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L"
+			(at -1.27 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "L"
+			(at 1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Inductor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "inductor choke coil reactor magnetic"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Choke_* *Coil* Inductor_* L_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "L_0_1"
+			(arc
+				(start 0 2.54)
+				(mid 0.6323 1.905)
+				(end 0 1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 1.27)
+				(mid 0.6323 0.635)
+				(end 0 0)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 0)
+				(mid 0.6323 -0.635)
+				(end 0 -1.27)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 0 -1.27)
+				(mid 0.6323 -1.905)
+				(end 0 -2.54)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "L_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Simulation_SPICE:VPWL"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.0254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "V"
+			(at 2.54 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "VPWL"
+			(at 2.54 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Independent_Sources_for"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Voltage source, piece-wise linear"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=+ 2=-"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "V"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sim.Params" "pwl=\"0 -1 50n -1 51n 0 97n 1 171n -1 200n -1\""
+			(at 2.54 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sim.Type" "PWL"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "simulation"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "VPWL_0_0"
+			(polyline
+				(pts
+					(xy -1.778 -1.016) (xy -0.762 1.016) (xy -0.254 0) (xy 0.762 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(text "+"
+				(at 0 1.905 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+		)
+		(symbol "VPWL_0_1"
+			(circle
+				(center 0 0)
+				(radius 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "VPWL_1_1"
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Simulation_SPICE:BSOURCE"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "B"
+			(at 2.54 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BSOURCE"
+			(at 2.54 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#sec_Non_linear_Dependent_Sources"
+			(at 0 -16.51 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Arbitrary behavioral voltage or current source for simulation only"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "SPICE"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Params" "type=\"B\" model=\"v=1\""
+			(at 2.54 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "ki_keywords" "simulation dependent"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "BSOURCE_0_1"
+			(polyline
+				(pts
+					(xy 0 2.54) (xy -2.54 0) (xy 0 -2.54) (xy 2.54 0) (xy 0 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -1.016) (xy 0 -2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 -1.524) (xy 0 -2.032) (xy -0.254 -1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "BSOURCE_1_1"
+			(polyline
+				(pts
+					(xy -0.508 1.524) (xy 0.508 1.524)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.016) (xy 0 2.032)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at 0 5.08 270)
+				(length 2.54)
+				(name "N+"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -5.08 90)
+				(length 2.54)
+				(name "N-"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Simulation_SPICE:D"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://ngspice.sourceforge.io/docs/ngspice-html-manual/manual.xhtml#cha_DIODEs"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode for simulation or PCB"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Params" "rs=50m cjo=10p"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "simulation"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:GND"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#PWR"
+			(at 0 -6.35 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "global power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "GND_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "GND_1_1"
+			(pin power_in line
+				(at 0 0 270)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "FC01CSim:TPS63061_AVG" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 5.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "TPS63061_AVG" (at 0 -5.31 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "TPS63061_AVG_0_1" (rectangle (start -7.62 3.81) (end 7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS63061_AVG_1_1" (pin power_in line (at -10.16 1.27 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin input line (at -10.16 -1.27 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin power_out line (at 10.16 1.27 180) (length 2.54) (name "VOUT" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 10.16 -1.27 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))))
+(symbol "FC01CSim:AP63203_SIM" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 6.58 0) (effects (font (size 1.27 1.27)))) (property "Value" "AP63203_SIM" (at 0 -6.58 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "AP63203_SIM_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "AP63203_SIM_1_1" (pin power_in line (at -10.16 2.54 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin input line (at -10.16 0.00 0) (length 2.54) (name "EN" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin power_in line (at -10.16 -2.54 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin output line (at 10.16 2.54 180) (length 2.54) (name "SW" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin input line (at 10.16 0.00 180) (length 2.54) (name "FB" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "BST" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))))
+(symbol "FC01CSim:AO3401A" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 5.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 0 -5.31 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "AO3401A_0_1" (rectangle (start -7.62 3.81) (end 7.62 -3.81) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "AO3401A_1_1" (pin input line (at -10.16 1.27 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 1.27 180) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -1.27 180) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))))
+(symbol "FC01CSim:SMF9V0CA" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 4.04 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMF9V0CA" (at 0 -4.04 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "SMF9V0CA_0_1" (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "SMF9V0CA_1_1" (pin passive line (at -10.16 0.00 0) (length 2.54) (name "A1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 0.00 180) (length 2.54) (name "A2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))))
+)
+(symbol (lib_id "Simulation_SPICE:VPWL") (at 30.48 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 1bfa56c0-6996-9563-ff17-cac115990ac0) (property "Reference" "V1" (at 36.48 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "PWL" (at 36.48 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "battery open-circuit 8.4 V" (at 20.48 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "V" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Type" "PWL" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "pwl=\"0 0 1e-05 0 1.005e-05 8.4\"" (at 30.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 42aaf4fb-f42a-23ee-39eb-91ec88926c03)) (pin "2" (uuid 903b3e6d-0f06-e169-3beb-57a30335f4d8)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "V1") (unit 1)))))
+(wire (pts (xy 30.48 45.72) (xy 30.48 43.18)) (stroke (width 0) (type default)) (uuid bf6e74a5-3dc7-892f-22ee-030f55bc7d4a))
+(global_label "BATT_OC" (shape passive) (at 30.48 43.18 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 2bc4dc0f-9355-3064-e2a8-442fcaf1ee15))
+(wire (pts (xy 30.48 55.88) (xy 30.48 58.42)) (stroke (width 0) (type default)) (uuid 0f6c9abe-a557-2609-7b33-028e3eedbbd8))
+(symbol (lib_id "power:GND") (at 30.48 58.42 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 5ffe8d1d-213c-94fd-f861-5d8056e7f8ef) (property "Reference" "#PWR001" (at 30.48 64.42 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 30.48 62.22 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 00034e63-c6d1-5f35-f26e-dff817184d57)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR001") (unit 1)))))
+(symbol (lib_id "Device:R") (at 81.28 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 3669acf9-04ef-a918-eb36-feaafbac9a7c) (property "Reference" "R101" (at 87.28 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.03" (at 87.28 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "battery internal resistance" (at 71.28 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid b7ec201d-a17d-f5da-1c97-7bf3c6d9bae9)) (pin "2" (uuid 3fc9718f-f310-67a8-abeb-8f1e4e00ca68)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R101") (unit 1)))))
+(wire (pts (xy 81.28 46.99) (xy 81.28 44.45)) (stroke (width 0) (type default)) (uuid bb0b3cd5-0a83-5667-7f22-be44a5e6c51c))
+(global_label "BATT_OC" (shape passive) (at 81.28 44.45 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid a5d667cb-776e-85ec-7150-f0e8fa765a58))
+(wire (pts (xy 81.28 54.61) (xy 81.28 57.15)) (stroke (width 0) (type default)) (uuid e3516a85-32cc-d7b3-496a-eabfae7e1ecf))
+(global_label "BATT" (shape passive) (at 81.28 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 83f45a32-c336-bf4a-4620-a10871a55bc9))
+(symbol (lib_id "Device:L") (at 132.08 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid e2b70dc4-0be2-02aa-8342-c78b619b8dd4) (property "Reference" "L101" (at 138.08 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.3u" (at 138.08 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "battery lead inductance" (at 122.08 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 2980075a-5c81-38f7-3e28-44938ed75462)) (pin "2" (uuid 72e07b86-8996-673d-0925-b0c3aa98921f)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "L101") (unit 1)))))
+(wire (pts (xy 132.08 46.99) (xy 132.08 44.45)) (stroke (width 0) (type default)) (uuid f24a418f-29e2-5e2b-6933-40d1b71ba435))
+(global_label "BATT" (shape passive) (at 132.08 44.45 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid d7048cf5-2a3f-618f-5aae-1af4d233c9ea))
+(wire (pts (xy 132.08 54.61) (xy 132.08 57.15)) (stroke (width 0) (type default)) (uuid 77487c47-53bd-5940-eaf5-ac60198ef9fd))
+(global_label "LEAD" (shape passive) (at 132.08 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 05eb9e3c-660f-1097-f050-eceb8e0cc280))
+(symbol (lib_id "Device:R") (at 182.88 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 81165cae-2000-42f3-ccf8-9cded08fcfb0) (property "Reference" "R102" (at 188.88 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.025" (at 188.88 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "leads + connector" (at 172.88 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid a7ede71b-5dd1-30c1-462b-36445301dbca)) (pin "2" (uuid 66b134da-4aa0-a1ee-d47b-b7c1fea22eb7)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R102") (unit 1)))))
+(wire (pts (xy 182.88 46.99) (xy 182.88 44.45)) (stroke (width 0) (type default)) (uuid fc7f93f2-9edd-ba40-28a7-59067a812c2b))
+(global_label "LEAD" (shape passive) (at 182.88 44.45 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 651596fc-da52-78de-ebbb-6e835c43c67d))
+(wire (pts (xy 182.88 54.61) (xy 182.88 57.15)) (stroke (width 0) (type default)) (uuid b1ea0228-44a0-86ee-576b-0db421f5036c))
+(global_label "J3" (shape passive) (at 182.88 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid eb79e06a-ab34-392f-f14b-74384749b7ec))
+(symbol (lib_id "Device:R") (at 233.68 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid f131e5d8-21cd-50f5-a808-94c1725ecfae) (property "Reference" "R103" (at 239.68 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.0196915" (at 239.68 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "VBAT_IN copper J3 -> junction (shared)" (at 223.68 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 6d3f73e3-18e6-da9f-e01b-74e62bfd7014)) (pin "2" (uuid 49c41d2e-8d4c-80e9-09ed-25d5870d9c4f)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R103") (unit 1)))))
+(wire (pts (xy 233.68 46.99) (xy 233.68 44.45)) (stroke (width 0) (type default)) (uuid 05685842-edcd-0d12-4f3b-fea92b267336))
+(global_label "J3" (shape passive) (at 233.68 44.45 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 0d7e9957-6eb1-8848-57c1-661518c2ccfe))
+(wire (pts (xy 233.68 54.61) (xy 233.68 57.15)) (stroke (width 0) (type default)) (uuid 6cfeddf6-c0bb-2c53-63c4-f5dcf407db81))
+(global_label "VIN_JCT" (shape passive) (at 233.68 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 5704a28d-0da9-4291-e65a-7491735bf12e))
+(symbol (lib_id "Device:R") (at 284.48 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 73951c9b-521e-15b8-6d18-771edac28ef3) (property "Reference" "R104" (at 290.48 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0" (at 290.48 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "VBAT_IN copper -> Q1 drain" (at 274.48 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid fc87a751-46ff-568f-0392-6f20d685407d)) (pin "2" (uuid 35ee9652-bf05-e4f8-3497-6d62f71c52d2)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R104") (unit 1)))))
+(wire (pts (xy 284.48 46.99) (xy 284.48 44.45)) (stroke (width 0) (type default)) (uuid d1236bbe-8c6a-3b34-f56e-7a22079fe506))
+(global_label "VIN_JCT" (shape passive) (at 284.48 44.45 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 19a9cf47-6428-041e-e0b4-1b72502ad7be))
+(wire (pts (xy 284.48 54.61) (xy 284.48 57.15)) (stroke (width 0) (type default)) (uuid f0809489-11a3-585b-f116-0437d35d99ed))
+(global_label "Q1_D" (shape passive) (at 284.48 57.15 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 27598f9a-8911-c974-f2af-a13ee74601f3))
+(symbol (lib_id "FC01CSim:AO3401A") (at 335.28 50.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid bb844c83-d313-f5c7-0546-e9df749f0836) (property "Reference" "Q1" (at 341.28 44.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "AO3401A" (at 341.28 47.3 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "reverse-polarity P-FET" (at 325.28 60.8 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SUBCKT" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Library" "../models/fc01c_power.lib" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Name" "AO3401A" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=D 2=G 3=S" (at 335.28 50.8 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "2" (uuid 9664b8da-a0be-fe67-b90a-d7701a8455f1)) (pin "1" (uuid b573613d-8641-2306-285a-3625c2f834e5)) (pin "3" (uuid e462c89c-10e6-9c23-a87a-0bc498050d19)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "Q1") (unit 1)))))
+(wire (pts (xy 345.44 49.53) (xy 347.98 49.53)) (stroke (width 0) (type default)) (uuid 585f2ad7-2984-3cab-6093-2f8fe5009177))
+(global_label "Q1_D" (shape passive) (at 347.98 49.53 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid bbccbd2c-a305-6979-4186-6a31cdbff61e))
+(wire (pts (xy 325.12 49.53) (xy 322.58 49.53)) (stroke (width 0) (type default)) (uuid 0b71a775-ab5d-319d-fef7-7587a1026f80))
+(global_label "PFET_G" (shape passive) (at 322.58 49.53 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid df0b0b70-f71a-eb53-d3a0-336f85bcc227))
+(wire (pts (xy 345.44 52.07) (xy 347.98 52.07)) (stroke (width 0) (type default)) (uuid 8f7b0102-8f27-60f3-82e1-1c7da3f144a3))
+(global_label "VBAT" (shape passive) (at 347.98 52.07 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid bf0038cc-bf4e-0513-9dc1-5368c18f958e))
+(symbol (lib_id "Device:R") (at 30.48 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 6c376446-05a3-b8b3-6197-222980757166) (property "Reference" "R1" (at 36.48 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "10k" (at 36.48 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "gate pull-down" (at 20.48 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid cfad93ee-345b-ee08-7e74-971ae1f9ed3a)) (pin "2" (uuid 47a1b462-3491-760e-cc5b-6e6334a6b030)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R1") (unit 1)))))
+(wire (pts (xy 30.48 92.71) (xy 30.48 90.17)) (stroke (width 0) (type default)) (uuid f62f3433-5206-da0e-2a8c-b8c226ab800b))
+(global_label "PFET_G" (shape passive) (at 30.48 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 446f37dc-e21a-9206-dfe2-0db774e6a533))
+(wire (pts (xy 30.48 100.33) (xy 30.48 102.87)) (stroke (width 0) (type default)) (uuid 7294ac36-e7a8-01b2-4de9-caa8c55e8879))
+(symbol (lib_id "power:GND") (at 30.48 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 5e0096fa-2dce-0186-dcf4-45e5232a34ac) (property "Reference" "#PWR002" (at 30.48 108.87 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 30.48 106.67 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid edd733fb-953c-0be2-9590-9c0ec0d08a47)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR002") (unit 1)))))
+(symbol (lib_id "Simulation_SPICE:D") (at 81.28 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid b25aae65-b637-1747-879b-883c14aae576) (property "Reference" "D7" (at 87.28 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "BZT52C10" (at 87.28 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "gate-source Zener" (at 71.28 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "D" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=K 2=A" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "is=1e-14 n=1 rs=15 bv=10 ibv=5m cjo=60p" (at 81.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 673d5c08-0fad-db6a-2a40-631db7479335)) (pin "2" (uuid 8bdaa288-569b-ec0c-be29-6687a3f9f55f)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "D7") (unit 1)))))
+(wire (pts (xy 77.47 96.52) (xy 74.93 96.52)) (stroke (width 0) (type default)) (uuid ab6aaef6-4cfb-c7fe-f629-e9af040287c1))
+(global_label "VBAT" (shape passive) (at 74.93 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid 81d73694-f2d3-0ec3-b98b-47959a4df151))
+(wire (pts (xy 85.09 96.52) (xy 87.63 96.52)) (stroke (width 0) (type default)) (uuid d3942e8b-9ead-ee8e-4f60-c66a0ce65196))
+(global_label "PFET_G" (shape passive) (at 87.63 96.52 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 16b504de-e61f-cfc7-64e0-79e289dca04b))
+(symbol (lib_id "Device:R") (at 132.08 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 50a5ab59-4c6e-5284-8cdb-08e5f4676859) (property "Reference" "R105" (at 138.08 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.00508618" (at 138.08 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "VBAT copper Q1 -> U10" (at 122.08 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 70f8c0d1-1a1b-fd2c-01de-b40a71a069af)) (pin "2" (uuid 2b45dc18-5c48-c9b0-dbaa-c57ed0841d0f)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R105") (unit 1)))))
+(wire (pts (xy 132.08 92.71) (xy 132.08 90.17)) (stroke (width 0) (type default)) (uuid 5acb1a39-7047-10ca-0cf4-944a61ea74b0))
+(global_label "VBAT" (shape passive) (at 132.08 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 5bd9f37d-aeb4-a275-5993-2b0277ec909e))
+(wire (pts (xy 132.08 100.33) (xy 132.08 102.87)) (stroke (width 0) (type default)) (uuid ffc7ecd9-7502-3536-7103-099cca687d7d))
+(global_label "VBAT_U10" (shape passive) (at 132.08 102.87 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid aeedd80c-6773-d920-eca7-9984bc273219))
+(symbol (lib_id "FC01CSim:SMF9V0CA") (at 182.88 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 2e6de0c7-1850-74da-3ad6-1a32a03dc3e2) (property "Reference" "D1" (at 188.88 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "SMF9.0CA" (at 188.88 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "TVS" (at 172.88 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SUBCKT" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Library" "../models/fc01c_power.lib" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Name" "SMF9V0CA" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=A1 2=A2" (at 182.88 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid e4ecbc31-3f51-8ad4-8b86-8f07e98e0324)) (pin "2" (uuid 84116d4e-a624-6652-8a4a-622dad5f8a8f)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "D1") (unit 1)))))
+(wire (pts (xy 172.72 96.52) (xy 170.18 96.52)) (stroke (width 0) (type default)) (uuid 44093eb6-8689-b946-abb2-3bdc2595a6ec))
+(global_label "VBAT_U10" (shape passive) (at 170.18 96.52 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid a9e73552-b781-50a5-0a2f-bc279e9bc1e2))
+(wire (pts (xy 193.04 96.52) (xy 195.58 96.52)) (stroke (width 0) (type default)) (uuid 6e44f5f1-4fe7-c791-35fc-68462da3d8bd))
+(symbol (lib_id "power:GND") (at 195.58 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid bd6f5f75-54d4-1513-1a13-aedb3b122883) (property "Reference" "#PWR003" (at 195.58 102.52 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 195.58 100.32 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 43a178f4-fcad-74c2-2d22-e027628c4ddf)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR003") (unit 1)))))
+(symbol (lib_id "Device:C") (at 233.68 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 8eb3be92-5c4d-5dde-086c-2c8bce014ad7) (property "Reference" "C1" (at 239.68 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "11u" (at 239.68 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "snubber 22 uF 16 V 1206 (derated)" (at 223.68 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 5af98502-28c0-190a-f5f5-a7f63910593c)) (pin "2" (uuid 2365f3d1-1edf-48fa-d8cd-0a2590ab885e)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C1") (unit 1)))))
+(wire (pts (xy 233.68 92.71) (xy 233.68 90.17)) (stroke (width 0) (type default)) (uuid 48206841-aa13-da7f-e50e-cbdb69ead13e))
+(global_label "VBAT_U10" (shape passive) (at 233.68 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 0ccaa190-b0c4-4d75-9ec3-3d6e2739f43c))
+(wire (pts (xy 233.68 100.33) (xy 233.68 102.87)) (stroke (width 0) (type default)) (uuid 52e41717-95bd-3937-345c-c18597f734da))
+(global_label "SNUB" (shape passive) (at 233.68 102.87 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 7f88b192-fbbc-da7e-dae6-cf422eb2c679))
+(symbol (lib_id "Device:R") (at 284.48 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid c6e25ac1-6e52-3ea6-50bc-0b0308fe42ba) (property "Reference" "R2" (at 290.48 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.47" (at 290.48 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "snubber R" (at 274.48 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 852f38ad-d936-eb58-c4a4-3193af779e4e)) (pin "2" (uuid 8de83d84-46ba-a383-4e23-e129302b1b72)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R2") (unit 1)))))
+(wire (pts (xy 284.48 92.71) (xy 284.48 90.17)) (stroke (width 0) (type default)) (uuid a850fdf3-c506-aa0c-a264-628811edb42c))
+(global_label "SNUB" (shape passive) (at 284.48 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 923e8ded-70a6-e4d3-e624-15afc4b5f12b))
+(wire (pts (xy 284.48 100.33) (xy 284.48 102.87)) (stroke (width 0) (type default)) (uuid 086c6cb7-66a0-5283-a9af-f36952253386))
+(symbol (lib_id "power:GND") (at 284.48 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 31c73a97-a14c-6fad-ce6a-0f000330e6e2) (property "Reference" "#PWR004" (at 284.48 108.87 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 284.48 106.67 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid d79006c8-f2db-4dab-bf79-f1ec01ec063e)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR004") (unit 1)))))
+(symbol (lib_id "Device:C") (at 335.28 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid ee7844a7-d705-2766-4105-8622f074475e) (property "Reference" "C4" (at 341.28 90.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "12u" (at 341.28 93.02 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 96.52 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "C4 + C5 10 uF 25 V 0805 (derated)" (at 325.28 106.52 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid a530020e-f823-33a1-10ab-8687c2014c3b)) (pin "2" (uuid 65bac4d5-69e6-176a-1b0b-e5aca377701e)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C4") (unit 1)))))
+(wire (pts (xy 335.28 92.71) (xy 335.28 90.17)) (stroke (width 0) (type default)) (uuid 72ca995d-1b64-03d8-9e56-4c3af495a5f4))
+(global_label "VBAT_U10" (shape passive) (at 335.28 90.17 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 0868d482-242e-d92b-4066-d257d12c0e12))
+(wire (pts (xy 335.28 100.33) (xy 335.28 102.87)) (stroke (width 0) (type default)) (uuid 3463efee-6ecd-b5a9-dbfa-c070239d05b3))
+(global_label "C4_E" (shape passive) (at 335.28 102.87 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 55284241-c570-200a-1fc1-f5dabbe572a5))
+(symbol (lib_id "Device:R") (at 30.48 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 8081dab0-53f7-824d-3c2d-cad8705ef23b) (property "Reference" "R106" (at 36.48 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "2m" (at 36.48 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "ESR" (at 20.48 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 97bd98b4-3c1d-385a-9cb6-4e0683bbf4be)) (pin "2" (uuid 27eaac18-26b5-4523-a8a0-d0a298c69786)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R106") (unit 1)))))
+(wire (pts (xy 30.48 138.43) (xy 30.48 135.89)) (stroke (width 0) (type default)) (uuid b646a1a2-91a9-f05d-91e3-e14490131a28))
+(global_label "C4_E" (shape passive) (at 30.48 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 7c4dd829-d427-b3cf-93af-ecbc61af0398))
+(wire (pts (xy 30.48 146.05) (xy 30.48 148.59)) (stroke (width 0) (type default)) (uuid d9445692-0f9e-2ee6-23cd-ebbf8751e3ca))
+(symbol (lib_id "power:GND") (at 30.48 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 304b5603-050b-d8c9-028c-4be9a46eb973) (property "Reference" "#PWR005" (at 30.48 154.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 30.48 152.39 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid a63bfcd6-2eab-949a-188d-1ee667882025)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR005") (unit 1)))))
+(symbol (lib_id "FC01CSim:TPS63061_AVG") (at 81.28 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 9352b2c5-eba1-7d9d-e339-0af4dda01bb5) (property "Reference" "U10" (at 87.28 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "TPS63061" (at 87.28 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "averaged" (at 71.28 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SUBCKT" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Library" "../models/fc01c_power.lib" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Name" "TPS63061_AVG" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=VIN 2=EN 3=VOUT 4=GND" (at 81.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid a7f5e04b-fe39-41fa-7f14-914d02c088ca)) (pin "2" (uuid 082d62dc-395f-1391-85a5-1aa037fabce8)) (pin "3" (uuid a360f70e-627f-b8f5-ebc8-ba1c5fd80876)) (pin "4" (uuid b1ab4ce9-3fd7-57e2-17e1-7482bd731075)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "U10") (unit 1)))))
+(wire (pts (xy 71.12 140.97) (xy 68.58 140.97)) (stroke (width 0) (type default)) (uuid 7f583d65-3dca-2256-c3b3-716a9e261998))
+(global_label "VBAT_U10" (shape passive) (at 68.58 140.97 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid d225369c-9342-0394-a76c-a1d1d665638f))
+(wire (pts (xy 71.12 143.51) (xy 68.58 143.51)) (stroke (width 0) (type default)) (uuid 962b9507-2a4d-0a2a-47ee-ca24097bd024))
+(global_label "VBAT_U10" (shape passive) (at 68.58 143.51 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid 9429efe7-6894-70e9-a2f2-cd3cfe5afb89))
+(wire (pts (xy 91.44 140.97) (xy 93.98 140.97)) (stroke (width 0) (type default)) (uuid 066ebf1c-55a9-fd28-e43a-8b49c073c7dd))
+(global_label "P5V" (shape passive) (at 93.98 140.97 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid f9ddad22-70a6-8ebf-0dca-90b0909d47cb))
+(wire (pts (xy 91.44 143.51) (xy 93.98 143.51)) (stroke (width 0) (type default)) (uuid 4226d802-86a7-8f01-2380-363e55671c8c))
+(symbol (lib_id "power:GND") (at 93.98 143.51 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid fa7e5bfc-979f-492f-70df-b5e7bdb0d487) (property "Reference" "#PWR006" (at 93.98 149.51 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 93.98 147.31 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 757f6111-ae90-8a24-1299-fb4c8414f2bf)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR006") (unit 1)))))
+(symbol (lib_id "Device:C") (at 132.08 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 87315508-0b88-f1ce-924c-d97bccb08f7d) (property "Reference" "C6" (at 138.08 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "27u" (at 138.08 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "3 x 22 uF 10 V 0805 (derated)" (at 122.08 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid a7cf20f2-47f5-4a97-6723-52853a2147c6)) (pin "2" (uuid 516e5473-7986-00c8-75a6-9cda46627537)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C6") (unit 1)))))
+(wire (pts (xy 132.08 138.43) (xy 132.08 135.89)) (stroke (width 0) (type default)) (uuid 4fa71dd0-d7fb-3ab6-9bf0-0cff9eb4e52b))
+(global_label "P5V" (shape passive) (at 132.08 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 917ac86a-7cfb-193a-495e-e049639fed00))
+(wire (pts (xy 132.08 146.05) (xy 132.08 148.59)) (stroke (width 0) (type default)) (uuid 24524ba0-be41-157c-90e9-6dc200dd0382))
+(global_label "C6_E" (shape passive) (at 132.08 148.59 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 6d142869-7589-698c-938c-585df8932d95))
+(symbol (lib_id "Device:R") (at 182.88 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 2ea8bdd0-4b60-c325-f688-d968952c9e4a) (property "Reference" "R107" (at 188.88 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "1m" (at 188.88 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "ESR" (at 172.88 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid f678da9e-8924-ded1-ff66-e65ef22d86f9)) (pin "2" (uuid 8ae623ea-2003-acff-0df0-b0547582ceac)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R107") (unit 1)))))
+(wire (pts (xy 182.88 138.43) (xy 182.88 135.89)) (stroke (width 0) (type default)) (uuid ec7be51c-46b0-08eb-ae20-aae37eb0b0fa))
+(global_label "C6_E" (shape passive) (at 182.88 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid e057f55c-8676-2274-7819-93ec1bde8830))
+(wire (pts (xy 182.88 146.05) (xy 182.88 148.59)) (stroke (width 0) (type default)) (uuid e28d532f-33e4-e873-e86d-ba138a272f1b))
+(symbol (lib_id "power:GND") (at 182.88 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 3d842d27-2fa8-4601-38be-690961fdf6dc) (property "Reference" "#PWR007" (at 182.88 154.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 182.88 152.39 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 5c721877-b071-6078-c095-23f863ad6063)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR007") (unit 1)))))
+(symbol (lib_id "Device:R") (at 233.68 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 2bb17f69-610c-ce14-c9ce-b85e600a3b68) (property "Reference" "R108" (at 239.68 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.0502834" (at 239.68 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "+5V copper U10 -> U3" (at 223.68 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 0b29d466-8d9f-46bd-ba8d-1fc43d4f8171)) (pin "2" (uuid dcfff102-64cb-1a8b-135f-c1504f02eb53)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R108") (unit 1)))))
+(wire (pts (xy 233.68 138.43) (xy 233.68 135.89)) (stroke (width 0) (type default)) (uuid 3ae1b693-40c0-f077-97a9-bd979c50a513))
+(global_label "P5V" (shape passive) (at 233.68 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid c98f0fdb-5653-5f01-f509-65367a2c27dd))
+(wire (pts (xy 233.68 146.05) (xy 233.68 148.59)) (stroke (width 0) (type default)) (uuid 353bf5a4-ac28-7616-0b62-e06cb833e5c0))
+(global_label "P5V_U3" (shape passive) (at 233.68 148.59 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid ddcb910e-f0db-93d4-93f5-0851d8cfc415))
+(symbol (lib_id "Device:C") (at 284.48 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 2b93351c-e8f7-7246-304e-36b550b6dec0) (property "Reference" "C12" (at 290.48 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "7u" (at 290.48 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "10 uF 25 V at U3 (derated)" (at 274.48 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 7de91557-35da-f667-6085-358bd4820cf7)) (pin "2" (uuid e9c47224-b006-630c-8dc6-e40b94d1fac9)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C12") (unit 1)))))
+(wire (pts (xy 284.48 138.43) (xy 284.48 135.89)) (stroke (width 0) (type default)) (uuid 22b8ebef-1752-1e10-e40e-a9eae630189b))
+(global_label "P5V_U3" (shape passive) (at 284.48 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 51318270-de5b-fb92-b544-0eba008822e5))
+(wire (pts (xy 284.48 146.05) (xy 284.48 148.59)) (stroke (width 0) (type default)) (uuid 6332728f-7637-3fed-de21-3101a4e7121c))
+(global_label "C12_E" (shape passive) (at 284.48 148.59 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid eb6f4993-ba11-7c5d-6296-c76579365868))
+(symbol (lib_id "Device:R") (at 335.28 142.24 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 607bf6a5-354f-5ed5-edb5-41930a343627) (property "Reference" "R109" (at 341.28 136.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "3m" (at 341.28 138.74 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 142.24 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "ESR" (at 325.28 152.24 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 000ae8b1-c1e5-dc10-7cae-10ecf3792d66)) (pin "2" (uuid fa5f5211-fc31-1de6-5dbc-392561a31736)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R109") (unit 1)))))
+(wire (pts (xy 335.28 138.43) (xy 335.28 135.89)) (stroke (width 0) (type default)) (uuid 576a7c70-2ecb-3765-e1b5-ad3e00ef106f))
+(global_label "C12_E" (shape passive) (at 335.28 135.89 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 92f7ec5e-d6d0-83f9-6ebc-97a373a06956))
+(wire (pts (xy 335.28 146.05) (xy 335.28 148.59)) (stroke (width 0) (type default)) (uuid 19acf749-4536-e471-a6d7-c41c043e8429))
+(symbol (lib_id "power:GND") (at 335.28 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid d8ff89fc-e9ad-6fc4-2d7f-68735aaa71e8) (property "Reference" "#PWR008" (at 335.28 154.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 335.28 152.39 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 4a842a0e-4f4f-399c-e8d0-4b429ac1fdaa)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR008") (unit 1)))))
+(symbol (lib_id "FC01CSim:AP63203_SIM") (at 30.48 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 07bef50c-75f6-1852-6f07-b0be33659660) (property "Reference" "U3" (at 36.48 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "AP63203" (at 36.48 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "behavioural buck" (at 20.48 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SUBCKT" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Library" "../models/ap63203_behav.lib" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Name" "AP63203" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=VIN 2=EN 3=SW 4=GND 5=VOUT 6=BST" (at 30.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid b5f5b3b9-03b5-9c8a-41a8-7f57dec36644)) (pin "2" (uuid fe3126bd-604f-a89b-b25f-dda4b7307bb6)) (pin "4" (uuid 5dcb5c43-31ce-daef-7ed4-34b0985893e8)) (pin "3" (uuid f0ce65bf-bc00-e647-88a9-53636ffe92b7)) (pin "5" (uuid 2123faf7-cd50-1a2b-19f7-aa55b2ad2001)) (pin "6" (uuid c6ade47b-4e04-49db-3c79-423b653608dd)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "U3") (unit 1)))))
+(wire (pts (xy 20.32 185.42) (xy 17.78 185.42)) (stroke (width 0) (type default)) (uuid ea795a7f-1ee1-b596-725d-f884d0433c7f))
+(global_label "P5V_U3" (shape passive) (at 17.78 185.42 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid b916d354-2382-f060-372b-498133b5bdef))
+(wire (pts (xy 20.32 187.96) (xy 17.78 187.96)) (stroke (width 0) (type default)) (uuid 0915d533-856d-e768-c913-133b5cd91cfa))
+(global_label "P5V_U3" (shape passive) (at 17.78 187.96 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid 287538fe-fd12-7a78-0e97-c23ce91c4e95))
+(wire (pts (xy 40.64 185.42) (xy 43.18 185.42)) (stroke (width 0) (type default)) (uuid 1cf6c076-e945-4727-5e3d-0e10aac8d964))
+(global_label "SW" (shape passive) (at 43.18 185.42 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid d0d0c5af-5223-d164-3973-35e9a64e7033))
+(wire (pts (xy 20.32 190.5) (xy 17.78 190.5)) (stroke (width 0) (type default)) (uuid f0b5ec2b-bc7b-5666-0245-8922f2acec8f))
+(symbol (lib_id "power:GND") (at 17.78 190.5 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 96731a55-4ee1-607f-1c10-7f45c6faf14f) (property "Reference" "#PWR009" (at 17.78 196.5 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 17.78 194.3 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 490768f1-55a7-109f-5372-7e34fb069a88)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR009") (unit 1)))))
+(wire (pts (xy 40.64 187.96) (xy 43.18 187.96)) (stroke (width 0) (type default)) (uuid c577f2d0-4e22-c6b7-031a-f9e37f41fc25))
+(global_label "P3V3" (shape passive) (at 43.18 187.96 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid fc53058f-1b2a-f527-94b7-614299e5e6a4))
+(wire (pts (xy 40.64 190.5) (xy 43.18 190.5)) (stroke (width 0) (type default)) (uuid 4c8a9169-baa2-2b51-90e3-cabfb90c3ba0))
+(global_label "BST" (shape passive) (at 43.18 190.5 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid 34a6b70f-1749-45b1-1535-7faad6c3f594))
+(symbol (lib_id "Device:C") (at 81.28 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 3a10cac6-2eb7-472d-e81b-cb43d723b032) (property "Reference" "C10" (at 87.28 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "100n" (at 87.28 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "bootstrap" (at 71.28 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid f17e6a72-1354-ad01-c7e0-d44032d85d02)) (pin "2" (uuid 332c0814-63a1-e9be-5af0-46899e2bcbaf)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C10") (unit 1)))))
+(wire (pts (xy 81.28 184.15) (xy 81.28 181.61)) (stroke (width 0) (type default)) (uuid 9be107ff-a605-14ed-bf0e-11287f0a495e))
+(global_label "BST" (shape passive) (at 81.28 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid f2ae3ce7-0f7c-a115-a0a2-15166e9895d2))
+(wire (pts (xy 81.28 191.77) (xy 81.28 194.31)) (stroke (width 0) (type default)) (uuid e7739a99-b009-156f-88c9-5790de5391a7))
+(global_label "SW" (shape passive) (at 81.28 194.31 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 8ac4d1f1-6a63-b23d-1c2e-d37dfb81c71a))
+(symbol (lib_id "Device:L") (at 132.08 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 93b2a2de-ee53-8054-221c-f96027b20beb) (property "Reference" "L2" (at 138.08 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "3.9u" (at 138.08 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "XAL4020-392" (at 122.08 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid dc1aaad0-72e4-41f6-5384-01812b70e53a)) (pin "2" (uuid fe7f18b9-1d62-2222-9429-126e13da6940)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "L2") (unit 1)))))
+(wire (pts (xy 132.08 184.15) (xy 132.08 181.61)) (stroke (width 0) (type default)) (uuid ea3be989-6327-2c67-4e96-3930308c90bb))
+(global_label "SW" (shape passive) (at 132.08 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 7ab4903f-ba99-45ca-fe59-f01f64fc2b15))
+(wire (pts (xy 132.08 191.77) (xy 132.08 194.31)) (stroke (width 0) (type default)) (uuid 85e05f88-5e67-e5dd-d0a6-81c18ca35b6a))
+(global_label "L2_2" (shape passive) (at 132.08 194.31 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 7627901b-05ca-4023-6ea2-e95f977bdb0e))
+(symbol (lib_id "Device:R") (at 182.88 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid abf54315-8d65-63ab-0110-b22e88b11243) (property "Reference" "R110" (at 188.88 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.035" (at 188.88 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "L2 DCR" (at 172.88 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 65bc0135-9cb5-4263-00bb-1ba33f5a432c)) (pin "2" (uuid caaff6ae-b6a2-b054-4f0b-4264a9ee5cca)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R110") (unit 1)))))
+(wire (pts (xy 182.88 184.15) (xy 182.88 181.61)) (stroke (width 0) (type default)) (uuid 1bff6544-3480-b247-2719-cd6a7c9899f7))
+(global_label "L2_2" (shape passive) (at 182.88 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 870aa506-dd1c-aa87-792a-e3bd9501119a))
+(wire (pts (xy 182.88 191.77) (xy 182.88 194.31)) (stroke (width 0) (type default)) (uuid 12d7c0bd-dc3e-5c6f-52c0-387f566c76c2))
+(global_label "P3V3" (shape passive) (at 182.88 194.31 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 644b3597-18d1-da00-02b6-f63a33b2c684))
+(symbol (lib_id "Device:C") (at 233.68 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 64b9a073-d6bf-932e-cad0-9ed89a317836) (property "Reference" "C13" (at 239.68 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "22u" (at 239.68 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "2 x 22 uF 10 V at 3.3 V (derated)" (at 223.68 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 43f9193f-0281-3db0-3c04-9ceb031f7131)) (pin "2" (uuid 6964b815-3783-c1b6-d738-d35bd312fe47)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C13") (unit 1)))))
+(wire (pts (xy 233.68 184.15) (xy 233.68 181.61)) (stroke (width 0) (type default)) (uuid 29027f25-3681-3b10-a172-bbbe76079b76))
+(global_label "P3V3" (shape passive) (at 233.68 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid b7b145ac-6603-8752-89c8-8b49bb5bf0fc))
+(wire (pts (xy 233.68 191.77) (xy 233.68 194.31)) (stroke (width 0) (type default)) (uuid b4c1f35a-4436-6229-0769-3af5334bd5e2))
+(global_label "C13_E" (shape passive) (at 233.68 194.31 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid d8547d76-17a1-f0cc-96fc-4d812183102b))
+(symbol (lib_id "Device:R") (at 284.48 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 9e3729a2-3334-976a-6078-93317b589f8d) (property "Reference" "R111" (at 290.48 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "2m" (at 290.48 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "ESR" (at 274.48 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 34b6d080-c42c-7ea8-b8e7-dadd0a9608ec)) (pin "2" (uuid 35091ab4-9b7a-0b80-f535-34bfc42dbe97)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R111") (unit 1)))))
+(wire (pts (xy 284.48 184.15) (xy 284.48 181.61)) (stroke (width 0) (type default)) (uuid 1cec11ee-f013-0fbd-4567-3e399a8c323f))
+(global_label "C13_E" (shape passive) (at 284.48 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid dfd98813-25ac-cbb7-96b7-5f593024d6bd))
+(wire (pts (xy 284.48 191.77) (xy 284.48 194.31)) (stroke (width 0) (type default)) (uuid e27dc1f6-838e-f301-68bb-a1931b25d210))
+(symbol (lib_id "power:GND") (at 284.48 194.31 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 7d7be4b1-b076-b000-d17f-19a33e2672f0) (property "Reference" "#PWR010" (at 284.48 200.31 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 284.48 198.11 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid aafc6353-2ca4-5ad8-cec1-16c12b77ff86)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR010") (unit 1)))))
+(symbol (lib_id "Device:R") (at 335.28 187.96 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid a5506781-7e14-54ca-b4d1-e9eafb7b5cf9) (property "Reference" "R112" (at 341.28 181.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.01" (at 341.28 184.46 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 187.96 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "+3V3 to the MCU/sensor area" (at 325.28 197.96 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 86c7bd97-9d5d-4f81-ee47-4475e40e2103)) (pin "2" (uuid f1fd7ec2-e621-2e3c-f09a-ada60f6f7ee3)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R112") (unit 1)))))
+(wire (pts (xy 335.28 184.15) (xy 335.28 181.61)) (stroke (width 0) (type default)) (uuid 0cb6bbf0-29e1-dfff-c404-b1446da12c55))
+(global_label "P3V3" (shape passive) (at 335.28 181.61 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 872ed194-9d0f-18bc-8b71-5273879e8857))
+(wire (pts (xy 335.28 191.77) (xy 335.28 194.31)) (stroke (width 0) (type default)) (uuid 46d851b5-1dda-d7c1-216c-0b958860e546))
+(global_label "MCU3V3" (shape passive) (at 335.28 194.31 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid c48100b2-c0d3-7b49-bd86-9a474bff330d))
+(symbol (lib_id "Device:C") (at 30.48 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid b056bffa-3136-b24e-5ae5-e2d73d1fb29c) (property "Reference" "C16" (at 36.48 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "12u" (at 36.48 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "MCU/sensor/radio/SD decoupling (derated)" (at 20.48 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 03784fec-8ff7-d607-0c12-5014f598fafc)) (pin "2" (uuid 35d09e93-a2d8-cd11-52e2-d5573051a108)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C16") (unit 1)))))
+(wire (pts (xy 30.48 229.87) (xy 30.48 227.33)) (stroke (width 0) (type default)) (uuid 67d85bd9-c3e7-4f6a-3d43-72f569ac5752))
+(global_label "MCU3V3" (shape passive) (at 30.48 227.33 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 09e1c099-0b9f-af89-b43b-8f187dfcc976))
+(wire (pts (xy 30.48 237.49) (xy 30.48 240.03)) (stroke (width 0) (type default)) (uuid 4aea633d-bbc6-ed00-fe84-639a0e8632c3))
+(symbol (lib_id "power:GND") (at 30.48 240.03 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 295f9225-a71b-533e-ab6c-b5cc2a4e9a36) (property "Reference" "#PWR011" (at 30.48 246.03 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 30.48 243.83 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 4d8c6c0e-0bb8-d8b6-51e1-cf87e9cf996d)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR011") (unit 1)))))
+(symbol (lib_id "Simulation_SPICE:BSOURCE") (at 81.28 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 9cf55dfd-1817-3353-eebd-7facc7049458) (property "Reference" "B1" (at 87.28 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "load" (at 87.28 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "3V3 load 420 mA: MCU 300, SD 100, radio + sensors 20" (at 71.28 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SPICE" (at 81.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 81.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "type=\"B\" model=\"i=0.42*min(1,max(V(MCU3V3),0)/2.8)\"" (at 81.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 1232c240-f7d5-16d0-78a3-15f84349356d)) (pin "2" (uuid 947f2a6d-2bd9-5459-ee79-2a8b0eb23606)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "B1") (unit 1)))))
+(wire (pts (xy 81.28 228.6) (xy 81.28 226.06)) (stroke (width 0) (type default)) (uuid 113afcab-11b5-f429-e309-520677d01acb))
+(global_label "MCU3V3" (shape passive) (at 81.28 226.06 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid a5c5bd49-f0e3-9b25-01df-7a04a080836d))
+(wire (pts (xy 81.28 238.76) (xy 81.28 241.3)) (stroke (width 0) (type default)) (uuid 15285e84-c040-3b12-b042-d523df4f0492))
+(symbol (lib_id "power:GND") (at 81.28 241.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 98eb0492-412c-3198-11e0-4dc3803d4ba5) (property "Reference" "#PWR012" (at 81.28 247.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 81.28 245.1 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 90894e82-ddcc-89ca-9302-c886d01a3c22)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR012") (unit 1)))))
+(symbol (lib_id "Device:R") (at 132.08 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 04d760e8-2912-22ce-05d2-8763b8792582) (property "Reference" "R113" (at 138.08 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.150447" (at 138.08 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "+5V copper -> JST ports" (at 122.08 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 95948eec-bea0-b857-71ef-1a532c71bc37)) (pin "2" (uuid 55c69699-62e7-3839-1cc3-0c0b02f003e2)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R113") (unit 1)))))
+(wire (pts (xy 132.08 229.87) (xy 132.08 227.33)) (stroke (width 0) (type default)) (uuid 671f66fe-5376-e148-a59d-cfd348d22fe7))
+(global_label "P5V" (shape passive) (at 132.08 227.33 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid e34a8a06-8958-5637-a616-1ad73f9b6565))
+(wire (pts (xy 132.08 237.49) (xy 132.08 240.03)) (stroke (width 0) (type default)) (uuid 8555285f-b261-1856-a766-02c5ab6845bf))
+(global_label "P5V_PORTS" (shape passive) (at 132.08 240.03 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 58dcbde7-2031-5ece-9cf4-45210a5023ef))
+(symbol (lib_id "Simulation_SPICE:BSOURCE") (at 182.88 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid fc198fdc-e04e-0967-dc05-09914bff94fd) (property "Reference" "B2" (at 188.88 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "load" (at 188.88 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "receiver + GPS + UART8 300 mA" (at 172.88 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SPICE" (at 182.88 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 182.88 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "type=\"B\" model=\"i=0.30*min(1,max(V(P5V_PORTS),0)/4.0)\"" (at 182.88 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid e21f21aa-a203-8bf8-9199-a07f11d58624)) (pin "2" (uuid bc53ec64-9d7d-b483-5f2c-17bd0ab1f3d7)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "B2") (unit 1)))))
+(wire (pts (xy 182.88 228.6) (xy 182.88 226.06)) (stroke (width 0) (type default)) (uuid dae4fd9f-ec7e-2b63-f071-151f5efbd4df))
+(global_label "P5V_PORTS" (shape passive) (at 182.88 226.06 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 823298c1-6208-4ca9-426b-ca5beb03c7f3))
+(wire (pts (xy 182.88 238.76) (xy 182.88 241.3)) (stroke (width 0) (type default)) (uuid 017345d4-af4d-f078-caf3-aa3ee1651f98))
+(symbol (lib_id "power:GND") (at 182.88 241.3 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 936368b7-5c87-bb45-01e1-53ec22072c82) (property "Reference" "#PWR013" (at 182.88 247.3 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 182.88 245.1 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid ae1f6b93-2497-7861-62cb-b44b7e596800)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR013") (unit 1)))))
+(symbol (lib_id "Device:L") (at 233.68 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 11742421-4607-b7fd-8eaa-8c72ec609463) (property "Reference" "L102" (at 239.68 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.3u" (at 239.68 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servo lead inductance" (at 223.68 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid bec7a974-ba1d-8fa7-e726-e8bbe6e3180e)) (pin "2" (uuid 39046816-96ee-58a9-49f2-fdc9a16c00c7)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "L102") (unit 1)))))
+(wire (pts (xy 233.68 229.87) (xy 233.68 227.33)) (stroke (width 0) (type default)) (uuid c8c86e50-f4d4-a2d5-5ee0-bf6dcf6d4360))
+(global_label "BATT" (shape passive) (at 233.68 227.33 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 5e146d91-3b73-a329-2922-ba3be6156865))
+(wire (pts (xy 233.68 237.49) (xy 233.68 240.03)) (stroke (width 0) (type default)) (uuid ea789c99-091d-545f-6c3f-39c5bdde4213))
+(global_label "SLEAD" (shape passive) (at 233.68 240.03 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 61c581df-e762-7cc6-d1ab-2672a14f5266))
+(symbol (lib_id "Device:R") (at 284.48 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid db39f1f8-f445-f2f3-46d5-02bbdc239b73) (property "Reference" "R114" (at 290.48 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.025" (at 290.48 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servo leads + J17 pads" (at 274.48 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid ea475161-50b6-d53b-7140-dd51eb3e7699)) (pin "2" (uuid bccc35f1-71fe-74f0-bff1-6204f73f5cae)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R114") (unit 1)))))
+(wire (pts (xy 284.48 229.87) (xy 284.48 227.33)) (stroke (width 0) (type default)) (uuid e9d16101-e49c-603a-b8c0-62e0f5212576))
+(global_label "SLEAD" (shape passive) (at 284.48 227.33 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 9ba4169a-ae1a-2fc3-57a5-43625a163660))
+(wire (pts (xy 284.48 237.49) (xy 284.48 240.03)) (stroke (width 0) (type default)) (uuid 41e04111-7212-47cc-004c-1c97f6521950))
+(global_label "J17_1" (shape passive) (at 284.48 240.03 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 5f7e1aab-a6a4-c720-0f31-32d07f22c001))
+(symbol (lib_id "Device:R") (at 335.28 233.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 1eef3b2e-1e32-72cb-3a88-f94a61e28998) (property "Reference" "R115" (at 341.28 227.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.0005" (at 341.28 230.18 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 233.68 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "J17.1 pad" (at 325.28 243.68 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid e9bc209e-b482-21e6-b3e8-be0ffe0938ab)) (pin "2" (uuid 87f51eb7-d7e1-51bb-6298-5ae0cc9c258a)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R115") (unit 1)))))
+(wire (pts (xy 335.28 229.87) (xy 335.28 227.33)) (stroke (width 0) (type default)) (uuid 77cec99e-f921-6b4a-2705-7a566b64956a))
+(global_label "J17_1" (shape passive) (at 335.28 227.33 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 8ce6709e-04a4-12f3-7412-23f9a7924c84))
+(wire (pts (xy 335.28 237.49) (xy 335.28 240.03)) (stroke (width 0) (type default)) (uuid 932d10ef-786f-f6b6-890f-1d0957b30edd))
+(global_label "SERVO_V" (shape passive) (at 335.28 240.03 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 458bebf9-e1b4-3778-5b34-b631b02b5d95))
+(symbol (lib_id "Device:C") (at 30.48 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid f16e1d87-c117-de3a-15ef-59fabb25fc84) (property "Reference" "C14" (at 36.48 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "22u" (at 36.48 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "C14 + C15 22 uF 16 V 1206 (derated)" (at 20.48 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid bfe08ea5-cf11-2452-5b33-6254247d0e82)) (pin "2" (uuid fadc041b-2773-a9ca-5054-16ae33a9bf43)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "C14") (unit 1)))))
+(wire (pts (xy 30.48 275.59) (xy 30.48 273.05)) (stroke (width 0) (type default)) (uuid 0924b963-3144-31b6-cce5-1bcda11793ff))
+(global_label "SERVO_V" (shape passive) (at 30.48 273.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 13ae867d-a2b4-127e-7eeb-1fabceee2019))
+(wire (pts (xy 30.48 283.21) (xy 30.48 285.75)) (stroke (width 0) (type default)) (uuid 932f0d54-71dd-5ba2-577c-5accbaf3e78c))
+(global_label "C14_E" (shape passive) (at 30.48 285.75 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 7e5c78a8-4c72-2712-9c56-9437ff10644a))
+(symbol (lib_id "Device:R") (at 81.28 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 26daf2da-8434-c1fd-eac8-b3b45a2e861a) (property "Reference" "R116" (at 87.28 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "2m" (at 87.28 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "ESR" (at 71.28 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid 523828d3-aef5-a1eb-a966-10c1b236ac55)) (pin "2" (uuid 8f89c0bb-5d83-2875-4171-15c2c89c6598)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R116") (unit 1)))))
+(wire (pts (xy 81.28 275.59) (xy 81.28 273.05)) (stroke (width 0) (type default)) (uuid 5a0d6052-2f9c-8758-c9ad-0e557a824d45))
+(global_label "C14_E" (shape passive) (at 81.28 273.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 6a4c6746-cb65-0c28-c56e-107533d16e31))
+(wire (pts (xy 81.28 283.21) (xy 81.28 285.75)) (stroke (width 0) (type default)) (uuid 04455674-a089-b9de-72df-7d44548fc654))
+(symbol (lib_id "power:GND") (at 81.28 285.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid c579c351-035d-be9d-9745-686af4fcd6eb) (property "Reference" "#PWR014" (at 81.28 291.75 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 81.28 289.55 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 4ee2b610-467e-5980-258d-a490791d8723)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR014") (unit 1)))))
+(symbol (lib_id "FC01CSim:SMF9V0CA") (at 132.08 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 51537c70-602b-4c35-3b9c-ad9679c43313) (property "Reference" "D6" (at 138.08 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "SMF9.0CA" (at 138.08 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servo TVS" (at 122.08 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SUBCKT" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Library" "../models/fc01c_power.lib" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Name" "SMF9V0CA" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=A1 2=A2" (at 132.08 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid d2feb4f8-21cf-2052-d4f2-d98be3826510)) (pin "2" (uuid ada539c0-d151-7ef0-a547-1a242b99703e)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "D6") (unit 1)))))
+(wire (pts (xy 121.92 279.4) (xy 119.38 279.4)) (stroke (width 0) (type default)) (uuid 7cb4e6d8-a36d-1971-c74b-3cb601415e75))
+(global_label "SERVO_V" (shape passive) (at 119.38 279.4 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid dc91046e-b9db-f71f-6b9c-c2499611dc94))
+(wire (pts (xy 142.24 279.4) (xy 144.78 279.4)) (stroke (width 0) (type default)) (uuid d22e8eb8-9144-531f-7482-248f145d8940))
+(symbol (lib_id "power:GND") (at 144.78 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid bd7bc2fd-7d23-9cef-5ec7-0680fed296d9) (property "Reference" "#PWR015" (at 144.78 285.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 144.78 283.2 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 873d88d6-c4b5-c1ba-b770-65f807a441e9)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR015") (unit 1)))))
+(symbol (lib_id "Device:R") (at 182.88 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid f8048a41-a9a2-ad15-9e05-4564edf5ffec) (property "Reference" "R117" (at 188.88 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.00330576" (at 188.88 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 182.88 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 182.88 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "SERVO_V copper -> J11/J12" (at 172.88 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid caaad2c6-8099-dc1d-d684-aa9ad8db2525)) (pin "2" (uuid 2d3dd7dd-bd28-866e-f017-c7fdc71af223)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R117") (unit 1)))))
+(wire (pts (xy 182.88 275.59) (xy 182.88 273.05)) (stroke (width 0) (type default)) (uuid 0d54d928-c1e2-2b8a-6400-df528d8a1fd5))
+(global_label "SERVO_V" (shape passive) (at 182.88 273.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid e326b9d4-aeed-ea81-b807-f69a562931dc))
+(wire (pts (xy 182.88 283.21) (xy 182.88 285.75)) (stroke (width 0) (type default)) (uuid dfea6400-ca86-5d72-ef10-228d5570ed79))
+(global_label "SERVO_NEAR" (shape passive) (at 182.88 285.75 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 82574313-1a79-a049-d283-42fd9f54bdb7))
+(symbol (lib_id "Device:R") (at 233.68 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 778ce926-3df9-a1eb-408b-0f45c4386dca) (property "Reference" "R118" (at 239.68 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "0.000690767" (at 239.68 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 233.68 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 233.68 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "SERVO_V copper -> J13/J14" (at 223.68 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid a894bdc4-0720-05e4-34d1-aa785a66446e)) (pin "2" (uuid 844cfc93-4647-a419-1e6b-6ed771555cba)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R118") (unit 1)))))
+(wire (pts (xy 233.68 275.59) (xy 233.68 273.05)) (stroke (width 0) (type default)) (uuid 80fc222d-89eb-7d61-0659-2d338a36ce73))
+(global_label "SERVO_V" (shape passive) (at 233.68 273.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid cdbc1e61-502f-ea74-4d9b-a03df1a857d7))
+(wire (pts (xy 233.68 283.21) (xy 233.68 285.75)) (stroke (width 0) (type default)) (uuid 382ca158-f759-078c-8442-360ced79b1ae))
+(global_label "SERVO_FAR" (shape passive) (at 233.68 285.75 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid cb840e09-f7a0-b009-c86d-2a49c0229d13))
+(symbol (lib_id "Simulation_SPICE:VPWL") (at 284.48 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid b3b370ae-da4a-332d-9902-f591b7fbef2c) (property "Reference" "V2" (at 290.48 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "PWL" (at 290.48 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servo current profile (A), split half/half" (at 274.48 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "V" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Type" "PWL" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "pwl=\"0 0 1 0\"" (at 284.48 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 4b0c72cb-c570-edc3-c3f9-faf0d25f2b1d)) (pin "2" (uuid 0559e782-81d4-19ad-e01c-1d0a154d9b2a)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "V2") (unit 1)))))
+(wire (pts (xy 284.48 274.32) (xy 284.48 271.78)) (stroke (width 0) (type default)) (uuid 800cf8e7-df7f-d427-ccf9-63e62ecb797d))
+(global_label "PSERVO" (shape passive) (at 284.48 271.78 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 99111c70-18b0-6453-717c-660ec366005b))
+(wire (pts (xy 284.48 284.48) (xy 284.48 287.02)) (stroke (width 0) (type default)) (uuid 2c212b00-d809-9f39-e8ef-e0493dd5ad98))
+(symbol (lib_id "power:GND") (at 284.48 287.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid a41cf4e5-1ef3-ca1f-31a5-0923a9436d92) (property "Reference" "#PWR016" (at 284.48 293.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 284.48 290.82 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid aec34df4-4576-fc80-9288-cbd9bf5a4162)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR016") (unit 1)))))
+(symbol (lib_id "Device:R") (at 335.28 279.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 9537f25d-9ae2-5424-f8a2-40c697a27d30) (property "Reference" "R119" (at 341.28 273.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "1Meg" (at 341.28 275.9 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 335.28 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 335.28 279.4 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "keeps the profile net loaded (ERC)" (at 325.28 289.4 0) (effects (font (size 1.27 1.27)) (justify left) )) (pin "1" (uuid a5f1a39e-450f-653e-3c83-3f1aa6b413ab)) (pin "2" (uuid 0b085d80-3cda-99ca-e4a1-ec87d0a394aa)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "R119") (unit 1)))))
+(wire (pts (xy 335.28 275.59) (xy 335.28 273.05)) (stroke (width 0) (type default)) (uuid 7da37da5-4a03-5b28-2ffa-d2af999536d5))
+(global_label "PSERVO" (shape passive) (at 335.28 273.05 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid f0805abd-5694-4fa0-6580-9db36f03a3e9))
+(wire (pts (xy 335.28 283.21) (xy 335.28 285.75)) (stroke (width 0) (type default)) (uuid 4eb980ef-453a-d2a8-3f64-c923e9d247e4))
+(symbol (lib_id "power:GND") (at 335.28 285.75 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 2f171f09-6545-c2d5-e32b-69e688dc5cc2) (property "Reference" "#PWR017" (at 335.28 291.75 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 335.28 289.55 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 1c36733a-7f0a-3fa7-0bb2-b3172f1341db)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR017") (unit 1)))))
+(symbol (lib_id "Simulation_SPICE:BSOURCE") (at 30.48 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 103a5ef2-8d38-8b9f-9727-f3acdeab0c26) (property "Reference" "B3" (at 36.48 319.12 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "load" (at 36.48 321.62 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 30.48 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 30.48 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servos on J11/J12" (at 20.48 335.12 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SPICE" (at 30.48 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 30.48 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "type=\"B\" model=\"i=0.5*V(PSERVO)*min(1,max(V(SERVO_NEAR),0)/2.0)\"" (at 30.48 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 229b9d1d-6991-b422-21d0-4d6200aa64a1)) (pin "2" (uuid 0049beb6-4719-7ab1-9d0c-c620b8d16a07)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "B3") (unit 1)))))
+(wire (pts (xy 30.48 320.04) (xy 30.48 317.5)) (stroke (width 0) (type default)) (uuid e1d72b89-fe5e-9245-a3c5-26782b8f313f))
+(global_label "SERVO_NEAR" (shape passive) (at 30.48 317.5 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 63b2acc6-1d74-38d7-4b74-e0828e3f2164))
+(wire (pts (xy 30.48 330.2) (xy 30.48 332.74)) (stroke (width 0) (type default)) (uuid af2e810b-d2e7-5058-8cf2-bc872d77f931))
+(symbol (lib_id "power:GND") (at 30.48 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 33e665a2-c742-f598-e1da-f215806543e9) (property "Reference" "#PWR018" (at 30.48 338.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 30.48 336.54 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 37b9527c-dc78-dd81-c5fe-c17ebee25b6d)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR018") (unit 1)))))
+(symbol (lib_id "Simulation_SPICE:BSOURCE") (at 81.28 325.12 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 7f795563-4a30-90a7-f222-6a0da517a6d5) (property "Reference" "B4" (at 87.28 319.12 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Value" "load" (at 87.28 321.62 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Footprint" "" (at 81.28 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Datasheet" "" (at 81.28 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Description" "servos on J13/J14" (at 71.28 335.12 0) (effects (font (size 1.27 1.27)) (justify left) )) (property "Sim.Device" "SPICE" (at 81.28 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Pins" "1=+ 2=-" (at 81.28 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (property "Sim.Params" "type=\"B\" model=\"i=0.5*V(PSERVO)*min(1,max(V(SERVO_FAR),0)/2.0)\"" (at 81.28 325.12 0) (effects (font (size 1.27 1.27)) (justify left) (hide yes))) (pin "1" (uuid 6ef59951-1432-4527-59f4-a1ea83df3bce)) (pin "2" (uuid 2b971370-6116-4624-2448-28b58841e449)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "B4") (unit 1)))))
+(wire (pts (xy 81.28 320.04) (xy 81.28 317.5)) (stroke (width 0) (type default)) (uuid 2adad26d-65b5-6f4a-3350-3b065238bbd3))
+(global_label "SERVO_FAR" (shape passive) (at 81.28 317.5 90) (effects (font (size 1.27 1.27)) (justify left)) (uuid 112edb64-4db6-ebad-d947-369e0ac1cd95))
+(wire (pts (xy 81.28 330.2) (xy 81.28 332.74)) (stroke (width 0) (type default)) (uuid 4e439512-f4f5-a206-fae6-69c5a914b69e))
+(symbol (lib_id "power:GND") (at 81.28 332.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid f16e12e3-3e1d-16e0-86aa-2d8f27f4fc45) (property "Reference" "#PWR019" (at 81.28 338.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 81.28 336.54 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 39021ebb-565b-8cad-6335-8b08b7b6c768)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#PWR019") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 30.48 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid c4c2520a-dbd1-1652-d1db-fb5043f8bc06) (property "Reference" "#FLG01" (at 30.48 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 30.48 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid ff75d4c6-286c-ebc4-34eb-f14ba7b54544)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG01") (unit 1)))))
+(wire (pts (xy 30.48 25.4) (xy 30.48 27.94)) (stroke (width 0) (type default)) (uuid 3e5f8432-5cb9-85a8-5d3d-7612136a9f7a))
+(global_label "GND" (shape passive) (at 30.48 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 161206fe-621a-f1ec-f7a4-720a5a061df2))
+(symbol (lib_id "power:PWR_FLAG") (at 55.88 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 0dfa4165-0a20-d714-26ea-42f1431b013a) (property "Reference" "#FLG02" (at 55.88 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 55.88 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 08c6d80d-97b8-e559-fa52-5d3fb80602a8)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG02") (unit 1)))))
+(wire (pts (xy 55.88 25.4) (xy 55.88 27.94)) (stroke (width 0) (type default)) (uuid 6a831b23-a3b2-dd7a-a60d-4101f6415fc9))
+(global_label "VBAT_U10" (shape passive) (at 55.88 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 51b1901f-3012-b77b-c1f1-fe91726360d4))
+(symbol (lib_id "power:PWR_FLAG") (at 81.28 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 22d68f00-5c8b-471d-cc1e-61a331f5775c) (property "Reference" "#FLG03" (at 81.28 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 81.28 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 0213d598-07c8-db0c-8863-e57263fdde97)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG03") (unit 1)))))
+(wire (pts (xy 81.28 25.4) (xy 81.28 27.94)) (stroke (width 0) (type default)) (uuid 741e6252-f02b-2a38-0449-b70ee669377d))
+(global_label "P5V_U3" (shape passive) (at 81.28 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid f54c615e-2b2d-e8ee-1d2b-c5bf67cb10a4))
+(symbol (lib_id "power:PWR_FLAG") (at 106.68 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 96c746c1-ac6e-3133-d89e-b07b828a69d0) (property "Reference" "#FLG04" (at 106.68 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 106.68 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid b125c75b-b933-3e74-b785-11baec0ad97a)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG04") (unit 1)))))
+(wire (pts (xy 106.68 25.4) (xy 106.68 27.94)) (stroke (width 0) (type default)) (uuid ee2b9705-2ee9-2152-da9f-e695b9714601))
+(global_label "SERVO_V" (shape passive) (at 106.68 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid cec0c3b1-212e-c16f-edfd-dc0d5d43d3cc))
+(symbol (lib_id "power:PWR_FLAG") (at 132.08 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 80c04154-1995-d497-e3e3-d23a6aee7567) (property "Reference" "#FLG05" (at 132.08 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 132.08 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid 3e331b61-2663-4e24-0f91-c0fd5da940ac)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG05") (unit 1)))))
+(wire (pts (xy 132.08 25.4) (xy 132.08 27.94)) (stroke (width 0) (type default)) (uuid 5c17a649-c218-0c3a-f0be-59a8bdfcc1c7))
+(global_label "MCU3V3" (shape passive) (at 132.08 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid cbf4d778-026f-11d4-e66f-d24792792f1e))
+(symbol (lib_id "power:PWR_FLAG") (at 157.48 25.4 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 7b16e46c-3c06-f4f4-e340-f3cc6da6079b) (property "Reference" "#FLG06" (at 157.48 21.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 157.48 22.4 0) (effects (font (size 1.27 1.27)))) (pin "1" (uuid c25c41d7-8f9d-8869-76f9-f3e5a6d901d9)) (instances (project "hotplug_2s" (path "/18916362-b0a4-9e1f-4dcd-ffc39bc06de0" (reference "#FLG06") (unit 1)))))
+(wire (pts (xy 157.48 25.4) (xy 157.48 27.94)) (stroke (width 0) (type default)) (uuid 5a171a19-06dc-93d7-4d6b-16d77f58ac75))
+(global_label "P5V_PORTS" (shape passive) (at 157.48 27.94 270) (effects (font (size 1.27 1.27)) (justify right)) (uuid 22e6c893-3f7f-d001-f641-5e419f62ac2e))
+(text ".tran 2n 1.2m 0 5n" (exclude_from_sim no) (at 30 380.84 0) (effects (font (size 2 2)) (justify left)) (uuid 6f284062-c18f-4e9f-d010-4e984147d8ac))
+(text ".options reltol=1e-3 abstol=1e-9 vntol=1e-5 method=gear maxord=2 itl4=50" (exclude_from_sim no) (at 30 386.84 0) (effects (font (size 2 2)) (justify left)) (uuid 5a4cafe7-be7d-dba2-7e8b-5981566bebf6))
+(text "FC-01 Rev C power path: 2S full (8.4 V) plugged in through 0.3 uH leads, 50 ns edge. Generated by ../fc01c_power_sim.py. Inspect > Simulator > Run." (exclude_from_sim yes) (at 30 12 0) (effects (font (size 2 2)) (justify left)) (uuid 9a08d95e-da0a-5ee7-2c71-53c747a40377))
+(sheet_instances (path "/" (page "1")))
+(embedded_fonts no)
+)
