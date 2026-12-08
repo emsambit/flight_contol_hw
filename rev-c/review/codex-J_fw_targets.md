@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** See the pinned Rev C validation run for current evidence.
+
 > Copy of Codex Task J report (2026-12-07). Links to `.verify/`, `datasheets/` and `../H_rpm_baro` point into the reviewer workspace, not this repo. The targets are in `../firmware/`; re-run the checks with `python firmware/check/calc_pins.py` and `calc_timers.py`.
 
 # FC01 Rev C firmware targets | Task J

@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** See the pinned Rev C validation run for current evidence.
+
 # RPM input: debate round 2 (2026-12-06)
 
 Codex (Task H, `codex-H_rpm_baro.md`) proposed the PA1 RPM stage. Claude disputed four points, and Codex answered with an

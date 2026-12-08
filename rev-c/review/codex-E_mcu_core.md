@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** See the pinned Rev C validation run for current evidence.
+
 ## Scope
 
 FC01 Rev C `rev-c-fab` working tree at HEAD `dcd3373`. Reviewed U1, its power and clocks, J4–J6, D3/D4, U4/U6–U9, and the associated passives against `design.json`. Checked routing where noted and used Betaflight 4.5.3 for firmware behavior. [REPORT.md](<C:/Personal/New folder/codex-junior/E_mcu_core/REPORT.md>) · [Python audit and calculations](<C:/Personal/New folder/codex-junior/E_mcu_core/calc_section_e.py>)

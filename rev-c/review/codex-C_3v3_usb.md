@@ -1,3 +1,5 @@
+> **Historical — superseded at 35d6a54a03b19836329c42958164a5c9b76cc564.** See the pinned Rev C validation run for current evidence.
+
 # FC01 Rev C fab verification — Section C
 
 [REPORT.md](<C:/Personal/New folder/codex-junior/C_3v3_usb/REPORT.md>) · [Calculation script](<C:/Personal/New folder/codex-junior/C_3v3_usb/calc_section_c.py>)
