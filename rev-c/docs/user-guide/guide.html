@@ -90,6 +90,7 @@ h2,h3{break-after:avoid}
 <section id="cover" class="page">
   <p class="eyebrow">Flight controller · User guide</p>
   <h1>FC-01 Rev C</h1>
+  <div class="warning"><p><strong>Rev D DRAFT: pending WP08 simulation proof.</strong> The power and wiring rules below were updated for owner decisions D-02, D-04 and D-05 (amended 2026-12-08): ESC harness J2.2 not connected, dedicated FC ground lead to J3.2, 1S powered through J3 only with a 3.3 V power-up minimum, and a mandatory 1000 µF servo capacitor with a pre-flight check. Do not release until WP08 proves the wiring and the board part numbers are final. The PDF edition is not yet regenerated. See <code>rev-c/INSTALL-HELI.md</code>.</p></div>
   <p class="subtitle">From unboxing to your first 2S helicopter hover</p>
   <p>Includes wiring, Rotorflight setup, and quick notes for multirotor and fixed-wing builds.</p>
   <img class="cover-image" src="img/assembled-iso.png" alt="Isometric render of the assembled FC-01 Rev C">
@@ -142,14 +143,14 @@ h2,h3{break-after:avoid}
     <tbody>
       <tr><th scope="row">Processor and sensors</th><td>STM32H743VIT6, ICM-42688-P gyro/accelerometer, BMP388 barometer, MMC5983MA compass and TMP117 temperature sensor in the Rev C design. Sensor availability in the configurator depends on firmware and fitted parts.</td></tr>
       <tr><th scope="row">Logging and radio</th><td>16 MB W25Q128 flash and a 4-bit microSD socket. The built-in 2.4 GHz CC2500 uses a u.FL antenna at J16. J7 accepts a separate serial receiver.</td></tr>
-      <tr><th scope="row">Power</th><td>1S–2S LiPo, 3.0–8.4 V. TPS63061 makes 5 V, AP63203 makes 3.3 V and TPS2051C supplies a shared 0.5 A peripheral budget. The <a href="#specifications">limits table</a> gives the conditions for the regulator ratings.</td></tr>
+      <tr><th scope="row">Power</th><td>1S–2S LiPo. 1S: power-up at ≥ 3.3 V under load, running down to about 2.7 V, powered through J3 only. 2S: up to 8.4 V. TPS630701 makes 5 V, AP63203 makes 3.3 V and TPS2553 (limit 417–526 mA) supplies the 5 V peripheral ports. [Rev D draft] The <a href="#specifications">limits table</a> gives the conditions for the regulator ratings.</td></tr>
       <tr><th scope="row">Size</th><td>40 × 40 × 1.6 mm PCB, four M3 mounts on a 30.5 × 30.5 mm pattern.</td></tr>
       <tr><th scope="row">Green LED D3</th><td>Bottom side. Lights when the 3.3 V rail is powered, including USB-only operation.</td></tr>
       <tr><th scope="row">Amber LED D4</th><td>Top side. Firmware-controlled status indicator. Use the configurator to confirm mode or arming status.</td></tr>
     </tbody>
   </table>
   <h3>Have these ready for the 2S build</h3>
-  <p>A compatible main ESC and harness, tail ESC, three cyclic servos, external servo BEC, 1000 µF/16 V low-ESR capacitor, healthy 2S pack, USB-C data cable and radio gear. Use an external receiver or fit a compatible 2.4 GHz u.FL antenna for the built-in receiver. An RPM sensor is optional.</p>
+  <p>A compatible main ESC and harness, tail ESC, three cyclic servos, external servo BEC, mandatory 1000 µF/16 V low-ESR capacitor (Panasonic EEUFR1C102), 20 AWG lead for the dedicated FC ground, healthy 2S pack, USB-C data cable and radio gear. Use an external receiver or fit a compatible 2.4 GHz u.FL antenna for the built-in receiver. An RPM sensor is optional.</p>
   <p>For card logging, insert the microSD card with power off. Match the card to the bottom socket and press gently until it latches. Push again to release it.</p>
 </section>
 <section id="pinout" class="page">
@@ -219,7 +220,7 @@ h2,h3{break-after:avoid}
     <table class="pins">
       <thead><tr><th>Connector</th><th>Pin</th><th>Net</th><th>Function and connection limit</th></tr></thead>
       <tbody>
-        <tr><th rowspan="9" scope="rowgroup">J2<br>Main ESC<br>JST-SH</th><td>1</td><td>VBAT_IN</td><td>Raw pack positive to FC, 3.0–8.4 V. Sole FC pack feed in the 2S heli harness installation.</td></tr>
+        <tr><th rowspan="9" scope="rowgroup">J2<br>Main ESC<br>JST-SH</th><td>1</td><td>VBAT_IN</td><td>Raw pack positive to FC, 2S up to 8.4 V. FC pack feed in 2S heli wiring option H1. Not for 1S power. [Rev D draft]</td></tr>
         <tr><td>2</td><td>GND</td><td>Main ESC signal reference. Qualify at ≤1.00 A RMS under representative sustained full load.</td></tr>
         <tr><td>3</td><td>ESC_CUR</td><td>ESC analog current signal into FC. 0–5 V.</td></tr>
         <tr><td>4</td><td>ESC_TLM</td><td>ESC serial telemetry into UART7 RX. Use 3.3 V logic. Bench limits in <a href="#preflight">chapter 7</a>.</td></tr>
@@ -228,7 +229,7 @@ h2,h3{break-after:avoid}
         <tr><td>7</td><td>M3</td><td>TIM1 CH3 output. Spare with the helicopter target.</td></tr>
         <tr><td>8</td><td>M4</td><td>TIM1 CH4 output. Spare with the helicopter target.</td></tr>
         <tr><td>MP</td><td>GND</td><td>Grounded mounting tabs.</td></tr>
-        <tr><th rowspan="2" scope="rowgroup">J3<br>Battery pads</th><td>1</td><td>VBAT_IN</td><td>Standalone battery positive, 3.0–8.4 V. Use J3 for 1S.</td></tr>
+        <tr><th rowspan="2" scope="rowgroup">J3<br>Battery pads</th><td>1</td><td>VBAT_IN</td><td>Battery positive. 1S: required power input, ≥ 3.3 V at power-up. 2S heli: only in wiring option H2 (see installation). J3.2 takes the dedicated FC ground lead. [Rev D draft]</td></tr>
         <tr><td>2</td><td>GND</td><td>Standalone battery negative.</td></tr>
         <tr><th rowspan="5" scope="rowgroup">J10<br>Motor pads</th><td>1</td><td>M1</td><td>Same signal as J2.5.</td></tr>
         <tr><td>2</td><td>M2</td><td>Same signal as J2.6.</td></tr>
@@ -419,14 +420,14 @@ h2,h3{break-after:avoid}
       <path class="trace" d="M374 359v12"/>
       <circle cx="320.25" cy="346" r="3" fill="white" stroke="#537274"/>
       <circle cx="335.25" cy="346" r="3" fill="white" stroke="#537274"/>
-      <text x="328" y="363" text-anchor="middle" class="label" font-size="10.5">J3 empty</text>
-      <text x="244" y="420" font-size="11.3">J2.1 pack + · J2.2 GND · J2.5 main signal · J2.3 current · J2.4 telemetry (optional 1 kΩ series)</text>
+      <text x="328" y="363" text-anchor="middle" class="label" font-size="10.5">J3.2 FC ground lead</text>
+      <text x="244" y="420" font-size="11.3">J2.1 pack + · J2.2 NOT CONNECTED · J2.5 main signal · J2.3 current · J2.4 telemetry (optional 1 kΩ series)</text>
     </svg>
     <figcaption>Power and signal routing for a motorized tail. Each ESC’s own motor wires run directly to its motor. Dashed paths are optional. J7 and J16 are alternative receiver inputs.</figcaption>
   </figure>
   <ol>
     <li><strong>Make a pack distribution point.</strong> Run both pack conductors to the main ESC, tail ESC and BEC inputs. Return all three power negatives to the same pack point. Keep the main ESC negative especially short and thick.</li>
-    <li><strong>Check the J2 harness wire by wire.</strong> Use J2.1 for pack positive to the FC and J2.2 for main ESC signal ground. Leave both J3 pads unwired. Main control is J2.5, analog current is J2.3 and telemetry is J2.4. Check the ESC maker’s order against the <a href="#power-pins">pin table</a> before plugging in.</li>
+    <li><strong>Check the J2 harness wire by wire.</strong> Use J2.1 for pack positive to the FC. <strong>Do not connect J2.2</strong>: remove or cut that conductor and insulate both ends. Run a dedicated 20 AWG FC ground lead, at most 15 cm, from the pack point to J3.2. Leave J3.1 unwired unless WP08 option H2 (power through J3.1, J2.1 unwired) is the released wiring. [Rev D draft, pending WP08] Main control is J2.5, analog current is J2.3 and telemetry is J2.4. Check the ESC maker’s order against the <a href="#power-pins">pin table</a> before plugging in.</li>
     <li><strong>Wire the swash and tail.</strong> With USB at the top, the top header columns read <b>S / + / G</b> from left to right. Connect S1/S2/S3 to J11/J12/J13. Give the tail ESC its own pack feed. Connect its PWM signal to J14.1 and signal ground to J14.3. Leave J14.2 unused for the tail ESC and isolate any supply wire in its signal plug. <a href="#rotorflight-setup">Check the J14 tail setup</a> before energizing the tail drive.</li>
     <li><strong>Choose a receiver.</strong> For CRSF, connect J7.1 to the receiver’s 5 V input and J7.2 to ground. Cross receiver TX to J7.3 and receiver RX to J7.4. For built-in FrSky, fit the u.FL antenna at J16 and select the correct SPI receiver protocol in firmware.</li>
   </ol>
@@ -435,7 +436,8 @@ h2,h3{break-after:avoid}
   <p class="eyebrow">05 · 2S helicopter</p>
   <h2>Finish the servo supply</h2>
   <h3>Feed J17 and install the capacitor</h3>
-  <p>Solder BEC positive to J17.1 (+) and negative to J17.2 (−). Use 20 AWG copper or heavier, with each output lead at most 15 cm. With the battery disconnected, fit a Panasonic <b>EEUFR1C102</b> radial low-ESR electrolytic, <b>1000 µF, 16 V, ±20%</b>, directly across J17. Put capacitor + on J17.1 and the striped negative lead on J17.2. If space is tight, splice it into the BEC output pair immediately beside J17. Keep its leads short, insulate the joints and secure the body against vibration.</p>
+  <p>Solder BEC positive to J17.1 (+) and negative to J17.2 (−). Use 20 AWG copper or heavier, with each output lead at most 15 cm. This capacitor is <b>mandatory</b>. With the battery disconnected, fit a Panasonic <b>EEUFR1C102</b> radial low-ESR electrolytic, <b>1000 µF, 16 V, ±20%</b>, directly across J17. Put capacitor + on J17.1 and the striped negative lead on J17.2. If space is tight, splice it into the BEC output pair immediately beside J17. Keep its leads short, insulate the joints and secure the body against vibration.</p>
+  <p><strong>Pre-flight capacitor check.</strong> With the BEC and the pack disconnected, measure the capacitance across J17.1–J17.2. Pass at ≥ 976 µF (the 1000 µF capacitor plus the 220 µF on-board part, both at −20 %). A lower reading means the capacitor is missing or open: do not fly. [Rev D draft]</p>
   <p>The capacitor absorbs energy when several servos brake together. The simulation went from 13.6 V to 7.47 V at J17 with the capacitor. Short output leads also help limit voltage drop under combined servo loads. Check startup and measure the actual transient against your servos’ limits.</p>
   <h3>Choose the pack and BEC together</h3>
   <ul>
@@ -445,9 +447,9 @@ h2,h3{break-after:avoid}
     <li>Set the ESC’s 2S cutoff to <b>at least 6.4 V (3.2 V per cell)</b>. Check that the ESC detects two cells and that loaded voltage remains above cutoff in the intended flight envelope.</li>
   </ul>
   <h3>Optional RPM and telemetry wiring</h3>
-  <p>Connect a conditioned main RPM signal to J18.1. When referenced to the main ESC, take J18.2 back to sensor ground at that ESC. Keep the main power return in place and measure both J2.2 and J18.2 if using this path. J18 has signal and ground. Power the sensor as its maker specifies.</p>
+  <p>Connect a conditioned main RPM signal to J18.1. Until WP08 confirms the wiring with J2.2 open, take J18.2 to FC ground only and measure its current. [Rev D draft] J18 has signal and ground. Power the sensor as its maker specifies.</p>
   <p>For an ESC with UART telemetry, you may put <b>1 kΩ in series with J2.4</b> near the FC. Heat-shrink and strain-relieve the splice. The resistor limits transient injection. Correct the ground wiring and scope telemetry at the FC even with the resistor installed.</p>
-  <div class="warning"><p><strong>Check ground current on your build.</strong> In the simulated punch, J2.2 carried 1.05 A RMS through the J2-only harness and 1.36 A RMS with J3 also wired. The JST-SH limit is 1.00 A with 28 AWG. Follow the <a href="#preflight">bench pass criteria</a> before flight.</p></div>
+  <div class="warning"><p><strong>Check ground current on your build.</strong> In the Rev C simulated punch, J2.2 carried 1.05 A RMS through the J2-only harness and 1.36 A RMS with J3 also wired, against the JST-SH limit of 1.00 A with 28 AWG. Rev D therefore leaves J2.2 unconnected and grounds the FC through J3.2. Measure every current-carrying JST-SH contact (≤ 1.00 A RMS) and the J3.2 lead. Follow the <a href="#preflight">bench pass criteria</a> before flight.</p></div>
 </section>
 <section id="firmware" class="page">
   <p class="eyebrow">06 · Firmware</p>
@@ -521,7 +523,7 @@ save</pre>
   <ol>
     <li><strong>First power.</strong> With drive power disconnected, check J17 polarity and continuity. Use a current-limited supply for initial power-up. Confirm the BEC starts and reaches its setpoint with the capacitor and servos connected.</li>
     <li><strong>Servo rail.</strong> Scope J17.1 to J17.2 with a short probe ground. Record repeated fast collective stops and the minimum during combined servo load. Repeat at the farthest servo and at late-pack input voltage. Pass at <b>4.8–8.4 V</b> or within the fitted servos’ narrower specified range. The modeled peak with the added capacitor was 7.47 V.</li>
-    <li><strong>J2 ground return.</strong> Have the full-load test done on a secured, guarded fixture with representative drive load. Use a true-RMS AC+DC clamp meter with sufficient bandwidth, or a current probe and scope. Measure <b>J2.2 alone</b> during the sustained full-load interval. Pass at <b>≤1.00 A RMS</b>. Rework the main ESC return and retest if over 1 A. Check J18.2 too if its reference goes back to the main ESC. Use a qualified bench if you lack a guarded load fixture.</li>
+    <li><strong>J2 ground return.</strong> Have the full-load test done on a secured, guarded fixture with representative drive load. Use a true-RMS AC+DC clamp meter with sufficient bandwidth, or a current probe and scope. First confirm the J2.2 conductor is absent or cut and insulated. Then measure <b>each current-carrying JST-SH conductor (J2.1)</b> and the <b>J3.2 FC ground lead</b> during the sustained full-load interval. Pass at <b>≤1.00 A RMS per JST-SH contact</b>. Check J18.2 too if an RPM ground lead is fitted. [Rev D draft, pending WP08] Use a qualified bench if you lack a guarded load fixture.</li>
     <li><strong>ESC telemetry.</strong> If fitted, scope J2.4 relative to FC ground during that run. At nominal 3.3 V MCU supply, keep the signal within <b>−0.30 to +4.00 V</b>, confirm valid decoding through load steps, and check actual ESC signal level and power sequencing.</li>
   </ol>
   <h3>Before fitting the blades</h3>
@@ -545,7 +547,7 @@ save</pre>
       <tr><th scope="row">Servos dead or twitch at boot</th><td>Check J17 polarity, BEC startup and capacitor orientation. Check pin order S / + / G and the configured pulse centre and rate. Rev C uses output pull-downs during reset. Confirm the actual output with a scope before reattaching the load.</td></tr>
       <tr><th scope="row">Tail ESC silent or wrong response</th><td>Check J14.1 signal and J14.3 ground, motor 2 on A15 (<code>resource</code>) and Motorized tail selected in Mixer. Confirm the common PWM settings and both ESCs’ stop and arm ranges with blades off.</td></tr>
       <tr><th scope="row">No ESC telemetry</th><td>Verify UART7 RX on J2.4, the ESC’s telemetry protocol, wire order and ground. Check any 1 kΩ splice. Scope at the FC and confirm power sequencing and voltage during motor load.</td></tr>
-      <tr><th scope="row">Servo brownout or FC resets</th><td>Scope J17 and the farthest servo, check BEC dropout and verify pack sag, the 6.4 V cutoff, and the short 20 AWG or heavier BEC leads. Check J2.2 RMS current and main return wiring. An FC that stays connected can still have a collapsing servo rail.</td></tr>
+      <tr><th scope="row">Servo brownout or FC resets</th><td>Scope J17 and the farthest servo, check BEC dropout and verify pack sag, the 6.4 V cutoff, and the short 20 AWG or heavier BEC leads. Check that J2.2 is not connected, the J3.2 ground lead, J2.1 RMS current and the main return wiring. An FC that stays connected can still have a collapsing servo rail.</td></tr>
       <tr><th scope="row">Gyro movement reversed</th><td>Check the bottom-side flip and yaw alignment. Compare all three axes with the Setup display. Check physical gyro compensation separately from radio stick directions.</td></tr>
       <tr><th scope="row">RPM missing or unstable</th><td>Check J18.1 signal and J18.2 reference, source selection, pulse frequency and high time. Confirm the pulse count and gear ratio. Keep closed-loop governing off until the reading is reliable.</td></tr>
       <tr><th scope="row">Card or log missing</th><td>With power off, reseat the microSD card. Verify the Blackbox device in firmware. Rotorflight and INAV targets default to SD logging.</td></tr>
@@ -577,10 +579,10 @@ save</pre>
   <table>
     <thead><tr><th>Item</th><th>Rev C specification or installation limit</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Flight battery</th><td>1S–2S LiPo, 3.0–8.4 V. Engineering design range 2.8–9.0 V. Keep a 1S cell above 3.0 V under load and use J3. In the 2S heli harness installation use J2.1 only.</td></tr>
-      <tr><th scope="row">5 V regulator · TPS63061</th><td>Component ratings at 5 V output are 2 A in buck mode (VIN &lt;10 V) and 1.3 A in boost mode (VIN &gt;4 V). Average switch limit 2.25 A typical. Available board current depends on input, temperature and on-board loads. Boost capacity below 4 V needs validation.</td></tr>
+      <tr><th scope="row">Flight battery</th><td>1S–2S LiPo. 1S: power-up at ≥ 3.3 V under load (TPS630701 start-up needs ≥ 3.0 V at its input), running down to about 2.7 V (WP08 to confirm), J3 only. 2S: up to 8.4 V, design max 9.0 V. Heli: J2.2 not connected, FC ground through J3.2. [Rev D draft]</td></tr>
+      <tr><th scope="row">5 V regulator · TPS630701</th><td>Input 2.0–16 V once started, start-up needs ≥ 3.0 V (TI SLVSC58B §7.3, §7.5). Output current 2 A in buck and boost at VIN = 4 V. Average input current limit 3.05 A minimum (§7.5). Available board current depends on input, temperature and on-board loads. [Rev D draft]</td></tr>
       <tr><th scope="row">3.3 V regulator · AP63203</th><td>2 A component rating. The rail powers on-board electronics. USB-C also feeds this domain. TP4 is for measurement.</td></tr>
-      <tr><th scope="row">Peripheral 5 V · TPS2051C</th><td>0.5 A shared across J7/J8/J9. A short at minimum 1S can cause a reset. USB-only power runs the 3.3 V domain.</td></tr>
+      <tr><th scope="row">Peripheral 5 V · TPS2553</th><td>Current limit 417–526 mA (RILIM 56.2 kΩ, TI SLVS841G Eq. 1–3), shared across J7/J8/J9. The port-short behaviour at minimum 1S is to be confirmed by the WP08 simulation. [Rev D draft] USB-only power runs the 3.3 V domain.</td></tr>
       <tr><th scope="row">Servo rail · J17</th><td>External BEC, up to 8.4 V per fabrication guidance and within the connected servo specs. 2S heli bench target 4.8–8.4 V, tightened to the servos’ limits. Fit the 1000 µF/16 V capacitor and qualify BEC load and dropout.</td></tr>
       <tr><th scope="row">Signal outputs</th><td>Eight 3.3 V logic outputs. M1–M4 TIM1, M5–M7 TIM4, M8 TIM2. PWM and DShot choices depend on firmware and mapping.</td></tr>
       <tr><th scope="row">Peripheral connections</th><td>JST-SH 1.0 mm on J2, J7–J9, rated 1 A/contact with 28 AWG. Servo headers 2.54 mm. J16 u.FL RF. USB-C full speed. 4-bit microSD.</td></tr>
