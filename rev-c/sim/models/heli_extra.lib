@@ -1,0 +1,27 @@
+* AP63203 averaged buck for the system (heli) simulation: the TPS63061_AVG structure with AP63203 values.
+* DS41326: VOUT 3.3 V, 2 A continuous (current limit ~2.8 A assumed), UVLO 3.7 V rising / 3.3 V falling (approx.),
+* efficiency ~85 % at 0.4 A from 5 V. Buck only: valid while VIN > VOUT (the analysis checks VIN >= 3.8 V). No ripple.
+.subckt AP63203_AVG VIN EN VOUT GND
++ params: eta=0.85 isw=2.8 uvlo_f=3.3 hys=0.4 vref=3.3 kp=10 fz=5k
+.param ki={kp*6.2832*fz}
+* UVLO with hysteresis (threshold 2.2 V while off, 1.9 V while on) and EN (VIH 1.2 V)
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_f}+{hys}*(1-V(uvf))))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_ok ok GND V = V(uvf)*0.5*(1+tanh((V(EN,GND)-1.2)/0.02))
+* current capability (soft start fold-back below 1.2 V out, boost-mode limit)
+B_isw isw GND V = 0.4+({isw}-0.4)*min(1,max(V(VOUT,GND),0)/1.2)
+B_imax imax GND V = V(isw)*min(1,{eta}*max(V(VIN,GND),0)/max(V(VOUT,GND),1.2))
+* PI regulator; integrator state V(vi) is in amps (1 F), with anti-windup and reset while disabled
+B_e e GND V = {vref}-V(VOUT,GND)
+C_i vi GND 1
+B_int GND vi I = V(ok)*{ki}*V(e)*(V(e)>0 ? (V(vi)<V(imax) ? 1 : 0) : (V(vi)>0 ? 1 : 0)) - (1-V(ok))*V(vi)*1e3
+B_cmd cmd GND V = V(ok)*min(max(V(vi)+{kp}*V(e),0),V(imax))
+* modulator lag
+R_lag cmd io 1k
+C_lag io GND 1n
+B_out GND VOUT I = max(V(io),0)
+* input power = output power / eta, plus quiescent
+B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/({eta}*max(V(VIN,GND),0.5)) + 30u*V(ok)
+R_leak VOUT GND 1.5Meg
+.ends AP63203_AVG

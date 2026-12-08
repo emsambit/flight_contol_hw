@@ -1,0 +1,56 @@
+* FC-01 Rev C power-path models for KiCad 10 / ngspice. NOT vendor models.
+* Sources: TI SLVSA92C (TPS63061), AOS AO3401A datasheet, SMF9.0CA and BZT52C10 datasheet values. Assumptions are marked.
+
+* ------------------------------------------------------------------------------------------------------------------
+* TPS63061 averaged (cycle-averaged) buck-boost, fixed 5 V. Switching ripple is NOT modelled.
+* From SLVSA92C 7.5: VOUT 5 V; average inductor current limit ISW 2.25 A typ (2.0 min, 2.5 max);
+*   UVLO 1.9 V falling typ (1.8..2.2), 300 mV hysteresis; soft start: current limit ramps from 0.4 A until VOUT reaches 1.2 V;
+*   IOUT 2 A (buck), 1.3 A (boost, VIN > 4 V).
+* Boost-mode output limit follows IL = IIN: IOUT <= eta * ISW * VIN / VOUT. Buck mode: IOUT <= ISW.
+* Assumed: efficiency eta (flat), PI control with kp = 10 A/V and a 5 kHz integrator zero, 1 us modulator lag.
+* Pins: VIN EN VOUT GND
+.subckt TPS63061_AVG VIN EN VOUT GND
++ params: eta=0.87 isw=2.25 uvlo_f=1.9 hys=0.3 vref=5.0 kp=10 fz=5k
+.param ki={kp*6.2832*fz}
+* UVLO with hysteresis (threshold 2.2 V while off, 1.9 V while on) and EN (VIH 1.2 V)
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_f}+{hys}*(1-V(uvf))))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_ok ok GND V = V(uvf)*0.5*(1+tanh((V(EN,GND)-1.2)/0.02))
+* current capability (soft start fold-back below 1.2 V out, boost-mode limit)
+B_isw isw GND V = 0.4+({isw}-0.4)*min(1,max(V(VOUT,GND),0)/1.2)
+B_imax imax GND V = V(isw)*min(1,{eta}*max(V(VIN,GND),0)/max(V(VOUT,GND),1.2))
+* PI regulator; integrator state V(vi) is in amps (1 F), with anti-windup and reset while disabled
+B_e e GND V = {vref}-V(VOUT,GND)
+C_i vi GND 1
+B_int GND vi I = V(ok)*{ki}*V(e)*(V(e)>0 ? (V(vi)<V(imax) ? 1 : 0) : (V(vi)>0 ? 1 : 0)) - (1-V(ok))*V(vi)*1e3
+B_cmd cmd GND V = V(ok)*min(max(V(vi)+{kp}*V(e),0),V(imax))
+* modulator lag
+R_lag cmd io 1k
+C_lag io GND 1n
+B_out GND VOUT I = max(V(io),0)
+* input power = output power / eta, plus quiescent
+B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/({eta}*max(V(VIN,GND),0.5)) + 30u*V(ok)
+R_leak VOUT GND 1.5Meg
+.ends TPS63061_AVG
+
+* ------------------------------------------------------------------------------------------------------------------
+* AO3401A P-channel MOSFET (SOT-23), VDMOS fit. Datasheet: VDS -30 V, VGS +-12 V, VGS(th) -0.5..-1.3 V,
+* RDS(on) <= 50 mOhm at -4.5 V, <= 85 mOhm at -2.5 V; Ciss ~ 645 pF, Crss ~ 75 pF.
+* Fit: Vto -0.9 V, RDS(on) ~ 46 mOhm at -4.5 V and ~ 74 mOhm at -2.5 V. Body diode included.
+* Pins: D G S
+.subckt AO3401A D G S
+M1 D G S PAO3401
+.model PAO3401 VDMOS(pchan Vto=-0.9 Kp=12.5 Rd=0.012 Rs=0.012 Rg=5 lambda=0.01 Cgs=550p Cgdmax=250p Cgdmin=40p A=0.5
++ Cjo=300p Is=1e-11 N=1.1 Rb=0.02 BV=32)
+.ends AO3401A
+
+* ------------------------------------------------------------------------------------------------------------------
+* SMF9.0CA bidirectional TVS (SOD-123F): VRWM 9.0 V, VBR 10.0..11.1 V at 1 mA, VC 15.4 V at IPP 13 A (8/20 us).
+* Two anti-series junctions; dynamic resistance fitted to VC.
+* Pins: A1 A2
+.subckt SMF9V0CA A1 A2
+D1 A1 X DTVS
+D2 A2 X DTVS
+.model DTVS D(Is=1e-12 N=1.2 Rs=0.33 Bv=10.3 Ibv=1m Nbv=1.2 Cjo=600p)
+.ends SMF9V0CA
