@@ -9,6 +9,7 @@
   (lib (name "Connector_USB") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Connector_USB.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Crystal") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Crystal.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Diode_SMD") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Diode_SMD.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
+  (lib (name "FC01C_Packages") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01C_Packages.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "FC01C_Pads") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01C_Pads.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "FC01_Parts") (type "KiCad") (uri "${KIPRJMOD}/../libraries/FC01_Parts.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))
   (lib (name "Inductor_SMD") (type "KiCad") (uri "${KIPRJMOD}/../libraries/Inductor_SMD.pretty") (options "") (descr "FC-01 Rev C footprint snapshot"))

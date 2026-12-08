@@ -1,645 +1,908 @@
 {
  "C1": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "manufacturer": "Samsung Electro-Mechanics",
   "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "VBAT",
    "2": "VBAT_SNUB"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
  },
  "C10": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "BB_VAUX",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C11": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "BUCK_BST",
    "2": "BUCK_SW"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C12": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61E106KA73L",
   "pins": {
    "1": "REG3V3_IN",
    "2": "GND"
   },
-  "value": "10 uF 25 V"
+  "value": "10 uF 25 V",
+  "variant": ""
  },
  "C13": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": ""
  },
  "C14": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": ""
  },
  "C15": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "manufacturer": "Samsung Electro-Mechanics",
   "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
  },
  "C16": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "manufacturer": "Samsung Electro-Mechanics",
   "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
  },
  "C17": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C18": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C19": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C2": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "VBAT_SENSE",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C20": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C21": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C22": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM188R61A106KE69D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "10 uF 10 V"
+  "value": "10 uF 10 V",
+  "variant": ""
  },
  "C23": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A225KE95D",
   "pins": {
    "1": "VCORE",
    "2": "GND"
   },
-  "value": "2.2 uF"
+  "value": "2.2 uF",
+  "variant": ""
  },
  "C24": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A225KE95D",
   "pins": {
    "1": "VCORE",
    "2": "GND"
   },
-  "value": "2.2 uF"
+  "value": "2.2 uF",
+  "variant": ""
  },
  "C25": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "VDDA",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C26": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
    "1": "VDDA",
    "2": "GND"
   },
-  "value": "1 uF"
+  "value": "1 uF",
+  "variant": ""
  },
  "C27": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "NRST",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C28": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H150JA01D",
   "pins": {
    "1": "HSE_IN",
    "2": "GND"
   },
-  "value": "15 pF"
+  "value": "15 pF",
+  "variant": ""
  },
  "C29": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H150JA01D",
   "pins": {
    "1": "HSE_OUT",
    "2": "GND"
   },
-  "value": "15 pF"
+  "value": "15 pF",
+  "variant": ""
  },
  "C3": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71H103KA88D",
   "pins": {
    "1": "CUR_SENSE",
    "2": "GND"
   },
-  "value": "10 nF"
+  "value": "10 nF",
+  "variant": ""
  },
  "C30": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C31": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A225KE95D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "2.2 uF"
+  "value": "2.2 uF",
+  "variant": ""
  },
  "C32": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71H103KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "10 nF"
+  "value": "10 nF",
+  "variant": ""
  },
  "C33": {
+  "dnp": true,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "MAG_CAP",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": "MAG"
  },
  "C34": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "1 uF"
+  "value": "1 uF",
+  "variant": ""
  },
  "C35": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C36": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C37": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C38": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C39": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C4": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C40": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C41": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C42": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0603_1608Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM188R61A106KE69D",
   "pins": {
    "1": "+3V3",
    "2": "GND"
   },
-  "value": "10 uF 10 V"
+  "value": "10 uF 10 V",
+  "variant": ""
  },
  "C43": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A105KE15D",
   "pins": {
    "1": "RF_3V3",
    "2": "GND"
   },
-  "value": "1 uF"
+  "value": "1 uF",
+  "variant": ""
  },
  "C44": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "RF_3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C45": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "RF_3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C46": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "RF_3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C47": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "RF_3V3",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C48": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R61A104KA01D",
   "pins": {
    "1": "RF_DCOUPL",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C49": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H270JA01J",
   "pins": {
    "1": "RF_XQ1",
    "2": "GND"
   },
-  "value": "27 pF"
+  "value": "27 pF",
+  "variant": ""
  },
  "C5": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "VBAT",
    "2": "GND"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
  },
  "C50": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H270JA01J",
   "pins": {
    "1": "RF_XQ2",
    "2": "GND"
   },
-  "value": "27 pF"
+  "value": "27 pF",
+  "variant": ""
  },
  "C51": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H101JA01D",
   "pins": {
    "1": "RF_P",
    "2": "RF_P1"
   },
-  "value": "100 pF"
+  "value": "100 pF",
+  "variant": ""
  },
  "C52": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H1R0CA01D",
   "pins": {
    "1": "RF_P1",
    "2": "GND"
   },
-  "value": "1.0 pF"
+  "value": "1.0 pF",
+  "variant": ""
  },
  "C53": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H101JA01D",
   "pins": {
    "1": "RF_N",
    "2": "RF_N1"
   },
-  "value": "100 pF"
+  "value": "100 pF",
+  "variant": ""
  },
  "C54": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H1R0CA01D",
   "pins": {
    "1": "RF_N1",
    "2": "RF_J"
   },
-  "value": "1.0 pF"
+  "value": "1.0 pF",
+  "variant": ""
  },
  "C55": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GJM1555C1H1R8BB01D",
   "pins": {
    "1": "RF_J",
    "2": "GND"
   },
-  "value": "1.8 pF"
+  "value": "1.8 pF",
+  "variant": ""
  },
  "C56": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H1R5CA01D",
   "pins": {
    "1": "RF_ANT",
    "2": "GND"
   },
-  "value": "1.5 pF"
+  "value": "1.5 pF",
+  "variant": ""
  },
  "C57": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM155R71C104KA88D",
   "pins": {
    "1": "+5V",
    "2": "GND"
   },
-  "value": "100 nF"
+  "value": "100 nF",
+  "variant": ""
  },
  "C58": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "+5V_PORTS",
    "2": "GND"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
  },
  "C59": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM1555C1H221JA01D",
   "pins": {
    "1": "RPM",
    "2": "GND"
   },
-  "value": "220 pF"
+  "value": "220 pF",
+  "variant": ""
  },
  "C6": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61E226ME44L",
   "pins": {
    "1": "VBAT",
    "2": "GND"
   },
-  "value": "22 uF 25 V"
+  "value": "22 uF 25 V",
+  "variant": ""
+ },
+ "C60": {
+  "dnp": false,
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
+  "mpn": "GRM21BR61E226ME44L",
+  "pins": {
+   "1": "VBAT",
+   "2": "GND"
+  },
+  "value": "22 uF 25 V",
+  "variant": ""
+ },
+ "C61": {
+  "dnp": false,
+  "fp": "Capacitor_SMD:C_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
+  "mpn": "GRM155R71H103KA88D",
+  "pins": {
+   "1": "VBAT",
+   "2": "GND"
+  },
+  "value": "10 nF",
+  "variant": ""
+ },
+ "C62": {
+  "dnp": false,
+  "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
+  "mpn": "GRM21BR61E226ME44L",
+  "pins": {
+   "1": "+5V",
+   "2": "GND"
+  },
+  "value": "22 uF 25 V",
+  "variant": ""
+ },
+ "C63": {
+  "dnp": false,
+  "fp": "Capacitor_SMD:CP_Elec_8x6.9",
+  "manufacturer": "Panasonic",
+  "mpn": "25SVPF100M",
+  "pins": {
+   "1": "SERVO_V",
+   "2": "GND"
+  },
+  "value": "100 uF 25 V",
+  "variant": ""
  },
  "C7": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "+5V",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": ""
  },
  "C8": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "+5V",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": ""
  },
  "C9": {
+  "dnp": false,
   "fp": "Capacitor_SMD:C_0805_2012Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "GRM21BR61A226ME44L",
   "pins": {
    "1": "+5V",
    "2": "GND"
   },
-  "value": "22 uF 10 V"
+  "value": "22 uF 10 V",
+  "variant": ""
  },
  "D1": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-123F",
+  "manufacturer": "Littelfuse",
   "mpn": "SMF9.0CA",
   "pins": {
    "1": "VBAT",
    "2": "GND"
   },
-  "value": "SMF9.0CA"
+  "value": "SMF9.0CA",
+  "variant": ""
  },
  "D10": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-123F",
+  "manufacturer": "Littelfuse",
   "mpn": "SMF9.0CA",
   "pins": {
    "1": "VBAT_IN",
    "2": "GND"
   },
-  "value": "SMF9.0CA"
+  "value": "SMF9.0CA",
+  "variant": ""
  },
  "D11": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
+  "manufacturer": "Diodes Incorporated",
   "mpn": "SD09-7",
   "pins": {
    "1": "RPM_IN",
    "2": "GND"
   },
-  "value": "SD09-7"
+  "value": "SD09-7",
+  "variant": ""
  },
  "D12": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
+  "manufacturer": "Nexperia",
   "mpn": "BZX38450-B3V0X",
   "pins": {
    "1": "RPM",
    "2": "GND"
   },
-  "value": "BZX38450-B3V0"
+  "value": "BZX38450-B3V0",
+  "variant": ""
  },
  "D2": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
+  "manufacturer": "Jiangsu Changjiang Electronics (CJ)",
   "mpn": "B5819WS",
   "pins": {
    "1": "REG3V3_IN",
    "2": "USB_VBUS"
   },
-  "value": "B5819WS"
+  "value": "B5819WS",
+  "variant": ""
  },
  "D3": {
+  "dnp": false,
   "fp": "LED_SMD:LED_0603_1608Metric",
+  "manufacturer": "Wurth Elektronik",
   "mpn": "150060GS75000",
   "pins": {
    "1": "GND",
    "2": "LED_PWR_A"
   },
-  "value": "Green"
+  "value": "Green",
+  "variant": ""
  },
  "D4": {
+  "dnp": false,
   "fp": "LED_SMD:LED_0603_1608Metric",
+  "manufacturer": "Wurth Elektronik",
   "mpn": "150060AS75000",
   "pins": {
    "1": "GND",
    "2": "LED_STAT_A"
   },
-  "value": "Amber"
+  "value": "Amber",
+  "variant": ""
  },
  "D5": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
+  "manufacturer": "Jiangsu Changjiang Electronics (CJ)",
   "mpn": "B5819WS",
   "pins": {
    "1": "+5V",
    "2": "BUZZ_N"
   },
-  "value": "B5819WS"
+  "value": "B5819WS",
+  "variant": ""
  },
  "D6": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-123F",
+  "manufacturer": "Littelfuse",
   "mpn": "SMF9.0CA",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "SMF9.0CA"
+  "value": "SMF9.0CA",
+  "variant": ""
  },
  "D7": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
-  "mpn": "BZT52C10S",
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "BZT52C10S-7-F",
   "pins": {
    "1": "VBAT",
    "2": "PFET_G"
   },
-  "value": "BZT52C10S"
+  "value": "BZT52C10S",
+  "variant": ""
  },
  "D8": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
+  "manufacturer": "Jiangsu Changjiang Electronics (CJ)",
   "mpn": "B5819WS",
   "pins": {
    "1": "REG3V3_IN",
    "2": "+5V"
   },
-  "value": "B5819WS"
+  "value": "B5819WS",
+  "variant": ""
  },
  "D9": {
+  "dnp": false,
   "fp": "Diode_SMD:D_SOD-323",
-  "mpn": "BAT54WS",
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "BAT54WS-7-F",
   "pins": {
    "1": "CUR_DIV",
    "2": "GND"
   },
-  "value": "BAT54WS"
+  "value": "BAT54WS",
+  "variant": ""
  },
  "J1": {
+  "dnp": false,
   "fp": "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal",
+  "manufacturer": "Global Connector Technology",
   "mpn": "USB4105-GF-A",
   "pins": {
    "A1": "GND",
@@ -660,10 +923,13 @@
    "B9": "USB_VBUS",
    "SH": "GND"
   },
-  "value": "USB4105-GF-A"
+  "value": "USB4105-GF-A",
+  "variant": ""
  },
  "J10": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x05_P1.5mm_1.0x1.8mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "M1",
@@ -672,86 +938,113 @@
    "4": "M4",
    "5": "GND"
   },
-  "value": "M1-M4"
+  "value": "M1-M4",
+  "variant": ""
  },
  "J11": {
+  "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "manufacturer": "Samtec",
   "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M5",
    "2": "SERVO_V",
    "3": "GND"
   },
-  "value": "OUT 5"
+  "value": "OUT 5",
+  "variant": ""
  },
  "J12": {
+  "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "manufacturer": "Samtec",
   "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M6",
    "2": "SERVO_V",
    "3": "GND"
   },
-  "value": "OUT 6"
+  "value": "OUT 6",
+  "variant": ""
  },
  "J13": {
+  "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "manufacturer": "Samtec",
   "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M7",
    "2": "SERVO_V",
    "3": "GND"
   },
-  "value": "OUT 7"
+  "value": "OUT 7",
+  "variant": ""
  },
  "J14": {
+  "dnp": false,
   "fp": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
+  "manufacturer": "Samtec",
   "mpn": "TSW-103-07-L-S",
   "pins": {
    "1": "M8",
    "2": "SERVO_V",
    "3": "GND"
   },
-  "value": "OUT 8 / TAIL"
+  "value": "OUT 8 / TAIL",
+  "variant": ""
  },
  "J15": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "+5V",
    "2": "BUZZ_N"
   },
-  "value": "BUZZER"
+  "value": "BUZZER",
+  "variant": ""
  },
  "J16": {
+  "dnp": false,
   "fp": "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+  "manufacturer": "HRS(Hirose)",
   "mpn": "U.FL-R-SMT-1(10)",
   "pins": {
    "1": "RF_ANT",
    "2": "GND"
   },
-  "value": "ANT u.FL"
+  "value": "ANT u.FL",
+  "variant": ""
  },
  "J17": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x02_P3.0mm_2.0x2.8mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "SERVO PWR: SERVO+ GND"
+  "value": "SERVO PWR: SERVO+ GND",
+  "variant": ""
  },
  "J18": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "RPM_IN",
    "2": "GND"
   },
-  "value": "RPM: SIG GND"
+  "value": "RPM: SIG GND",
+  "variant": ""
  },
  "J2": {
+  "dnp": false,
   "fp": "Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal",
+  "manufacturer": "JST",
   "mpn": "SM08B-SRSS-TB",
   "pins": {
    "1": "VBAT_IN",
@@ -764,19 +1057,25 @@
    "8": "M4",
    "MP": "GND"
   },
-  "value": "ESC (JST-SH 8)"
+  "value": "ESC (JST-SH 8)",
+  "variant": ""
  },
  "J3": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x02_P3.0mm_2.2x3.0mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "VBAT_IN",
    "2": "GND"
   },
-  "value": "BAT 1S-2S"
+  "value": "BAT 1S-2S",
+  "variant": ""
  },
  "J4": {
+  "dnp": false,
   "fp": "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "+3V3",
@@ -786,20 +1085,26 @@
    "5": "GND",
    "6": "SWO"
   },
-  "value": "SWD (TC2030-NL)"
+  "value": "SWD (TC2030-NL)",
+  "variant": ""
  },
  "J5": {
+  "dnp": false,
   "fp": "FC01C_Pads:SolderPads_1x03_P1.5mm_1.0x1.8mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "GND",
    "2": "UART2_TX",
    "3": "UART2_RX"
   },
-  "value": "DEBUG UART"
+  "value": "DEBUG UART",
+  "variant": ""
  },
  "J6": {
+  "dnp": false,
   "fp": "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+  "manufacturer": "HRS(Hirose)",
   "mpn": "DM3AT-SF-PEJM5",
   "pins": {
    "1": "SD_D2",
@@ -814,10 +1119,13 @@
    "9": "GND",
    "SH": "GND"
   },
-  "value": "microSD"
+  "value": "microSD",
+  "variant": ""
  },
  "J7": {
+  "dnp": false,
   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+  "manufacturer": "JST",
   "mpn": "SM04B-SRSS-TB",
   "pins": {
    "1": "+5V_PORTS",
@@ -826,10 +1134,13 @@
    "4": "RC_TX",
    "MP": "GND"
   },
-  "value": "RC RX (JST-SH 4)"
+  "value": "RC RX (JST-SH 4)",
+  "variant": ""
  },
  "J8": {
+  "dnp": false,
   "fp": "Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal",
+  "manufacturer": "JST",
   "mpn": "SM06B-SRSS-TB",
   "pins": {
    "1": "+5V_PORTS",
@@ -840,10 +1151,13 @@
    "6": "I2C2_SDA",
    "MP": "GND"
   },
-  "value": "GPS (JST-SH 6)"
+  "value": "GPS (JST-SH 6)",
+  "variant": ""
  },
  "J9": {
+  "dnp": false,
   "fp": "Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal",
+  "manufacturer": "JST",
   "mpn": "SM04B-SRSS-TB",
   "pins": {
    "1": "+5V_PORTS",
@@ -852,476 +1166,659 @@
    "4": "UART8_TX",
    "MP": "GND"
   },
-  "value": "UART8 (JST-SH 4)"
+  "value": "UART8 (JST-SH 4)",
+  "variant": ""
  },
  "L1": {
+  "dnp": false,
   "fp": "Inductor_SMD:L_Coilcraft_XxL4020",
+  "manufacturer": "Coilcraft",
   "mpn": "XFL4020-102MEC",
   "pins": {
    "1": "BB_L1",
    "2": "BB_L2"
   },
-  "value": "1.0 uH"
+  "value": "1.0 uH",
+  "variant": ""
  },
  "L2": {
+  "dnp": false,
   "fp": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+  "manufacturer": "Coilcraft",
   "mpn": "XAL4030-332MEC",
   "pins": {
    "1": "BUCK_SW",
    "2": "+3V3"
   },
-  "value": "3.3 uH"
+  "value": "3.3 uH",
+  "variant": ""
  },
  "L3": {
+  "dnp": false,
   "fp": "Inductor_SMD:L_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "LQG15HS1N2S02D",
   "pins": {
    "1": "RF_P1",
    "2": "RF_J"
   },
-  "value": "1.2 nH"
+  "value": "1.2 nH",
+  "variant": ""
  },
  "L4": {
+  "dnp": false,
   "fp": "Inductor_SMD:L_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "LQG15HS1N2S02D",
   "pins": {
    "1": "RF_N1",
    "2": "GND"
   },
-  "value": "1.2 nH"
+  "value": "1.2 nH",
+  "variant": ""
  },
  "L5": {
+  "dnp": false,
   "fp": "Inductor_SMD:L_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "LQG15HS1N2S02D",
   "pins": {
    "1": "RF_J",
    "2": "RF_ANT"
   },
-  "value": "1.2 nH"
+  "value": "1.2 nH",
+  "variant": ""
  },
  "Q1": {
+  "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
+  "manufacturer": "Alpha & Omega Semiconductor",
   "mpn": "AO3401A",
   "pins": {
    "1": "PFET_G",
    "2": "VBAT",
    "3": "VBAT_IN"
   },
-  "value": "AO3401A"
+  "value": "AO3401A",
+  "variant": ""
  },
  "Q2": {
+  "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23",
+  "manufacturer": "Alpha & Omega Semicon",
   "mpn": "AO3400A",
   "pins": {
    "1": "BUZZ_G",
    "2": "GND",
    "3": "BUZZ_N"
   },
-  "value": "AO3400A"
+  "value": "AO3400A",
+  "variant": ""
  },
  "R1": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "PFET_G",
    "2": "GND"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R10": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "BOOT0",
    "2": "GND"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R11": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-071KL",
   "pins": {
    "1": "+3V3",
    "2": "LED_PWR_A"
   },
-  "value": "1 k"
+  "value": "1 k",
+  "variant": ""
  },
  "R12": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-071KL",
   "pins": {
    "1": "STATUS",
    "2": "LED_STAT_A"
   },
-  "value": "1 k"
+  "value": "1 k",
+  "variant": ""
  },
  "R13": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-075K1L",
   "pins": {
    "1": "CC1",
    "2": "GND"
   },
-  "value": "5.1 k 1%"
+  "value": "5.1 k 1%",
+  "variant": ""
  },
  "R14": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-075K1L",
   "pins": {
    "1": "CC2",
    "2": "GND"
   },
-  "value": "5.1 k 1%"
+  "value": "5.1 k 1%",
+  "variant": ""
  },
  "R15": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-073K3L",
   "pins": {
    "1": "USB_VBUS",
    "2": "USB_VBUS_SENSE"
   },
-  "value": "3.3 k 1%"
+  "value": "3.3 k 1%",
+  "variant": ""
  },
  "R16": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-075K6L",
   "pins": {
    "1": "USB_VBUS_SENSE",
    "2": "GND"
   },
-  "value": "5.6 k 1%"
+  "value": "5.6 k 1%",
+  "variant": ""
  },
  "R17": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "IMU_CS"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R18": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "BARO_CSB"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R19": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "+3V3",
    "2": "I2C1_SCL"
   },
-  "value": "4.7 k"
+  "value": "4.7 k",
+  "variant": ""
  },
  "R2": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0603_1608Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RL0603FR-070R47L",
   "pins": {
    "1": "VBAT_SNUB",
    "2": "GND"
   },
-  "value": "0.47R"
+  "value": "0.47R",
+  "variant": ""
  },
  "R20": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "+3V3",
    "2": "I2C1_SDA"
   },
-  "value": "4.7 k"
+  "value": "4.7 k",
+  "variant": ""
  },
  "R21": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "FLASH_CS"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R22": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0722RL",
   "pins": {
    "1": "SD_CLK",
    "2": "SD_CLK_CARD"
   },
-  "value": "22 R"
+  "value": "22 R",
+  "variant": ""
  },
  "R23": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_CMD"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R24": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_D0"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R25": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_D1"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R26": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_D2"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R27": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_D3"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R28": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0747KL",
   "pins": {
    "1": "+3V3",
    "2": "SD_DETECT"
   },
-  "value": "47 k"
+  "value": "47 k",
+  "variant": ""
  },
  "R29": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-072K2L",
   "pins": {
    "1": "+3V3",
    "2": "I2C2_SCL"
   },
-  "value": "2.2 k"
+  "value": "2.2 k",
+  "variant": ""
  },
  "R3": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0741K2L",
   "pins": {
    "1": "VBAT",
    "2": "VBAT_SENSE"
   },
-  "value": "41.2 k 1%"
+  "value": "41.2 k 1%",
+  "variant": ""
  },
  "R30": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-072K2L",
   "pins": {
    "1": "+3V3",
    "2": "I2C2_SDA"
   },
-  "value": "2.2 k"
+  "value": "2.2 k",
+  "variant": ""
  },
  "R31": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-07100KL",
   "pins": {
    "1": "M5",
    "2": "GND"
   },
-  "value": "100 k"
+  "value": "100 k",
+  "variant": ""
  },
  "R32": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-07100KL",
   "pins": {
    "1": "M6",
    "2": "GND"
   },
-  "value": "100 k"
+  "value": "100 k",
+  "variant": ""
  },
  "R33": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-07100KL",
   "pins": {
    "1": "M7",
    "2": "GND"
   },
-  "value": "100 k"
+  "value": "100 k",
+  "variant": ""
  },
  "R34": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "M8",
    "2": "GND"
   },
-  "value": "4.7 k"
+  "value": "4.7 k",
+  "variant": ""
  },
  "R35": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-07100RL",
   "pins": {
    "1": "BUZZER",
    "2": "BUZZ_G"
   },
-  "value": "100 R"
+  "value": "100 R",
+  "variant": ""
  },
  "R36": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-07100KL",
   "pins": {
    "1": "BUZZ_G",
    "2": "GND"
   },
-  "value": "100 k"
+  "value": "100 k",
+  "variant": ""
  },
  "R37": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "BLM15PX121SN1D",
   "pins": {
    "1": "+3V3",
    "2": "RF_3V3"
   },
-  "value": "Ferrite 120R@100MHz"
+  "value": "Ferrite 120R@100MHz",
+  "variant": ""
  },
  "R38": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0756KL",
   "pins": {
    "1": "RF_RBIAS",
    "2": "GND"
   },
-  "value": "56 k 1%"
+  "value": "56 k 1%",
+  "variant": ""
  },
  "R39": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "RF_CS"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "R4": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "VBAT_SENSE",
    "2": "GND"
   },
-  "value": "10 k 1%"
+  "value": "10 k 1%",
+  "variant": ""
  },
  "R40": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "RPM_IN",
    "2": "RPM"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
+ },
+ "R41": {
+  "dnp": false,
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
+  "mpn": "RC0402FR-0710KL",
+  "pins": {
+   "1": "VBAT",
+   "2": "BB_EN"
+  },
+  "value": "10 k 1%",
+  "variant": ""
+ },
+ "R42": {
+  "dnp": false,
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
+  "mpn": "AC0402FR-0756K2L",
+  "pins": {
+   "1": "BB_ILIM",
+   "2": "GND"
+  },
+  "value": "56.2 k 1%",
+  "variant": ""
  },
  "R5": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-074K7L",
   "pins": {
    "1": "ESC_CUR",
    "2": "CUR_DIV"
   },
-  "value": "4.7 k 1%"
+  "value": "4.7 k 1%",
+  "variant": ""
  },
  "R6": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "CUR_DIV",
    "2": "GND"
   },
-  "value": "10 k 1%"
+  "value": "10 k 1%",
+  "variant": ""
  },
  "R7": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "CUR_SENSE",
    "2": "GND"
   },
-  "value": "10 k 1%"
+  "value": "10 k 1%",
+  "variant": ""
  },
  "R8": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "Murata Electronics",
   "mpn": "BLM15PX121SN1D",
   "pins": {
    "1": "+3V3",
    "2": "VDDA"
   },
-  "value": "Ferrite 120R@100MHz"
+  "value": "Ferrite 120R@100MHz",
+  "variant": ""
  },
  "R9": {
+  "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
   "mpn": "RC0402FR-0710KL",
   "pins": {
    "1": "+3V3",
    "2": "NRST"
   },
-  "value": "10 k"
+  "value": "10 k",
+  "variant": ""
  },
  "SW1": {
+  "dnp": false,
   "fp": "Button_Switch_SMD:SW_SPST_PTS810",
+  "manufacturer": "C&K",
   "mpn": "PTS810SJM250SMTRLFS",
   "pins": {
    "1": "BOOT0",
    "2": "+3V3"
   },
-  "value": "BOOT"
+  "value": "BOOT",
+  "variant": ""
  },
  "TP1": {
+  "dnp": false,
   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "GND"
   },
-  "value": "GND"
+  "value": "GND",
+  "variant": ""
  },
  "TP2": {
+  "dnp": false,
   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "VBAT"
   },
-  "value": "VBAT"
+  "value": "VBAT",
+  "variant": ""
  },
  "TP3": {
+  "dnp": false,
   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "+5V"
   },
-  "value": "+5V"
+  "value": "+5V",
+  "variant": ""
  },
  "TP4": {
+  "dnp": false,
   "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+  "manufacturer": "",
   "mpn": "",
   "pins": {
    "1": "+3V3"
   },
-  "value": "+3V3"
+  "value": "+3V3",
+  "variant": ""
  },
  "U1": {
+  "dnp": false,
   "fp": "Package_QFP:LQFP-100_14x14mm_P0.5mm",
+  "manufacturer": "STMicroelectronics",
   "mpn": "STM32H743VIT6TR",
   "pins": {
    "1": "RF_SCK",
@@ -1425,28 +1922,38 @@
    "98": "UART8_TX",
    "99": "GND"
   },
-  "value": "STM32H743VIT6"
+  "value": "STM32H743VIT6",
+  "variant": ""
  },
  "U10": {
-  "fp": "Package_SON:Texas_S-PWSON-N10",
-  "mpn": "TPS63061DSCR",
+  "dnp": false,
+  "fp": "FC01C_Packages:TI_RNM0015A_VQFN-HR-15_2.5x3mm",
+  "manufacturer": "Texas Instruments",
+  "mpn": "TPS630701RNMR",
   "pins": {
-   "1": "BB_L1",
-   "10": "BB_L2",
-   "11": "GND",
-   "2": "VBAT",
-   "3": "VBAT",
-   "4": "VBAT",
-   "5": null,
-   "6": "BB_VAUX",
-   "7": "GND",
+   "1": "GND",
+   "10": "GND",
+   "11": "BB_L1",
+   "12": "VBAT",
+   "13": "VBAT",
+   "14": "BB_EN",
+   "15": "GND",
+   "2": null,
+   "3": "BB_VAUX",
+   "4": "GND",
+   "5": "+5V",
+   "6": null,
+   "7": "+5V",
    "8": "+5V",
-   "9": "+5V"
+   "9": "BB_L2"
   },
-  "value": "TPS63061DSCR"
+  "value": "TPS630701RNMR",
+  "variant": ""
  },
  "U11": {
+  "dnp": false,
   "fp": "Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm",
+  "manufacturer": "Texas Instruments",
   "mpn": "CC2500RGPR",
   "pins": {
    "1": "RF_SCK",
@@ -1471,10 +1978,13 @@
    "8": "RF_XQ1",
    "9": "RF_3V3"
   },
-  "value": "CC2500RGPR"
+  "value": "CC2500RGPR",
+  "variant": ""
  },
  "U12": {
+  "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "manufacturer": "Texas Instruments",
   "mpn": "TS5A3160DBVR",
   "pins": {
    "1": null,
@@ -1484,22 +1994,29 @@
    "5": "+3V3",
    "6": "GND"
   },
-  "value": "TS5A3160DBVR"
+  "value": "TS5A3160DBVR",
+  "variant": ""
  },
  "U13": {
-  "fp": "Package_TO_SOT_SMD:SOT-23-5",
-  "mpn": "TPS2051CDBVR",
+  "dnp": false,
+  "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "manufacturer": "Texas Instruments",
+  "mpn": "TPS2553DBVR",
   "pins": {
-   "1": "+5V_PORTS",
+   "1": "+5V",
    "2": "GND",
-   "3": null,
-   "4": "+5V",
-   "5": "+5V"
+   "3": "+5V",
+   "4": null,
+   "5": "BB_ILIM",
+   "6": "+5V_PORTS"
   },
-  "value": "TPS2051CDBVR"
+  "value": "TPS2553DBVR",
+  "variant": ""
  },
  "U2": {
+  "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "manufacturer": "TECH PUBLIC",
   "mpn": "USBLC6-2SC6",
   "pins": {
    "1": "USB_DP",
@@ -1509,10 +2026,13 @@
    "5": "USB_VBUS",
    "6": "USB_DP"
   },
-  "value": "USBLC6-2SC6"
+  "value": "USBLC6-2SC6",
+  "variant": ""
  },
  "U3": {
+  "dnp": false,
   "fp": "Package_TO_SOT_SMD:SOT-23-6",
+  "manufacturer": "Diodes Incorporated",
   "mpn": "AP63203WU-7",
   "pins": {
    "1": "+3V3",
@@ -1522,10 +2042,13 @@
    "5": "BUCK_SW",
    "6": "BUCK_BST"
   },
-  "value": "AP63203WU-7"
+  "value": "AP63203WU-7",
+  "variant": ""
  },
  "U4": {
+  "dnp": false,
   "fp": "FC01_Parts:TMP117_DRV_NoExposedPadPaste",
+  "manufacturer": "Texas Instruments",
   "mpn": "TMP117AIDRVR",
   "pins": {
    "1": "I2C1_SCL",
@@ -1536,10 +2059,13 @@
    "6": "I2C1_SDA",
    "7": "GND"
   },
-  "value": "TMP117AIDRVR"
+  "value": "TMP117AIDRVR",
+  "variant": ""
  },
  "U6": {
+  "dnp": false,
   "fp": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+  "manufacturer": "Winbond Elec",
   "mpn": "W25Q128JVSIQ",
   "pins": {
    "1": "FLASH_CS",
@@ -1551,10 +2077,13 @@
    "7": "+3V3",
    "8": "+3V3"
   },
-  "value": "W25Q128JVSIQ"
+  "value": "W25Q128JVSIQ",
+  "variant": ""
  },
  "U7": {
+  "dnp": false,
   "fp": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+  "manufacturer": "TDK InvenSense",
   "mpn": "ICM-42688-P",
   "pins": {
    "1": "IMU_MISO",
@@ -1572,10 +2101,13 @@
    "8": "+3V3",
    "9": "GND"
   },
-  "value": "ICM-42688-P"
+  "value": "ICM-42688-P",
+  "variant": ""
  },
  "U8": {
+  "dnp": true,
   "fp": "FC01_Parts:MMC5983MA_LGA16",
+  "manufacturer": "MEMSIC",
   "mpn": "MMC5983MA",
   "pins": {
    "1": "I2C1_SCL",
@@ -1595,11 +2127,14 @@
    "8": null,
    "9": "GND"
   },
-  "value": "MMC5983MA"
+  "value": "MMC5983MA",
+  "variant": "MAG"
  },
  "U9": {
+  "dnp": false,
   "fp": "FC01_Parts:BMP390_LGA-10_2x2mm",
-  "mpn": "BMP388",
+  "manufacturer": "Bosch Sensortec",
+  "mpn": "BMP390",
   "pins": {
    "1": "+3V3",
    "10": "+3V3",
@@ -1612,10 +2147,13 @@
    "8": "GND",
    "9": "GND"
   },
-  "value": "BMP388"
+  "value": "BMP390",
+  "variant": ""
  },
  "Y1": {
+  "dnp": false,
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "manufacturer": "YXC Crystal Oscillators",
   "mpn": "X32258MOB4SI",
   "pins": {
    "1": "HSE_IN",
@@ -1623,10 +2161,13 @@
    "3": "HSE_OUT",
    "4": "GND"
   },
-  "value": "8 MHz"
+  "value": "8 MHz",
+  "variant": ""
  },
  "Y2": {
+  "dnp": false,
   "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+  "manufacturer": "YXC Crystal Oscillators",
   "mpn": "X322526MQB4SI",
   "pins": {
    "1": "RF_XQ1",
@@ -1634,6 +2175,7 @@
    "3": "RF_XQ2",
    "4": "GND"
   },
-  "value": "26 MHz"
+  "value": "26 MHz",
+  "variant": ""
  }
 }

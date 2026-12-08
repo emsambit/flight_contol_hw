@@ -53,7 +53,7 @@ SYMS = {
     "L": ("revb", "L1"), "TestPoint": ("revb", "TP1"),
     "TPS63061": ("Regulator_Switching", "TPS63061"), "Micro_SD_Card_Det_Hirose_DM3AT": ("Connector", "Micro_SD_Card_Det_Hirose_DM3AT"),
     "Crystal_GND24": ("Device", "Crystal_GND24"), "D_TVS": ("Device", "D_TVS"), "D_Schottky": ("Device", "D_Schottky"),
-    "D_Zener": ("Device", "D_Zener"),
+    "D_Zener": ("Device", "D_Zener"), "C_Polarized": ("Device", "C_Polarized"),
     "Q_PMOS_GSD": ("Transistor_FET", "Q_PMOS_GSD"), "Q_NMOS_GSD": ("Transistor_FET", "Q_NMOS_GSD"),
     "SolderJumper_3_Bridged12": ("Jumper", "SolderJumper_3_Bridged12"),
     "Conn_01x02": ("Connector_Generic", "Conn_01x02"), "Conn_01x03": ("Connector_Generic", "Conn_01x03"),
@@ -73,24 +73,37 @@ def libtext(src):
 def rename_symbol(b, old, new):
     b = b.replace('(symbol "%s"' % old, '(symbol "%s"' % new, 1)
     return re.sub(r'\(symbol "%s_(\d+)_(\d+)"' % re.escape(old), lambda m: '(symbol "%s_%s_%s"' % (new, m.group(1), m.group(2)), b)
-FLAT = {
-    # TI SLVSAU6 Table 5-2 (DBV): 1 OUT, 2 GND, 3 /FLT (open drain), 4 EN (TPS2051C: active high), 5 IN
-    "TPS2051CDBV": ((1, "OUT", "power_out", 10.16, 2.54, 180), (2, "GND", "power_in", 0, -7.62, 90),
-                    (3, "~{FLT}", "open_collector", 10.16, -2.54, 180), (4, "EN", "input", -10.16, -2.54, 0),
-                    (5, "IN", "power_in", -10.16, 2.54, 0)),
+FLAT = {   # local symbol -> {"pins": ((number, name, type, x, y, angle), ...), optional "box" (x0, y0, x1, y1), "ref_y", "value_y"}
+    # CR-WP02-01 r2 (D-03): TI SLVS841G (TPS2552/53) DBV pin table: 1 IN, 2 GND, 3 EN (TPS2553: active high),
+    # 4 /FAULT (open drain), 5 ILIM, 6 OUT. Replaces the TPS2051CDBV symbol (TI SLVSAU6), no longer used.
+    "TPS2553DBV": {"pins": ((1, "IN", "power_in", -10.16, 2.54, 0), (2, "GND", "power_in", 0, -7.62, 90),
+                            (3, "EN", "input", -10.16, -2.54, 0), (4, "~{FAULT}", "open_collector", 10.16, -2.54, 180),
+                            (5, "ILIM", "input", 10.16, 0, 180), (6, "OUT", "power_out", 10.16, 2.54, 180))},
+    # CR-WP02-01 r2 (D-02 amended): TI SLVSC58B section 6 Pin Functions, TPS630701 in RNM0015A (VQFN-HR 15). The second VOUT
+    # pin (8) is typed passive so that the two VOUT pins of one device on one net raise no power_out/power_out ERC conflict.
+    "TPS630701": {"pins": ((12, "VIN", "power_in", -12.7, 10.16, 0), (13, "VIN", "power_in", -12.7, 7.62, 0),
+                           (14, "EN", "input", -12.7, 2.54, 0), (1, "PS/SYNC", "input", -12.7, 0, 0),
+                           (15, "VSEL", "input", -12.7, -2.54, 0), (11, "L1", "passive", -12.7, -7.62, 0),
+                           (7, "VOUT", "power_out", 12.7, 10.16, 180), (8, "VOUT", "passive", 12.7, 7.62, 180),
+                           (5, "FB", "input", 12.7, 2.54, 180), (6, "FB2", "input", 12.7, 0, 180),
+                           (2, "PG", "open_collector", 12.7, -2.54, 180), (3, "VAUX", "passive", 12.7, -5.08, 180),
+                           (9, "L2", "passive", 12.7, -7.62, 180),
+                           (4, "GND", "power_in", -2.54, -15.24, 90), (10, "PGND", "power_in", 2.54, -15.24, 90)),
+                  "box": (-10.16, 12.7, 10.16, -12.7), "ref_y": 15.24, "value_y": -17.78},
 }
 def flat_symbol(local):
     if local in FLAT:
+        spec = FLAT[local]; x0, y0, x1, y1 = spec.get("box", (-7.62, 5.08, 7.62, -5.08))
         effects = '(effects (font (size 1.27 1.27)))'
         pins = " ".join(
             f'(pin {kind} line (at {x} {y} {angle}) (length 2.54) '
             f'(name "{name}" {effects}) (number "{number}" {effects}))'
-            for number, name, kind, x, y, angle in FLAT[local])
+            for number, name, kind, x, y, angle in spec["pins"])
         return (
             f'(symbol "{local}" (in_bom yes) (on_board yes) '
-            f'(property "Reference" "U" (at 0 7.62 0) {effects}) '
-            f'(property "Value" "{local}" (at 0 -10.16 0) {effects}) '
-            f'(symbol "{local}_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) '
+            f'(property "Reference" "U" (at 0 {spec.get("ref_y", 7.62)} 0) {effects}) '
+            f'(property "Value" "{local}" (at 0 {spec.get("value_y", -10.16)} 0) {effects}) '
+            f'(symbol "{local}_0_1" (rectangle (start {x0} {y0}) (end {x1} {y1}) '
             f'(stroke (width 0.254) (type default)) (fill (type background)))) '
             f'(symbol "{local}_1_1" {pins}))'
         )
@@ -150,7 +163,8 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "Inductor_SMD": [("L_Coilcraft_XAL4020-XXX", "revb"), ("L_Coilcraft_XxL4020", "stock"), ("L_0402_1005Metric", "stock")],
     "Package_DFN_QFN": [("Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm", "stock")],
     "Connector_Coaxial": [("U.FL_Hirose_U.FL-R-SMT-1_Vertical", "stock")],
-    "Capacitor_SMD": [("C_0402_1005Metric", "stock"), ("C_0603_1608Metric", "revb"), ("C_0805_2012Metric", "revb"), ("C_1206_3216Metric", "stock")],
+    "Capacitor_SMD": [("C_0402_1005Metric", "stock"), ("C_0603_1608Metric", "revb"), ("C_0805_2012Metric", "revb"), ("C_1206_3216Metric", "stock"),
+                      ("CP_Elec_8x6.9", "stock")],   # C_SB (CR-WP03-01 r2, owner 2026-12-08): Panasonic E7 case 8.0 x 6.9 mm
     "Resistor_SMD": [("R_0402_1005Metric", "stock"), ("R_0603_1608Metric", "revb")],
     "TestPoint": [("TestPoint_Pad_D1.0mm", "stock")],
     "Button_Switch_SMD": [("SW_SPST_PTS810", "stock")],
@@ -190,7 +204,66 @@ GEN_FP = {"FC01C_Pads": {
     "SolderPads_1x03_P1.5mm_1.0x1.8mm": (3, 1.5, 1.0, 1.8, "Servo output / debug UART"),
     "SolderPads_1x05_P1.5mm_1.0x1.8mm": (5, 1.5, 1.0, 1.8, "Motor outputs 1-4 + GND"),
 }}
+# CR-WP02-01 r2 / CR-WP02-02 r2: U10 TPS630701RNMR land. KiCad 10.0.8 has no RNM0015A footprint. Source: TI SLVSC58B mechanical
+# pages, RNM0015A "Example Board Layout" and "Example Stencil Design", drawing 4222000/B 03/2020 (top view, mm, origin = package
+# centre, +y down). Coordinates were read from the drawing's vector geometry (scale 20:1 and 30:1, calibrated on the 0.5 mm pitch)
+# and agree with every labelled dimension: 8X (0.6) x 8X (0.25), 5X (0.5) pitch, (1.15), 2X (0.725), 2X (0.775), (2.8), (1.7),
+# 2X (1.35), 2X (0.75), 4X (0.6); stencil 4X (0.575), 2X (0.388), 2X (1.163), 2X (0.72), (0.14), (1.06).
+#  - Pads 1-6, 14, 15: non-solder-mask-defined, metal 0.6 x 0.25 (R0.05), mask opening +0.05 all round, paste = metal.
+#  - Pads 7-13: solder-mask-defined. Copper = "metal under solder mask" outline (R0.1); mask opening 0.05 inside it (R0.05).
+#    Pins 7/8 (VOUT) and 12/13 (VIN) share one metal land 0.85 x 0.70 whose mask opening is a U (two 0.25 x 0.60 fingers joined
+#    by a 0.75 x 0.25 bar). Modelled as pad 8 / 12 = the whole metal land, pad 7 / 13 = the finger inside it (same net), plus a
+#    mask-only and a paste-only aperture pad carrying the U outline (corners square; drawing R0.05 / 0.05 chamfer).
+#  - Paste for pads 9-11: two chamfered apertures each per the stencil drawing (0.125 mm stencil). No exposed pad.
+def rnm0015a_fp(name):
+    e = '(effects (font (size 0.8 0.8) (thickness 0.12)))'
+    out = []
+    def rr(num, x, y, w, h, r, layers, extra=""):
+        out.append(f'\t(pad "{num}" smd roundrect (at {x:g} {y:g}) (size {w:g} {h:g}) (layers {layers}) '
+                   f'(roundrect_rratio {r / min(w, h):.6f}){extra})')
+    NSMD = '"F.Cu" "F.Paste" "F.Mask"'
+    for n, y in ((1, -0.75), (2, -0.25), (3, 0.25), (4, 0.75)): rr(n, -1.15, y, 0.6, 0.25, 0.05, NSMD, " (solder_mask_margin 0.05)")
+    for n, x, y in ((5, -0.725, 1.4), (6, -0.225, 1.4), (14, -0.225, -1.4), (15, -0.725, -1.4)):
+        rr(n, x, y, 0.25, 0.6, 0.05, NSMD, " (solder_mask_margin 0.05)")
+    for n, x, y, w in ((9, 0.775, 0.5, 1.45), (10, 0.6, 0.0, 1.8), (11, 0.775, -0.5, 1.45)):
+        rr(n, x, y, w, 0.35, 0.1, '"F.Cu" "F.Mask"', " (solder_mask_margin -0.05)")
+    for y in (-0.5, 0.5):
+        for x, w in ((0.3875, 0.575), (1.1625, 0.575)):
+            out.append(f'\t(pad "" smd roundrect (at {x:g} {y:g}) (size {w:g} 0.25) (layers "F.Paste") (roundrect_rratio 0) '
+                       f'(chamfer_ratio 0.2) (chamfer top_left top_right bottom_left bottom_right))')
+    for x, w in ((0.14, 0.72), (1.06, 0.72)):
+        out.append(f'\t(pad "" smd roundrect (at {x:g} 0) (size {w:g} 0.25) (layers "F.Paste") (roundrect_rratio 0) '
+                   f'(chamfer_ratio 0.2) (chamfer top_left top_right bottom_left bottom_right))')
+    for land, finger, s in (("12", "13", -1), ("8", "7", 1)):
+        rr(land, 0.525, 1.4 * s, 0.85, 0.7, 0.1, '"F.Cu"')
+        out.append(f'\t(pad "{finger}" smd rect (at 0.275 {1.4 * s:g}) (size 0.25 0.6) (layers "F.Cu"))')
+        u = [(0.15, 1.10), (0.90, 1.10), (0.90, 1.70), (0.65, 1.70), (0.65, 1.35), (0.40, 1.35), (0.40, 1.70), (0.15, 1.70)]
+        pts = " ".join(f"(xy {x - 0.275:g} {(y - 1.4) * s:g})" for x, y in u)
+        for layer in ("F.Mask", "F.Paste"):
+            out.append(f'\t(pad "" smd custom (at 0.275 {1.4 * s:g}) (size 0.25 0.25) (layers "{layer}") '
+                       f'(options (clearance outline) (anchor rect)) (primitives (gr_poly (pts {pts}) (width 0) (fill yes))))')
+    return f'''(footprint "{name}"
+\t(version 20241229)
+\t(generator "fc01c_gen")
+\t(layer "F.Cu")
+\t(descr "TI RNM0015A VQFN-HR 15 pins, 2.5 x 3.0 mm, no exposed pad (TPS63070/TPS630701/TPS630702). Land and stencil per TI SLVSC58B, RNM0015A Example Board Layout / Example Stencil Design, drawing 4222000/B 03/2020 (generated by rev-c/tools/gen_revc.py)")
+\t(tags "VQFN-HR RNM0015A TPS630701 TPS63070")
+\t(attr smd)
+\t(property "Reference" "REF**" (at 0 -2.5 0) (layer "F.SilkS") {e})
+\t(property "Value" "{name}" (at 0 2.5 0) (layer "F.Fab") {e})
+\t(fp_poly (pts (xy -0.75 -1.5) (xy 1.25 -1.5) (xy 1.25 1.5) (xy -1.25 1.5) (xy -1.25 -1)) (stroke (width 0.1) (type default)) (fill no) (layer "F.Fab"))
+\t(fp_rect (start -1.75 -2) (end 1.75 2) (stroke (width 0.05) (type default)) (fill no) (layer "F.CrtYd"))
+\t(fp_circle (center -1.35 -1.35) (end -1.25 -1.35) (stroke (width 0.1) (type default)) (fill yes) (layer "F.SilkS"))
+\t(fp_text user "${{REFERENCE}}" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.5 0.5) (thickness 0.08))))
+{chr(10).join(out)}
+)
+'''
+GEN_PKG = {"FC01C_Packages": {"TI_RNM0015A_VQFN-HR-15_2.5x3mm": rnm0015a_fp}}
 def build_footprints():
+    for lib, items in GEN_PKG.items():
+        d = os.path.join(LIBDIR, lib + ".pretty"); os.makedirs(d, exist_ok=True)
+        for name, fn in items.items():
+            open(os.path.join(d, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(fn(name))
     for lib, items in FP_SRC.items():
         d = os.path.join(LIBDIR, lib + ".pretty"); os.makedirs(d, exist_ok=True)
         for fp, src in items:
@@ -202,17 +275,60 @@ def build_footprints():
         d = os.path.join(LIBDIR, lib + ".pretty"); os.makedirs(d, exist_ok=True)
         for name, (n, p, w, h, lab) in items.items():
             open(os.path.join(d, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n").write(pad_fp(name, n, p, w, h, lab))
-    return sorted(list(FP_SRC) + list(GEN_FP))
+    return sorted(list(FP_SRC) + list(GEN_FP) + list(GEN_PKG))
 
 # ----------------------------------------------------------------------------------------------- the design
 FP = {"C0402": "Capacitor_SMD:C_0402_1005Metric", "C0603": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
       "C1206": "Capacitor_SMD:C_1206_3216Metric", "R0402": "Resistor_SMD:R_0402_1005Metric", "R0603": "Resistor_SMD:R_0603_1608Metric"}
-PARTS = []      # dicts: ref, sym, value, fp, mpn, pins{number: net}, group
+PARTS = []      # dicts: ref, sym, value, fp, mpn, mfr, pins{number: net}, group
 _auto = {"C": 0, "R": 0}
-def part(ref, sym, value, fp, mpn, pins, group):
+# CR-WP04-02 r3 (D-10, owner 2026-12-08): every BOM line names its manufacturer. Source: rev-c/requirements/APPROVED_PARTS.md
+# (WP04, D-10 approved) section 1 "Manufacturer (JLC-reported)" column; where a CR names the maker (CR-WP04-02 r2/r3,
+# CR-WP04-01 r2, CR-WP04-08 r3, CR-WP02-01 r2) that name is used. D11/D12 have no JLC listing ("n/a"): the maker of the MPN
+# (Diodes SD09 datasheet / Nexperia BZX38450 datasheet, both cited in APPROVED_PARTS A-05/A-06) is used.
+MFR = {
+    "CL31A226KAHNNNE": "Samsung Electro-Mechanics",
+    "GRM155R71C104KA88D": "Murata Electronics", "GRM155R71H103KA88D": "Murata Electronics", "GRM21BR61E226ME44L": "Murata Electronics",
+    "GRM21BR61A226ME44L": "Murata Electronics", "GRM21BR61E106KA73L": "Murata Electronics", "GRM188R61A106KE69D": "Murata Electronics",
+    "GRM155R61A225KE95D": "Murata Electronics", "GRM155R61A105KE15D": "Murata Electronics", "GRM1555C1H150JA01D": "Murata Electronics",
+    "GRM155R61A104KA01D": "Murata Electronics", "GRM1555C1H270JA01J": "Murata Electronics", "GRM1555C1H101JA01D": "Murata Electronics",
+    "GRM1555C1H1R0CA01D": "Murata Electronics", "GJM1555C1H1R8BB01D": "Murata Electronics", "GRM1555C1H1R5CA01D": "Murata Electronics",
+    "GRM1555C1H221JA01D": "Murata Electronics", "BLM15PX121SN1D": "Murata Electronics", "LQG15HS1N2S02D": "Murata Electronics",
+    "SMF9.0CA": "Littelfuse",                                   # D1, D6, D10: CR-WP04-02 r3 (Littelfuse C1851351)
+    "B5819WS": "Jiangsu Changjiang Electronics (CJ)",           # D2, D5, D8: CR-WP04-02 r2 (CJ C22624)
+    "BZT52C10S-7-F": "Diodes Incorporated",                     # D7: CR-WP04-02 r2, CR-WP02-01 r2 section 3 (C260895)
+    "BAT54WS-7-F": "Diodes Incorporated",                       # D9: CR-WP04-02 r2 (C124205)
+    "AO3401A": "Alpha & Omega Semiconductor",                   # Q1: CR-WP04-02 r2 (AOS C15127, not UMW C347476)
+    "AO3400A": "Alpha & Omega Semicon",
+    "150060GS75000": "Wurth Elektronik", "150060AS75000": "Wurth Elektronik",
+    "SD09-7": "Diodes Incorporated", "BZX38450-B3V0X": "Nexperia",
+    "USB4105-GF-A": "Global Connector Technology",
+    "SM08B-SRSS-TB": "JST", "SM06B-SRSS-TB": "JST", "SM04B-SRSS-TB": "JST",
+    "DM3AT-SF-PEJM5": "HRS(Hirose)", "U.FL-R-SMT-1(10)": "HRS(Hirose)", "TSW-103-07-L-S": "Samtec",
+    "XFL4020-102MEC": "Coilcraft", "XAL4030-332MEC": "Coilcraft",
+    "RC0402FR-0710KL": "YAGEO", "RL0603FR-070R47L": "YAGEO", "RC0402FR-0741K2L": "YAGEO", "RC0402FR-074K7L": "YAGEO",
+    "RC0402FR-071KL": "YAGEO", "RC0402FR-075K1L": "YAGEO", "RC0402FR-073K3L": "YAGEO", "RC0402FR-075K6L": "YAGEO",
+    "RC0402FR-0722RL": "YAGEO", "RC0402FR-0747KL": "YAGEO", "RC0402FR-072K2L": "YAGEO", "RC0402FR-07100KL": "YAGEO",
+    "RC0402FR-07100RL": "YAGEO", "RC0402FR-0756KL": "YAGEO",
+    "PTS810SJM250SMTRLFS": "C&K", "STM32H743VIT6TR": "STMicroelectronics", "USBLC6-2SC6": "TECH PUBLIC",
+    "AP63203WU-7": "Diodes Incorporated", "TMP117AIDRVR": "Texas Instruments", "W25Q128JVSIQ": "Winbond Elec",
+    "ICM-42688-P": "TDK InvenSense", "MMC5983MA": "MEMSIC", "BMP390": "Bosch Sensortec",
+    "CC2500RGPR": "Texas Instruments", "TS5A3160DBVR": "Texas Instruments",
+    "TPS630701RNMR": "Texas Instruments", "TPS2553DBVR": "Texas Instruments",   # CR-WP02-01 r2 / CR-WP04-08 r3 (C2876599, C55266)
+    "AC0402FR-0756K2L": "YAGEO",                                                # R_ILIM, CR-WP04-08 r3 (C227142)
+    "X32258MOB4SI": "YXC Crystal Oscillators", "X322526MQB4SI": "YXC Crystal Oscillators",
+    "25SVPF100M": "Panasonic",   # C_SB: owner ruling 2026-12-08 (STATUS.md wave-1 exit), APPROVED_PARTS W1-08 / A3-05 option 2 (C136279)
+}
+# CR-WP04-03 r2 (D-10, owner 2026-12-08: "default build STD (U8/C33 DNP)"): build variants from one schematic.
+# A part with variant="MAG" is fitted only in the MAG build; in the default STD build it is emitted (dnp yes) (in_bom no).
+# Footprints, nets and placement stay identical in both builds. WP09 derives the MAG BOM/CPL from design.json ("variant").
+BUILD = "STD"
+def part(ref, sym, value, fp, mpn, pins, group, variant=""):
     if ref in _auto: _auto[ref] += 1; ref = f"{ref}{_auto[ref]}"
-    PARTS.append(dict(ref=ref, sym=sym, value=value, fp=fp, mpn=mpn, pins=pins, group=group)); return ref
-def cap(a, b, val, fp, mpn, group): return part("C", "C", val, FP[fp], mpn, {"1": a, "2": b}, group)
+    if mpn and mpn not in MFR: raise SystemExit(f"{ref}: no manufacturer for MPN {mpn} (CR-WP04-02: every BOM line names its maker)")
+    PARTS.append(dict(ref=ref, sym=sym, value=value, fp=fp, mpn=mpn, mfr=MFR.get(mpn, ""), pins=pins, group=group,
+                      variant=variant, dnp=bool(variant) and variant != BUILD)); return ref
+def cap(a, b, val, fp, mpn, group, variant=""): return part("C", "C", val, FP[fp], mpn, {"1": a, "2": b}, group, variant)
 def res(a, b, val, fp, mpn, group): return part("R", "R", val, FP[fp], mpn, {"1": a, "2": b}, group)
 C100N = ("100 nF", "C0402", "GRM155R71C104KA88D"); C10N = ("10 nF", "C0402", "GRM155R71H103KA88D")
 C1U = ("1 uF", "C0402", "GRM155R61A105KE15D"); C2U2 = ("2.2 uF", "C0402", "GRM155R61A225KE95D")
@@ -230,7 +346,8 @@ def design():
     res("PFET_G", G, "10 k", "R0402", "RC0402FR-0710KL", "power")
     # Review 2026-12-03: clamp Q1 VGS. A VBAT spike up to the TVS clamp (~15.4 V) would exceed the AO3401A's +-12 V gate rating;
     # the Zener holds |VGS| <= ~10 V (10 k above limits its current).
-    part("D7", "D_Zener", "BZT52C10S", "Diode_SMD:D_SOD-323", "BZT52C10S", {"1": "VBAT", "2": "PFET_G"}, "power")
+    # D7 source: Diodes BZT52C10S-7-F (DS30093 Rev 20-2), C260895 (CR-WP02-01 r2 section 3, CR-WP04-02 r2); footprint and net unchanged.
+    part("D7", "D_Zener", "BZT52C10S", "Diode_SMD:D_SOD-323", "BZT52C10S-7-F", {"1": "VBAT", "2": "PFET_G"}, "power")
     part("D1", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT", "2": G}, "power")
     cap("VBAT", "VBAT_SNUB", *C22U_16, "power"); res("VBAT_SNUB", G, "0.47R", "R0603", "RL0603FR-070R47L", "power")   # Yageo low-ohm series (LCSC C326953)
     # VBAT divider 41.2k/10k (gain 1/5.12; peer review 2026-12-07): 8.4 V -> 1.64 V, D1 clamp 15.4 V -> 3.06 V worst case,
@@ -246,14 +363,19 @@ def design():
          {"1": None, "2": G, "3": "CUR_DIV", "4": "CUR_SENSE", "5": "+3V3", "6": G}, "power")
     res("CUR_SENSE", G, "10 k 1%", "R0402", "RC0402FR-0710KL", "power")
     cap("+3V3", G, *C100N, "power")
-    part("D9", "D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "BAT54WS", {"1": "CUR_DIV", "2": G}, "power")
-    # ---- 5 V buck-boost (TPS63061, fixed 5 V: FB to VOUT), forced PWM
-    part("U10", "TPS63061", "TPS63061DSCR", "Package_SON:Texas_S-PWSON-N10", "TPS63061DSCR",
-         {"1": "BB_L1", "2": "VBAT", "3": "VBAT", "4": "VBAT", "5": None, "6": "BB_VAUX", "7": G, "8": "+5V", "9": "+5V", "10": "BB_L2", "11": G}, "5v")
-    part("L1", "L", "1.0 uH", "Inductor_SMD:L_Coilcraft_XxL4020", "XFL4020-102MEC", {"1": "BB_L1", "2": "BB_L2"}, "5v")
+    part("D9", "D_Schottky", "BAT54WS", "Diode_SMD:D_SOD-323", "BAT54WS-7-F", {"1": "CUR_DIV", "2": G}, "power")   # Diodes DS30098 Rev 14-2, C124205 (CR-WP04-02 r2)
+    # ---- 5 V buck-boost U10 (CR-WP02-01 r2, D-02 amended 2026-12-08): TPS630701 fixed 5 V, forced PWM (PS/SYNC low),
+    # EN via 10 k (SLVSC58B section 11.1); 1S power-up >= 3.3 V (D-02). Pin map per SLVSC58B section 6: 1 PS/SYNC GND, 2 PG NC,
+    # 3 VAUX, 4 GND, 5 FB to VOUT (fixed version), 6 FB2 NC, 7/8 VOUT, 9 L2, 10 PGND, 11 L1, 12/13 VIN, 14 EN, 15 VSEL GND.
+    # PS/SYNC polarity is inverted against the TPS63061 (low = forced PWM). Extra VIN/VOUT capacitors (C60-C62) and the EN
+    # resistor (R41) are appended at the end of design() so existing references keep their numbers.
+    part("U10", "TPS630701", "TPS630701RNMR", "FC01C_Packages:TI_RNM0015A_VQFN-HR-15_2.5x3mm", "TPS630701RNMR",
+         {"1": G, "2": None, "3": "BB_VAUX", "4": G, "5": "+5V", "6": None, "7": "+5V", "8": "+5V", "9": "BB_L2", "10": G,
+          "11": "BB_L1", "12": "VBAT", "13": "VBAT", "14": "BB_EN", "15": G}, "5v")
+    part("L1", "L", "1.0 uH", "Inductor_SMD:L_Coilcraft_XxL4020", "XFL4020-102MEC", {"1": "BB_L1", "2": "BB_L2"}, "5v")   # kept: SLVSC58B Table 5 (CR-WP02-01 r2)
     for _ in range(2): cap("VBAT", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "5v")   # U10 input: 0805 22 uF/25 V keeps ~2x the 10 uF part's capacitance at 8.4 V bias (same land)
     for _ in range(3): cap("+5V", G, *C22U_10, "5v")
-    cap("BB_VAUX", G, *C100N, "5v")
+    cap("BB_VAUX", G, *C100N, "5v")   # C10: VAUX 100 nF (SLVSC58B section 7.3), now on pin 3
     # USB power (restored 2026-12-05): USB VBUS (D2) and +5V (D8) diode-OR into REG3V3_IN, the AP63203 input only.
     # On USB alone the MCU, sensors, flash, SD and CC2500 run (setup, DFU, log download) with the battery disconnected.
     # USB never reaches +5V, U10 or the 5 V ports (J7/J8/J9, buzzer), so it sees only C12 (10 uF, the USB 2.0 limit) at attach.
@@ -275,7 +397,9 @@ def design():
     part("J17", "Conn_01x02", "SERVO PWR: SERVO+ GND", "FC01C_Pads:SolderPads_1x02_P3.0mm_2.0x2.8mm", "",
          {"1": "SERVO_V", "2": G}, "outputs")
     cap("SERVO_V", G, *C22U_16, "outputs"); cap("SERVO_V", G, *C22U_16, "outputs")
-    part("D6", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "SERVO_V", "2": G}, "outputs")   # servo back-EMF / regen spikes
+    # D6: servo back-EMF / regen spikes. CR-WP03-01 r2 (D-04 c): stays SMF9.0CA bidirectional, source Littelfuse C1851351
+    # (VRWM 9.0 V, VC 15.4 V at 13.0 A 10/1000 us, 200 W; Littelfuse SMF series rev. 05/15/20 via APPROVED_PARTS A-01).
+    part("D6", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "SERVO_V", "2": G}, "outputs")
     # ---- MCU
     mcu = {"PA0": "STATUS", "PA1": "RPM", "PA2": "UART2_TX", "PA3": "UART2_RX", "PA4": "FLASH_CS", "PA5": "FLASH_SCK", "PA6": "FLASH_MISO", "PA7": "FLASH_MOSI",
            "PA9": "USB_VBUS_SENSE", "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO",
@@ -328,12 +452,13 @@ def design():
     # ---- magnetometer, barometer, temperature on I2C1
     part("U8", "MMC5983MA", "MMC5983MA", "FC01_Parts:MMC5983MA_LGA16", "MMC5983MA",
          {"1": "I2C1_SCL", "2": "+3V3", "4": "+3V3", "9": G, "10": "MAG_CAP", "11": G, "13": "+3V3", "16": "I2C1_SDA", "15": "MAG_INT",
-          "3": None, "5": None, "6": None, "7": None, "8": None, "12": None, "14": None}, "sensors")
+          "3": None, "5": None, "6": None, "7": None, "8": None, "12": None, "14": None}, "sensors", variant="MAG")   # CR-WP04-03 r2: MAG build only
     # review 2026-12-03: CAP needs >= 10 uF *effective* -> 22 uF 0805 (about 11 uF after DC bias); 1 uF local VDD bypass added
-    cap("MAG_CAP", G, *C22U_10, "sensors"); cap("+3V3", G, *C1U, "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
-    # U9 BMP388 (review 2026-12-06): same LGA-10 land and pinout as BMP390 (Bosch DS001/DS002 Fig. 26, Table 50/52). Stock
-    # Rotorflight 4.6 accepts only chip ID 0x50 (BMP388); BMP390 (0x60) remains a land-compatible alternate. BMP388 is EOL at Bosch.
-    part("U9", "BMP390", "BMP388", "FC01_Parts:BMP390_LGA-10_2x2mm", "BMP388",
+    # CR-WP04-03 r2: the MAG_CAP capacitor (C33) is MAG build only; the +3V3 1 uF and 2 x 100 nF stay fitted in both builds.
+    cap("MAG_CAP", G, *C22U_10, "sensors", variant="MAG"); cap("+3V3", G, *C1U, "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
+    # U9 BMP390 (D-14). Same LGA-10 land/pinout as BMP388 (Bosch DS001/DS002). Chip ID 0x60: firmware per CR-WP04-05_r2.
+    # JLC stock 0 on 2026-12-08: Global Sourcing/consignment (D-10). (CR-WP04-01 r2; LCSC C5124834)
+    part("U9", "BMP390", "BMP390", "FC01_Parts:BMP390_LGA-10_2x2mm", "BMP390",
          {"1": "+3V3", "2": "I2C1_SCL", "3": G, "4": "I2C1_SDA", "5": G, "6": "BARO_CSB", "7": "BARO_INT", "8": G, "9": G, "10": "+3V3"}, "sensors")
     res("+3V3", "BARO_CSB", "10 k", "R0402", "RC0402FR-0710KL", "sensors"); cap("+3V3", G, *C100N, "sensors"); cap("+3V3", G, *C100N, "sensors")
     part("U4", "TMP117", "TMP117AIDRVR", "FC01_Parts:TMP117_DRV_NoExposedPadPaste", "TMP117AIDRVR",
@@ -402,12 +527,13 @@ def design():
     part("J16", "Conn_Coaxial", "ANT u.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", "U.FL-R-SMT-1(10)",
          {"1": "RF_ANT", "2": G}, "radio")
     # ---- fabrication review 2026-12-05 (new parts last so existing C/R references keep their numbers)
-    # 5 V peripheral ports (J7 RX, J8 GPS, J9 UART8) behind a 0.5 A-class current-limited switch (limit 0.67-1.01 A, 2 us response):
-    # a shorted port cable can no longer pull down +5V and brown out the 3.3 V domain. EN tied high (always on); /FLT unused (open drain).
-    part("U13", "TPS2051CDBV", "TPS2051CDBVR", "Package_TO_SOT_SMD:SOT-23-5", "TPS2051CDBVR",
-         {"1": "+5V_PORTS", "2": G, "3": None, "4": "+5V", "5": "+5V"}, "ports")
-    cap("+5V", G, *C100N, "ports")                     # IN bypass at U13 (datasheet: >= 0.1 uF close to IN)
-    cap("+5V_PORTS", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "ports")   # port bulk (>= 10 uF effective at 5 V, TPS2051C sec. 10.1), inside the switch's current limit at turn-on
+    # 5 V peripheral ports (J7 RX, J8 GPS, J9 UART8) behind a current-limited switch: a shorted port cable can no longer pull down
+    # +5V and brown out the 3.3 V domain. CR-WP02-01 r2 (D-03 a): TPS2553 constant-current, RILIM 56.2 k -> 417-526 mA
+    # (SLVS841G Eq. 1-3); R_ILIM is R42 (appended at the end of design()). EN (active high) tied to +5V (always on); /FAULT unused.
+    part("U13", "TPS2553DBV", "TPS2553DBVR", "Package_TO_SOT_SMD:SOT-23-6", "TPS2553DBVR",
+         {"1": "+5V", "2": G, "3": "+5V", "4": None, "5": "BB_ILIM", "6": "+5V_PORTS"}, "ports")
+    cap("+5V", G, *C100N, "ports")                     # C57: IN bypass at U13 (kept, CR-WP02-01 r2)
+    cap("+5V_PORTS", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "ports")   # C58: port bulk (kept, CR-WP02-01 r2), inside the switch's current limit at turn-on
     # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
     # stays inside its 9 V stand-off.
     part("D10", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT_IN", "2": G}, "power")
@@ -420,6 +546,22 @@ def design():
     # D12 3.0 V +/-2 % low-current Zener: B3V3/B3V6 clamp an 8.4 V pad fault above PA1's 4.0 V limit with the FC off (Codex I sweep).
     part("D12", "D_Zener", "BZX38450-B3V0", "Diode_SMD:D_SOD-323", "BZX38450-B3V0X", {"1": "RPM", "2": G}, "rpm")
     cap("RPM", G, "220 pF", "C0402", "GRM1555C1H221JA01D", "rpm")   # 220 pF: ESD margin (Codex H/I); open-drain needs >= 40 us high
+    # ---- Rev D corrective action, wave 2 (WP05). New parts last so existing C/R references keep their numbers.
+    # CR-WP02-01 r2 (U10 TPS630701): third VIN 22 uF/25 V (CR name C_IN3), 10 nF HF cap closest to VIN pins 12/13 (C_INHF,
+    # SLVSC58B section 11.1: <= 0603 ceramic directly at VIN), fourth +5V 22 uF/25 V (C_OUT4, RHPZ margin, SLVSC58B section 9.2.2.2),
+    # EN series 10 k from VBAT (R_EN, SLVSC58B section 11.1). Part data: CR-WP04-08 r3.
+    cap("VBAT", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "5v")    # C60 = C_IN3 (Murata C86816)
+    cap("VBAT", G, *C10N, "5v")                                          # C61 = C_INHF 10 nF 50 V 0402 (Murata C77019), place closest to U10.12/13
+    cap("+5V", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "5v")     # C62 = C_OUT4 (Murata C86816)
+    res("VBAT", "BB_EN", "10 k 1%", "R0402", "RC0402FR-0710KL", "5v")     # R41 = R_EN (Yageo C60490)
+    # CR-WP02-01 r2 + CR-WP04-08 r3: U13 current-limit resistor (CR name R_ILIM) 56.2 k 1 %, BB_ILIM -> GND, placed at U13.5.
+    # MPN per CR-WP04-08 r3 / APPROVED_PARTS A3-04: Yageo AC0402FR-0756K2L C227142 (WP02's RC0402FR-0756K2L C183355: 5 in stock).
+    res("BB_ILIM", G, "56.2 k 1%", "R0402", "AC0402FR-0756K2L", "ports")  # R42 = R_ILIM
+    # CR-WP03-01 r2 (D-04 c): SERVO_V bulk per D-04(c): covers light-servo braking (>= 79 uF total). Installer 1000 uF remains
+    # mandatory (INSTALL-HELI). CR name C_SB; pin 1 (+) SERVO_V, pin 2 (-) GND. Part and land per the owner ruling 2026-12-08
+    # (records/STATUS.md, wave-1 exit): Panasonic OS-CON 25SVPF100M, 100 uF 25 V, ESR <= 24 mOhm, 3.2 A rms, 8.0 x 6.9 mm, on an
+    # 8 mm land (KiCad Capacitor_SMD:CP_Elec_8x6.9, Panasonic E7), replacing the 220 uF / 6.3 mm land of the CR. WP06 confirms space.
+    part("C", "C_Polarized", "100 uF 25 V", "Capacitor_SMD:CP_Elec_8x6.9", "25SVPF100M", {"1": "SERVO_V", "2": G}, "outputs")   # C63 = C_SB
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
@@ -478,9 +620,11 @@ def schematic(libsyms):
     single = {n: v for n, v in nets_used.items() if len(v) < 2}
     if single: raise SystemExit(f"nets with a single connection: {single}")
     lib = "\n".join(rename_symbol(v, k, "FC01C:" + k).replace('(symbol "FC01C:%s_' % k, '(symbol "%s_' % k) for k, v in libsyms.items())
+    # D-01 (owner 2026-12-07): the corrected revision is Rev D (branch rev-d); title block / board marking "FC-01 D YYYY-MM".
     head = (f'(kicad_sch (version 20250114) (generator "fc01c_gen") (generator_version "10.0") (uuid {ROOT}) (paper "A1")\n'
-            f'(title_block (title "GAGANBOT FC-01 Rev C flight controller (1S-2S heli/multirotor)") (rev "C") (date "2026-12-01") '
-            f'(comment 1 "Generated by rev-c/tools/gen_revc.py - edit the generator, not this file") (comment 2 "See rev-c/SPEC.md"))\n')
+            f'(title_block (title "GAGANBOT FC-01 Rev D flight controller (1S-2S heli/multirotor)") (rev "D") (date "2026-12-08") '
+            f'(comment 1 "Generated by rev-c/tools/gen_revc.py - edit the generator, not this file") (comment 2 "See rev-c/SPEC.md") '
+            f'(comment 3 "Board marking (D-01): FC-01 D 2026-12") (comment 4 "Default build STD: U8, C33 not fitted (D-10, CR-WP04-03 r2)"))\n')
     body = head + "(lib_symbols\n" + lib + "\n)\n" + "\n".join(items) + '\n(sheet_instances (path "/" (page "1")))\n(embedded_fonts no)\n)\n'
     open(os.path.join(KDIR, PROJECT + ".kicad_sch"), "w", encoding="utf-8", newline="\n").write(body)
     return nets_used
@@ -493,13 +637,16 @@ def instance(p, symtext, sx, sy, ymin):
     ref = p["ref"]; pins = sym_pins(symtext)
     hide = "(hide yes)" if p["sym"] == "PWR_FLAG" else ""
     props = [("Reference", ref, sx, sy - 3.0 + ymin - 0.0, ""), ("Value", p["value"], sx, sy - 1.5 + ymin, ""),
-             ("Footprint", p["fp"], sx, sy, "(hide yes)"), ("Datasheet", "", sx, sy, "(hide yes)"), ("MPN", p["mpn"], sx, sy, "(hide yes)")]
+             ("Footprint", p["fp"], sx, sy, "(hide yes)"), ("Datasheet", "", sx, sy, "(hide yes)"), ("MPN", p["mpn"], sx, sy, "(hide yes)"),
+             ("Manufacturer", p["mfr"], sx, sy, "(hide yes)")]
+    if p.get("variant"): props.append(("Variant", p["variant"] + " build only", sx, sy - 4.5 + ymin, ""))
     ps = " ".join(f'(property "{k}" "{v}" (at {fmt(x)} {fmt(min(y, sy - 2))} 0) (effects (font (size 1.27 1.27)) {h if k != "Reference" or not hide else hide}))'
                   for k, v, x, y, h in props)
-    inbom = "no" if ref.startswith("#") or not p["mpn"] else "yes"
+    inbom = "no" if ref.startswith("#") or not p["mpn"] or p.get("dnp") else "yes"
+    dnp = "yes" if p.get("dnp") else "no"
     onboard = "no" if ref.startswith("#") else "yes"
     pinl = " ".join(f'(pin "{n}" (uuid {U(ref, n, "pin")}))' for n in pins)
-    return (f'(symbol (lib_id "FC01C:{p["sym"]}") (at {fmt(sx)} {fmt(sy)} 0) (unit 1) (exclude_from_sim no) (in_bom {inbom}) (on_board {onboard}) (dnp no) '
+    return (f'(symbol (lib_id "FC01C:{p["sym"]}") (at {fmt(sx)} {fmt(sy)} 0) (unit 1) (exclude_from_sim no) (in_bom {inbom}) (on_board {onboard}) (dnp {dnp}) '
             f'(uuid {U(ref, "sym")}) {ps} {pinl} (instances (project "{PROJECT}" (path "/{ROOT}" (reference "{ref}") (unit 1)))))')
 
 # ----------------------------------------------------------------------------------------------- project files
@@ -575,6 +722,6 @@ if __name__ == "__main__":
     nets = schematic(libsyms)
     nparts = len([p for p in PARTS if not p["ref"].startswith("#")])
     print(f"schematic: {nparts} parts, {len(nets)} nets")
-    json.dump({p["ref"]: {"value": p["value"], "fp": p["fp"], "mpn": p["mpn"], "pins": p["conn"]} for p in PARTS if not p["ref"].startswith("#")},
+    json.dump({p["ref"]: {"value": p["value"], "fp": p["fp"], "mpn": p["mpn"], "manufacturer": p["mfr"], "variant": p["variant"], "dnp": p["dnp"], "pins": p["conn"]} for p in PARTS if not p["ref"].startswith("#")},
               open(os.path.join(REVC, "design.json"), "w", encoding="utf-8", newline="\n"), indent=1, sort_keys=True)
     if "--pcb" in sys.argv: pcb()
