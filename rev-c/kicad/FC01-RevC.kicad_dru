@@ -3,3 +3,56 @@
     (condition "A.Type == 'Pad' && B.Type == 'Pad' && ((A.Reference == 'U7' && B.Reference == 'U7') || (A.Reference == 'U8' && B.Reference == 'U8'))")
     (constraint clearance (min 0.15mm))
 )
+# FIX-006 / D-07 (WP06 Rev D): CC2500 projection + 1.0 mm margin (rule area RF_KO). No track of any net on the inner layers.
+(rule "RF keep-out: no inner-layer tracks under the CC2500"
+    (layer "In1.Cu") (condition "A.Type == 'Track' && A.intersectsArea('RF_KO')")
+    (constraint disallow track)
+)
+(rule "RF keep-out: no inner-layer tracks under the CC2500 (In2)"
+    (layer "In2.Cu") (condition "A.Type == 'Track' && A.intersectsArea('RF_KO')")
+    (constraint disallow track)
+)
+(rule "RF keep-out: no inner-layer tracks under the CC2500 (In3)"
+    (layer "In3.Cu") (condition "A.Type == 'Track' && A.intersectsArea('RF_KO')")
+    (constraint disallow track)
+)
+(rule "RF keep-out: no inner-layer tracks under the CC2500 (In4)"
+    (layer "In4.Cu") (condition "A.Type == 'Track' && A.intersectsArea('RF_KO')")
+    (constraint disallow track)
+)
+# Outer layers: only the CC2500 block (its pins, decoupling, balun, crystal, SPI/GDO and GND) may run inside the keep-out.
+# F.Cu (the CC2500 side): projection + 1.0 mm margin (RF_KO). B.Cu: the body projection only (rule area RF_BODY), because
+# B.Cu is 1.6 mm below the CC2500 behind four inner layers (In1/In4 GND, In2 +3V3) and Rev C already places SW1, D8, C12
+# and R34 (non-RF nets) on B.Cu inside the 1.0 mm margin; their own pad connections must reach them (WP06 Rev D, FIX-006;
+# the margin value itself is open in D-12 / RQ-RF-012).
+(rule "RF keep-out: F.Cu carries CC2500-block nets only (projection + 1 mm)"
+    (layer "F.Cu")
+    (condition "(A.Type == 'Track' || A.Type == 'Via') && A.intersectsArea('RF_KO') && A.NetName != 'GND' && !(A.NetName == 'RF_3V3' || A.NetName == 'RF_DCOUPL' || A.NetName == 'RF_RBIAS' || A.NetName == 'RF_XQ1' || A.NetName == 'RF_XQ2' || A.NetName == 'RF_P' || A.NetName == 'RF_N' || A.NetName == 'RF_P1' || A.NetName == 'RF_N1' || A.NetName == 'RF_J' || A.NetName == 'RF_ANT' || A.NetName == 'RF_SCK' || A.NetName == 'RF_MISO' || A.NetName == 'RF_MOSI' || A.NetName == 'RF_CS' || A.NetName == 'RF_GDO0' || A.NetName == 'RF_GDO2')")
+    (constraint disallow track via)
+)
+(rule "RF keep-out: B.Cu carries CC2500-block nets only (body projection)"
+    (layer "B.Cu")
+    (condition "(A.Type == 'Track' || A.Type == 'Via') && A.intersectsArea('RF_BODY') && A.NetName != 'GND' && !(A.NetName == 'RF_3V3' || A.NetName == 'RF_DCOUPL' || A.NetName == 'RF_RBIAS' || A.NetName == 'RF_XQ1' || A.NetName == 'RF_XQ2' || A.NetName == 'RF_P' || A.NetName == 'RF_N' || A.NetName == 'RF_P1' || A.NetName == 'RF_N1' || A.NetName == 'RF_J' || A.NetName == 'RF_ANT' || A.NetName == 'RF_SCK' || A.NetName == 'RF_MISO' || A.NetName == 'RF_MOSI' || A.NetName == 'RF_CS' || A.NetName == 'RF_GDO0' || A.NetName == 'RF_GDO2')")
+    (constraint disallow track via)
+)
+# FIX-017: under the ICM-42688-P body (rule area U7_KO, B.Cu) only U7's own lead escapes; no pour (set on the area).
+(rule "U7 body: lead escapes only"
+    (layer "B.Cu")
+    (condition "A.Type == 'Track' && A.intersectsArea('U7_KO') && !(A.NetName == 'IMU_MISO' || A.NetName == 'IMU_INT' || A.NetName == 'IMU_CS' || A.NetName == 'IMU_SCK' || A.NetName == 'IMU_MOSI' || A.NetName == '+3V3' || A.NetName == 'GND')")
+    (constraint disallow track)
+)
+(rule "U7 body: no vias"
+    (condition "A.Type == 'Via' && A.intersectsArea('U7_KO')")
+    (constraint disallow via)
+)
+# JLC POFV (filled and capped vias): 0.45 mm via-hole to component-hole gap (JLCPCB, https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv §3, as cited in VR-20261207-001 stage 12 T12-05). Was layout-review L5.
+(rule "POFV via hole to component hole"
+    (condition "A.Type == 'Via' && B.Type == 'Pad' && (B.Pad_Type == 'Through-hole' || B.Pad_Type == 'NPTH, mechanical')")
+    (constraint hole_to_hole (min 0.45mm))
+)
+# FIX-005 / D-06: USB D+/D- edge-coupled pair, gap 0.10 mm (90.25 ohm, evidence/impedance_final.txt). The class clearance
+# (0.15 mm) stays for every other net; only the intra-pair gap is set to the coupled-pair design value.
+(rule "USB 90R intra-pair gap"
+    (condition "A.NetClass == 'USB 90R' && B.NetClass == 'USB 90R'")
+    (constraint clearance (min 0.1mm))
+)
