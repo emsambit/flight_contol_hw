@@ -1,3 +1,5 @@
+> **HISTORICAL REV C RESULT — NOT REV D FABRICATION CLEARANCE.** On the rev-d branch, the December 8 schematic and design.json changed U10/U13 and added six parts without an updated routed PCB. See [REV-D-RELEASE-GATE.md](REV-D-RELEASE-GATE.md). Do not use the old fab outputs for Rev D.
+
 # Rev C routing status (branch `rev-c-fab`)
 
 **Routed and DRC-clean.** `kicad-cli pcb drc --refill-zones --schematic-parity` on `kicad/FC01-RevC.kicad_pcb`:
