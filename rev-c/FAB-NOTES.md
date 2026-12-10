@@ -1,11 +1,15 @@
 # FC-01 fabrication and assembly notes, revision D (D-01)
 
-Branch `rev-d`; release candidate b2ed7c3 (board `kicad/FC01-RevC.kicad_pcb` LF SHA-256 `95de4dc0…e76c4`). Board marking on the
+Rev D source commit `0b1b7853d068ab31468afebe5f0945839550f749` on `rev-d`.
+The board `kicad/FC01-RevC.kicad_pcb` has LF SHA-256
+`c20c5f3af8aec687d485dded4123fe4b86fbd8dab6c33db5f6b8bf5349a631b3`.
+See [MANIFEST.txt](fab/MANIFEST.txt) for the raw checkout hash and output checksums. Board marking on the
 bottom silk: **FC-01 D 2026-12**. File names keep the KiCad project name `FC01-RevC`; the revision is in the title block, in
 every Gerber `TF.ProjectId` (…,D), in the job file (`"Revision": "D"`) and in `gerbers/ORDER-NOTES.txt`.
 
 **Not released.** Supplier confirmations (stackup, POFV via sizes, assembly sequence, stencil, X-ray, panel) and the D-10 stock
-re-check are still open. Nothing has been ordered or uploaded. Status: `records/WP09/` in the corrective-program repo.
+re-check are still open. The package is on fabrication hold pending those checks and release-owner approval.
+Status is tracked in `records/WP09/` in the corrective-program repo.
 
 ## Package (`python tools/fab_outputs.py`, writes `fab/`)
 
@@ -25,10 +29,11 @@ present; every Gerber `TF.ProjectId` revision = D (never `rev?`) and job file `R
 board setup `(filling yes)` and `(capping yes)`; the filling and capping layers hold exactly the board's via positions; BOM has
 no MAG-only part, C63/C64 = CL31A226KAHNNNE / C12891, every BOM part has a placement and C63/C64 are on the bottom.
 
-**Zone fills.** The zone fills stored in the board file at b2ed7c3 are stale: plotted as stored, B.Cu GND touches C63.1/C64.1
-(SERVO_V), F.Cu GND touches a VBAT track and In2 +3V3 touches a GND via (DRC without refill: 8 violations). The script
-therefore plots from a temporary copy with every zone refilled and requires DRC 0 / 0 / 0 on that copy as plotted.
-Do not plot the board from the KiCad GUI without refilling zones first. CR-WP09-01 asks WP06 to save the refilled board.
+**Zone fills.** Commit `e00987f21fac362bdef2f89c12a788f2a0071a34` saved the corrected fills for CR-WP09-01.
+KiCad 10.0.8 reported zero DRC violations, zero unconnected items and zero schematic parity issues on the saved board
+both with and without refilling. During export, the temporary refilled copy had the same LF SHA-256 as the saved board
+and zero copper fill area change. The exporter also ran DRC with schematic parity on the plotted copy and reported
+zero in all three categories.
 
 ## Board order (JLCPCB)
 
