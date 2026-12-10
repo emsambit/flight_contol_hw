@@ -1,0 +1,35 @@
+name: FC-01 Rev D PCB source-parity gate
+
+on:
+  pull_request:
+    branches: [rev-d]
+    paths:
+      - "rev-c/design.json"
+      - "rev-c/kicad/**"
+      - "rev-c/tools/verify_design_pcb.py"
+      - ".github/workflows/rev-d-parity.yml"
+  workflow_dispatch:
+
+jobs:
+  source-pcb-parity:
+    name: Reject stale PCB and footprint/net mismatches
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check generated design against routed PCB
+        run: python rev-c/tools/verify_design_pcb.py --json rev-d-parity.json
+      - name: Publish parity report even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rev-d-parity-report
+          path: rev-d-parity.json
+          if-no-files-found: warn
+
+# This static checker does not replace KiCad 10 ERC / PCB DRC with
+# --refill-zones and --schematic-parity, nor a manufacturing review.

@@ -1,6 +1,6 @@
 # FC-01 Rev C: 1S–2S flight controller (sub-250 g heli / multirotor)
 
-**Schematic checked. Component placement draft. Routing is pending.**
+**REV D FABRICATION HOLD (2026-12-09):** The Rev D schematic and BOM do not match the routed Rev C PCB. See [REV-D-RELEASE-GATE.md](REV-D-RELEASE-GATE.md). This guide retains historical Rev C description; do not send existing fab files as Rev D.
 
 | | |
 |---|---|
@@ -23,7 +23,7 @@ kicad-cli pcb drc --schematic-parity rev-c/kicad/FC01-RevC.kicad_pcb
 - `--pcb` **rebuilds the board from scratch.** Use it only until layout starts.
 - After that, change the schematic in KiCad, then run *Tools → Update PCB from Schematic*. (Or keep the generator as the source and stop using `--pcb`.)
 
-Current results: ERC **0**. DRC **0 violations, 0 schematic-parity issues**, 399 unconnected (unrouted ratsnest, expected).
+**Historical early Rev C results only (not Rev D validation):** ERC **0**; DRC **0 violations, 0 schematic-parity issues**, 399 unconnected at the placement stage. See the separate Rev C routing report for the later Rev C result.
 
 ## What's on it
 - **MCU and sensors:** STM32H743VIT6 with an 8 MHz crystal; ICM-42688-P on its own SPI2 bus; BMP388, MMC5983MA and TMP117 on I2C1, with the barometer and magnetometer interrupts wired. Governor RPM input on PA1 (J18).
