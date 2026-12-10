@@ -1,0 +1,1 @@
+Rendered by rev-c/tools/fab_outputs.py with kicad-cli 10.0.8 `pcb render --quality basic` from FC01-RevC.kicad_pcb, LF SHA-256 95de4dc0515b9a0ee1238661c5f7aa7c9da202167dd22c44bc284f96238e76c4, zones refilled (copy LF c20c5f3af8aec687d485dded4123fe4b86fbd8dab6c33db5f6b8bf5349a631b3). STD build: DNP parts (U8, C33) are not drawn.

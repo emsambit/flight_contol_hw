@@ -1,0 +1,13 @@
+Layer,Type,Board thickness (mm),Board material,Board er,JLC06161H-3313 thickness (mm),JLC er,Match
+F.Cu,copper,0.035,,,0.035,,yes
+dielectric 1,prepreg,0.0994,3313,4.1,0.0994,4.1,yes
+In1.Cu,copper,0.0152,,,0.0152,,yes
+dielectric 2,core,0.55,FR4,4.6,0.55,4.6,yes
+In2.Cu,copper,0.0152,,,0.0152,,yes
+dielectric 3,prepreg,0.1088,2116,4.16,0.1088,4.16,yes
+In3.Cu,copper,0.0152,,,0.0152,,yes
+dielectric 4,core,0.55,FR4,4.6,0.55,4.6,yes
+In4.Cu,copper,0.0152,,,0.0152,,yes
+dielectric 5,prepreg,0.0994,3313,4.1,0.0994,4.1,yes
+B.Cu,copper,0.035,,,0.035,,yes
+total (copper + dielectric),,1.5384,,,1.5384,,

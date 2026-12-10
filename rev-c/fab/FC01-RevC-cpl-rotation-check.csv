@@ -1,0 +1,152 @@
+Designator,Footprint,Layer,KiCad rotation (CPL),Pads,"Pin-1 pad offset X,Y in footprint (mm)",Offset applied,Assembler viewer check
+C1,Capacitor_SMD:C_1206_3216Metric,Bottom,0.0,2,"-1.475,0.0",0,body outline
+C2,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C3,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C4,Capacitor_SMD:C_0402_1005Metric,Top,270.0,2,"-0.48,0.0",0,body outline
+C5,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C6,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C7,Capacitor_SMD:C_0805_2012Metric,Bottom,0.0,2,"-0.95,0.0",0,body outline
+C8,Capacitor_SMD:C_0805_2012Metric,Bottom,0.0,2,"-0.95,0.0",0,body outline
+C9,Capacitor_SMD:C_0805_2012Metric,Bottom,0.0,2,"-0.95,0.0",0,body outline
+C10,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C11,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C12,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C13,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C14,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C15,Capacitor_SMD:C_1206_3216Metric,Top,0.0,2,"-1.475,0.0",0,body outline
+C16,Capacitor_SMD:C_1206_3216Metric,Top,0.0,2,"-1.475,0.0",0,body outline
+C17,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C18,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C19,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C20,Capacitor_SMD:C_0402_1005Metric,Top,270.0,2,"-0.48,0.0",0,body outline
+C21,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C22,Capacitor_SMD:C_0603_1608Metric,Top,180.0,2,"-0.775,0.0",0,body outline
+C23,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C24,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C25,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C26,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C27,Capacitor_SMD:C_0402_1005Metric,Top,270.0,2,"-0.48,0.0",0,body outline
+C28,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C29,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C30,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C31,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C32,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C33,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C34,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C35,Capacitor_SMD:C_0402_1005Metric,Bottom,0.0,2,"-0.48,0.0",0,body outline
+C36,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C37,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C38,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C39,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C40,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C41,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C42,Capacitor_SMD:C_0603_1608Metric,Top,0.0,2,"-0.775,0.0",0,body outline
+C43,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C44,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C45,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C46,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C47,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C48,Capacitor_SMD:C_0402_1005Metric,Bottom,180.0,2,"-0.48,0.0",0,body outline
+C49,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C50,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C51,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C52,Capacitor_SMD:C_0402_1005Metric,Top,90.0,2,"-0.48,0.0",0,body outline
+C53,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C54,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C55,Capacitor_SMD:C_0402_1005Metric,Top,0.0,2,"-0.48,0.0",0,body outline
+C56,Capacitor_SMD:C_0402_1005Metric,Top,180.0,2,"-0.48,0.0",0,body outline
+C57,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C58,Capacitor_SMD:C_0805_2012Metric,Bottom,0.0,2,"-0.95,0.0",0,body outline
+C59,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C60,Capacitor_SMD:C_0805_2012Metric,Bottom,180.0,2,"-0.95,0.0",0,body outline
+C61,Capacitor_SMD:C_0402_1005Metric,Bottom,90.0,2,"-0.48,0.0",0,body outline
+C62,Capacitor_SMD:C_0805_2012Metric,Bottom,0.0,2,"-0.95,0.0",0,body outline
+C63,Capacitor_SMD:C_1206_3216Metric,Bottom,180.0,2,"-1.475,0.0",0,body outline
+C64,Capacitor_SMD:C_1206_3216Metric,Bottom,0.0,2,"-1.475,0.0",0,body outline
+D1,Diode_SMD:D_SOD-123F,Bottom,90.0,2,"-1.4,0.0",0,REQUIRED: pin 1 / polarity
+D2,Diode_SMD:D_SOD-323,Bottom,0.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D3,LED_SMD:LED_0603_1608Metric,Bottom,180.0,2,"-0.7875,0.0",0,REQUIRED: pin 1 / polarity
+D4,LED_SMD:LED_0603_1608Metric,Top,0.0,2,"-0.7875,0.0",0,REQUIRED: pin 1 / polarity
+D5,Diode_SMD:D_SOD-323,Bottom,90.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D6,Diode_SMD:D_SOD-123F,Bottom,90.0,2,"-1.4,0.0",0,REQUIRED: pin 1 / polarity
+D7,Diode_SMD:D_SOD-323,Bottom,90.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D8,Diode_SMD:D_SOD-323,Bottom,180.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D9,Diode_SMD:D_SOD-323,Bottom,180.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D10,Diode_SMD:D_SOD-123F,Top,0.0,2,"-1.4,0.0",0,REQUIRED: pin 1 / polarity
+D11,Diode_SMD:D_SOD-323,Bottom,0.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+D12,Diode_SMD:D_SOD-323,Bottom,0.0,2,"-1.05,0.0",0,REQUIRED: pin 1 / polarity
+J1,Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,Top,180.0,22,"-3.2,-3.72",0,REQUIRED: pin 1 / polarity
+J2,Connector_JST:JST_SH_SM08B-SRSS-TB_1x08-1MP_P1.00mm_Horizontal,Top,0.0,10,"-3.5,-2.0",0,REQUIRED: pin 1 / polarity
+J6,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,Bottom,180.0,14,"2.775,7.725",0,REQUIRED: pin 1 / polarity
+J7,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Bottom,270.0,6,"-1.5,2.0",0,REQUIRED: pin 1 / polarity
+J8,Connector_JST:JST_SH_SM06B-SRSS-TB_1x06-1MP_P1.00mm_Horizontal,Top,270.0,8,"-2.5,-2.0",0,REQUIRED: pin 1 / polarity
+J9,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,Bottom,270.0,6,"-1.5,2.0",0,REQUIRED: pin 1 / polarity
+J11,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Top,90.0,3,"0.0,0.0",0,REQUIRED: pin 1 / polarity
+J12,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Top,90.0,3,"0.0,0.0",0,REQUIRED: pin 1 / polarity
+J13,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Top,90.0,3,"0.0,0.0",0,REQUIRED: pin 1 / polarity
+J14,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,Top,90.0,3,"0.0,0.0",0,REQUIRED: pin 1 / polarity
+J16,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Top,180.0,3,"-1.525,0.0",0,REQUIRED: pin 1 / polarity
+L1,Inductor_SMD:L_Coilcraft_XxL4020,Bottom,0.0,2,"-1.185,0.0",0,body outline
+L2,Inductor_SMD:L_Coilcraft_XAL4020-XXX,Bottom,0.0,2,"-1.185,0.0",0,body outline
+L3,Inductor_SMD:L_0402_1005Metric,Top,0.0,2,"-0.485,0.0",0,body outline
+L4,Inductor_SMD:L_0402_1005Metric,Top,0.0,2,"-0.485,0.0",0,body outline
+L5,Inductor_SMD:L_0402_1005Metric,Top,0.0,2,"-0.485,0.0",0,body outline
+Q1,Package_TO_SOT_SMD:SOT-23,Bottom,180.0,3,"-0.9375,0.95",0,REQUIRED: pin 1 / polarity
+Q2,Package_TO_SOT_SMD:SOT-23,Top,90.0,3,"-0.9375,-0.95",0,REQUIRED: pin 1 / polarity
+R1,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R2,Resistor_SMD:R_0603_1608Metric,Bottom,90.0,2,"-0.825,0.0",0,body outline
+R3,Resistor_SMD:R_0402_1005Metric,Top,270.0,2,"-0.51,0.0",0,body outline
+R4,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R5,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R6,Resistor_SMD:R_0402_1005Metric,Top,270.0,2,"-0.51,0.0",0,body outline
+R7,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R8,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R9,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R10,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R11,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R12,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R13,Resistor_SMD:R_0402_1005Metric,Bottom,270.0,2,"-0.51,0.0",0,body outline
+R14,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R15,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R16,Resistor_SMD:R_0402_1005Metric,Bottom,270.0,2,"-0.51,0.0",0,body outline
+R17,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R18,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R19,Resistor_SMD:R_0402_1005Metric,Top,180.0,2,"-0.51,0.0",0,body outline
+R20,Resistor_SMD:R_0402_1005Metric,Top,180.0,2,"-0.51,0.0",0,body outline
+R21,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R22,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R23,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R24,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R25,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R26,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R27,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R28,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R29,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R30,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R31,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R32,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R33,Resistor_SMD:R_0402_1005Metric,Bottom,270.0,2,"-0.51,0.0",0,body outline
+R34,Resistor_SMD:R_0402_1005Metric,Bottom,90.0,2,"-0.51,0.0",0,body outline
+R35,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R36,Resistor_SMD:R_0402_1005Metric,Bottom,180.0,2,"-0.51,0.0",0,body outline
+R37,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R38,Resistor_SMD:R_0402_1005Metric,Top,0.0,2,"-0.51,0.0",0,body outline
+R39,Resistor_SMD:R_0402_1005Metric,Top,90.0,2,"-0.51,0.0",0,body outline
+R40,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R41,Resistor_SMD:R_0402_1005Metric,Bottom,0.0,2,"-0.51,0.0",0,body outline
+R42,Resistor_SMD:R_0402_1005Metric,Bottom,270.0,2,"-0.51,0.0",0,body outline
+SW1,Button_Switch_SMD:SW_SPST_PTS810,Bottom,90.0,4,"-2.075,1.075",0,REQUIRED: pin 1 / polarity
+U1,Package_QFP:LQFP-100_14x14mm_P0.5mm,Top,0.0,100,"-7.675,-6.0",0,REQUIRED: pin 1 / polarity
+U2,Package_TO_SOT_SMD:SOT-23-6,Top,270.0,6,"-1.1375,-0.95",0,REQUIRED: pin 1 / polarity
+U3,Package_TO_SOT_SMD:SOT-23-6,Bottom,0.0,6,"-1.1375,0.95",0,REQUIRED: pin 1 / polarity
+U4,FC01_Parts:TMP117_DRV_NoExposedPadPaste,Top,0.0,7,"-0.8875,-0.65",0,REQUIRED: pin 1 / polarity
+U6,Package_SO:SOIC-8_5.3x5.3mm_P1.27mm,Bottom,90.0,8,"-3.5875,1.905",0,REQUIRED: pin 1 / polarity
+U7,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,Bottom,0.0,14,"-1.1625,0.75",0,REQUIRED: pin 1 / polarity
+U8,FC01_Parts:MMC5983MA_LGA16,Bottom,0.0,16,"-1.275,0.75",0,REQUIRED: pin 1 / polarity
+U9,FC01_Parts:BMP390_LGA-10_2x2mm,Top,0.0,10,"0.25,-0.7625",0,REQUIRED: pin 1 / polarity
+U10,FC01C_Packages:TI_RNM0015A_VQFN-HR-15_2.5x3mm,Bottom,270.0,25,"-1.15,0.75",0,REQUIRED: pin 1 / polarity
+U11,Package_DFN_QFN:Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm,Top,0.0,25,"-1.8875,-1.0",0,REQUIRED: pin 1 / polarity
+U12,Package_TO_SOT_SMD:SOT-23-6,Top,180.0,6,"-1.1375,-0.95",0,REQUIRED: pin 1 / polarity
+U13,Package_TO_SOT_SMD:SOT-23-6,Bottom,0.0,6,"-1.1375,0.95",0,REQUIRED: pin 1 / polarity
+Y1,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Top,180.0,4,"-1.1,0.85",0,REQUIRED: pin 1 / polarity
+Y2,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Top,0.0,4,"-1.1,0.85",0,REQUIRED: pin 1 / polarity
