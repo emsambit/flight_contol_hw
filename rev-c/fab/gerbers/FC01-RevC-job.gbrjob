@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-07T20:04:29+05:30"
+    "CreationDate": "2026-12-10T19:50:55+05:30"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "FC01-RevC",
       "GUID": "46433031-2d52-4657-9643-2e6b69636164",
-      "Revision": "rev?"
+      "Revision": "D"
     },
     "Size": {
       "X": 40.05,
@@ -106,6 +106,26 @@
       "Path": "FC01-RevC-Edge_Cuts.gbr",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
+    },
+    {
+      "Path": "FC01-RevC-NPTH.drl",
+      "FileFunction": "NonPlated,1,6,NPTH",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "FC01-RevC-PTH.drl",
+      "FileFunction": "Plated,1,6,PTH",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "FC01-RevC-capping-front-back.gbr",
+      "FileFunction": "Other,Capping",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "FC01-RevC-filling-front-back.gbr",
+      "FileFunction": "Other,Filling",
+      "FilePolarity": "Positive"
     }
   ],
   "MaterialStackup": [
@@ -153,7 +173,7 @@
     },
     {
       "Type": "Dielectric",
-      "Thickness": 0.1704,
+      "Thickness": 0.1088,
       "Material": "2116",
       "Name": "In2.Cu/In3.Cu",
       "Notes": "Type: dielectric layer 3 (from In2.Cu to In3.Cu)"
