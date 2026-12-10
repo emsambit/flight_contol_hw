@@ -22,7 +22,7 @@ for txt, x, y, side in (("+", 31.6, 33.5, "F"), ("-", 31.6, 36.5, "F"), ("+", 10
     if (txt, x, y) in have: continue
     t = pcbnew.PCB_TEXT(b); t.SetText(txt); t.SetPosition(pcbnew.VECTOR2I(MM(x), MM(y)))
     t.SetLayer(pcbnew.F_SilkS if side == "F" else pcbnew.B_SilkS); t.SetMirrored(side == "B")
-    t.SetTextSize(pcbnew.VECTOR2I(MM(0.8), MM(0.8))); t.SetTextThickness(MM(0.15)); b.Add(t)
+    t.SetTextSize(pcbnew.VECTOR2I(MM(1.0), MM(1.0))); t.SetTextThickness(MM(0.15)); b.Add(t)   # FIX-033: 1.0 mm / 0.15 mm
 
 def box(bb, grow=0.0):
     return (mm(bb.GetLeft()) - grow, mm(bb.GetTop()) - grow, mm(bb.GetRight()) + grow, mm(bb.GetBottom()) + grow)

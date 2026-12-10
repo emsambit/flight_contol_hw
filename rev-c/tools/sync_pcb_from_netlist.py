@@ -6,7 +6,8 @@ of parts that did not change.
 
 - New parts are loaded from rev-c/libraries and staged in a row right of the board (default x = 50 mm) for placement.
 - A part whose footprint changed is swapped in place (same position, side and rotation).
-- Value and MPN fields follow the schematic, and every pad gets its schematic net (unconnected pins get KiCad's
+- Value, MPN and the other symbol fields (Manufacturer, Variant, ...) follow the schematic, and so do the DNP and
+  exclude-from-BOM attributes (a DNP part is also excluded from the position files). Every pad gets its schematic net (unconnected pins get KiCad's
   "unconnected-(REF-PIN-PadN)" net, as the GUI does).
 - Parts no longer in the schematic are removed (mounting holes, which have no symbol, are kept).
 - Copper is not edited: re-route afterwards and check with `kicad-cli pcb drc --schematic-parity`."""
@@ -30,12 +31,15 @@ def val(n, k):
 net = sexp(open(sys.argv[1], encoding="utf-8").read())
 comps = {}
 for c in find(find(net, "components")[0], "comp"):
-    ref = val(c, "ref"); mpn = ""
+    ref = val(c, "ref"); mpn = ""; extra = {}
     for fl in find(c, "fields"):
         for f in find(fl, "field"):
-            if val(f, "name") == "MPN": mpn = f[2] if len(f) > 2 else ""
+            name, text = val(f, "name"), (f[2] if len(f) > 2 else "")
+            if name == "MPN": mpn = text
+            elif name not in ("Footprint", "Datasheet", "Description", "Value", "Reference"): extra[name] = text
     nobom = any(val(pr, "name") == "exclude_from_bom" for pr in find(c, "property"))
-    comps[ref] = dict(value=val(c, "value"), fp=val(c, "footprint"), mpn=mpn, nobom=nobom, pins={})
+    dnp = any(val(pr, "name") == "dnp" for pr in find(c, "property"))
+    comps[ref] = dict(value=val(c, "value"), fp=val(c, "footprint"), mpn=mpn, nobom=nobom, dnp=dnp, extra=extra, pins={})
 for n in find(find(net, "nets")[0], "net"):
     name = val(n, "name")
     for nd in find(n, "node"): comps[val(nd, "ref")]["pins"][val(nd, "pin")] = name
@@ -72,6 +76,13 @@ for ref, c in sorted(comps.items()):
     old_mpn = f.GetFieldText("MPN") if f.HasField("MPN") else ""
     if c["mpn"] and old_mpn != c["mpn"]: log.append(f"MPN {ref}: {old_mpn} -> {c['mpn']}")
     f.SetExcludedFromBOM(c["nobom"])                  # parity: follows the symbol's "exclude from BOM"
+    if f.IsDNP() != c["dnp"]: log.append(f"DNP {ref}: {f.IsDNP()} -> {c['dnp']}")
+    f.SetDNP(c["dnp"]); f.SetExcludedFromPosFiles(c["dnp"])
+    for name, text in c["extra"].items():           # parity: every other symbol field exists on the footprint, hidden
+        if (f.GetFieldText(name) if f.HasField(name) else None) != text: log.append(f"field {ref}.{name} -> {text}")
+        f.SetField(name, text)
+        for fld in f.GetFields():
+            if fld.GetName() == name: fld.SetVisible(False)
     if c["mpn"] or not f.HasField("MPN"):            # parity: the symbol always carries an MPN field (may be empty)
         f.SetField("MPN", c["mpn"])
         for fld in f.GetFields():                    # KiCad 10 creates a new field visible on the silkscreen
