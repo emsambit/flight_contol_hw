@@ -709,14 +709,26 @@
  },
  "C63": {
   "dnp": false,
-  "fp": "Capacitor_SMD:CP_Elec_8x6.9",
-  "manufacturer": "Panasonic",
-  "mpn": "25SVPF100M",
+  "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "mpn": "CL31A226KAHNNNE",
   "pins": {
    "1": "SERVO_V",
    "2": "GND"
   },
-  "value": "100 uF 25 V",
+  "value": "22 uF 25 V",
+  "variant": ""
+ },
+ "C64": {
+  "dnp": false,
+  "fp": "Capacitor_SMD:C_1206_3216Metric",
+  "manufacturer": "Samsung Electro-Mechanics",
+  "mpn": "CL31A226KAHNNNE",
+  "pins": {
+   "1": "SERVO_V",
+   "2": "GND"
+  },
+  "value": "22 uF 25 V",
   "variant": ""
  },
  "C7": {
