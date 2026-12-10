@@ -14,6 +14,11 @@ addenda §3b (2026-12-08 ~11:20 UTC, coordinator routing of WP02/WP03 needs) and
 confirmation of addenda**. r4 (2026-12-08 ~12:00 UTC, CR-WP05-01): owner approved §3b at the wave-1 exit
 (records/STATUS.md) and ruled C_SB = 25SVPF100M on an 8 mm pad; A3-05 is decided (option 2) and W1-08 is the BOM line for **C63 (= C_SB)**.
 
+**r5 (2026-12-10). Fixer: Codex (wave 3).** Under the owner's D-04 and D-10 amendments and WP03's
+`CR-WP03-06` / `DR-D-10` option A, [W1-08 and A3-05](#a3-05-j17-mlcc-bank-r5) approve Samsung
+CL31A226KAHNNNE (C12891) for C63 and C64, fitted in all build variants. The r4 Panasonic 25SVPF100M (C136279)
+C_SB disposition is superseded. The §1 C1/C15/C16 line describes the frozen BOM. D-10 requires the release stock recheck.
+
 | Field | Value |
 |---|---|
 | Owner WP / author | WP04 Components & Sourcing. Fixer: Claude subagent (wave-0 reassignment); partial prior work by Codex (stock script and 2026-12-07 snapshot, datasheet cache) |
@@ -234,7 +239,7 @@ is UNKNOWN (not in Murata's reference sheet GRM21BR61A476ME15-01A). See FIX-022.
 Stock: `rev-c/review/jlc-stock-2026-12-08b.csv` (JLC public search, 2026-12-08 02:46-02:48 UTC; per-row query, HTTP/API
 code and SHA-256). Requirements come from WP02 `records/WP02/CR-WP02-01_r2_WP05_U10_U13_Q1_D7.md` and WP03
 `records/WP03/CR-WP03-01_WP05_servo_bulk_tvs.md` / `FIX-002_analysis_r1.md` §2-3; WP04 selects the MPN and does not
-change their design values.
+change their design values. W1-08 has the owner-approved r5 disposition.
 
 | ID | Ref (owner CR) | MPN, maker | JLC code | Stock (UTC) | Datasheet | Key data cited | Route |
 |---|---|---|---|---|---|---|---|
@@ -250,15 +255,11 @@ change their design values.
 | W1-06b | U10 fallback FB divider (only if TPS630701 unobtainable; CR-WP02-01 r2) | RC0402FR-07680KL / RC0402FR-07130KL, Yageo | C163456 / C93946 | 472 033 / 1 680 309 (11:12:16, ad-hoc) | Yageo RC series (LCSC copy) | 680 k / 130 k 1 % | JLC assembly stock; with TPS63070RNMR C109322 (23 187 at 01:37) |
 | W1-07 (**WITHDRAWN r3**: WP03 keeps D6 SMF9.0CA; listed as data only, not for BOM) | D6 re-rate option (CR-WP03-01 r1) | SMBJ9.0A, Littelfuse (unidirectional) | C151271 | 3 001 (02:48:06) | Littelfuse SMBJ series, revised JC.07/04/25 v4 (LCSC copy) | VR 9.0 V; VBR 10.00-11.10 V @ 1 mA; VC 15.4 V @ IPP 39.0 A; IR 10 µA @ VR; TC 0.069 %/°C; PPPM 600 W (10/1000 µs); DO-214AA (SMB) | JLC assembly stock |
 | W1-07a (**WITHDRAWN r3**) | D6 option (smaller SMA land) | SMAJ9.0A, Littelfuse | C151248 | 6 451 (02:48:06) | Littelfuse SMAJ series, revised 11/20/15 (LCSC copy) | PPPM 400 W (10/1000 µs); VR 9.0 V; VBR/VC/IPP row misaligned in text: read from PDF | JLC assembly stock |
-| W1-08 (**r4: BOM line for C63 = C_SB, quantity 1**, owner ruling 2026-12-08, footprint Capacitor_SMD:CP_Elec_8x6.9; stock 820 at 2026-12-08 11:57:32 UTC, query SHA-256 3593678f…cd08) | C_SB at J17 | 25SVPF100M, Panasonic OS-CON SVPF | C136279 | 838 (02:48:07) | Panasonic SVPF series sheet, 01 Nov 2015 (LCSC copy) | 25 V, 100 µF ±20 %, ESR ≤ 24 mΩ (100-300 kHz, 20 °C), ripple 3 200 mA rms (100 kHz, 105 °C), case E7 ⌀8.0 x 6.9 mm, -55 to +105 °C | JLC assembly stock |
-| W1-08a (see §3b A3-05) | J17 bulk, lower-height option | 25SVPF47M, Panasonic | C136280 | 2 455 (02:48:08) | same sheet | 25 V, 47 µF ±20 %, ESR ≤ 30 mΩ, ripple 2 800 mA rms, ⌀6.3 x 5.9 mm | JLC assembly stock |
+| W1-08 (r5, D-04/D-10; CR-WP03-06) | **C63/C64** at J17 (spots A/B per WP03), one per spot, fitted in all variants | **CL31A226KAHNNNE, Samsung Electro-Mechanics** | **C12891** | **2,961,089** (2026-12-10 13:38:01 UTC, [snapshot](../review/jlc-stock-2026-12-10.csv)) | [Samsung reference sheet](https://static6.arrow.com/aropdfconversion/6afd5e987fcf71b73ec7f5dc08fb2f4945244454/specsheetcl31a226kahnnn20250210.pdf#page=1), issued 2024-05-09, p. 1 §§A–B | 22 µF ±10%, 25 V, X5R, 1206 each; `Capacitor_SMD:C_1206_3216Metric` per CR-WP03-06 | JLC Basic assembly stock |
+| W1-08a (**superseded**, historical data) | J17 polymer option | 25SVPF47M, Panasonic | C136280 | 2 455 (02:48:08) | Panasonic SVPF series sheet, 01 Nov 2015 (LCSC copy) | 25 V, 47 µF ±20 %, ESR ≤ 30 mΩ, ripple 2 800 mA rms, ⌀6.3 x 5.9 mm | Historical candidate |
 
-Sizing check for W1-08 against WP03's requirement (≥ 60 µF effective added, target 150-220 µF, ≥ 25 V, ESR ≤ 30 mΩ):
-one 25SVPF100M gives ≥ 80 µF (100 x 0.8, polymer: no DC-bias loss stated); **two in parallel give ≥ 160 µF**
-(recommended); ESR 24 mΩ ≤ 30 mΩ. Two 25SVPF47M give ≥ 75 µF at 5.9 mm height (meets the minimum only). The fit depends on
-WP06's free-area/height report near J17 (still UNKNOWN, CR-WP03-02); ripple current vs WP08's RMS result still open.
-Stock 838 covers 419 boards at 2 per board. **r3: superseded.** WP03's final CR-WP03-01 r2 / CR-WP03-05 fix the land to
-Capacitor_SMD:CP_Elec_6.3x5.8 and ask for 220 µF; see §3b A3-05.
+W1-08 follows the owner's 2026-12-10 D-10 amendment for C63/C64. See A3-05 for the application limits
+and the historical polymer search.
 
 Superseded wave-0 candidates (no longer proposed): TPS63070RNMR/RNMT as U10 (kept only as the fallback in W1-06b),
 TPS2552DBVR, AP22653W6-7 (latch-off), TPS22945DCKR (100 mA minimum limit), TPS2551DBVR (0 stock), TPS25200DBVR (not listed).
@@ -275,8 +276,8 @@ WP02's 85 mΩ screen applies. That is a source change inside the approved MPN; n
 
 ## 3b. Wave-1 addenda (r3): added in wave 1, pending owner confirmation of addenda
 Coordinator routing 2026-12-08 of WP02 `records/WP02/CR-WP02-01_r2_WP05_U10_U13_Q1_D7.md` and WP03
-`records/WP03/CR-WP03-05_WP04_servo_bulk_part.md` / `CR-WP03-01_r2*`. Within D-10's approved-list scope. Every line below is
-**added in wave 1, pending owner confirmation of addenda**. Live stock: `rev-c/review/jlc-stock-2026-12-08c.csv`
+`records/WP03/CR-WP03-05_WP04_servo_bulk_part.md` / `CR-WP03-01_r2*`. Within D-10's approved-list scope. These entries were
+**added in wave 1, pending owner confirmation of addenda** in r3. The owner-approved r5 disposition is in row A3-05. Historical stock: `rev-c/review/jlc-stock-2026-12-08c.csv`
 (JLC public parts search by LCSC code, 2026-12-08 11:19:41-11:19:51 UTC, per-row HTTP/API code and SHA-256; file SHA-256
 95bfdc76ec170944cff3ce1a79c36fcbb545814a02548ce257face16d43ff80d). Datasheet copies are in `records/WP04/_cache/` (not in repo).
 
@@ -288,12 +289,22 @@ Coordinator routing 2026-12-08 of WP02 `records/WP02/CR-WP02-01_r2_WP05_U10_U13_
 | A3-04 | U13 R_ILIM 56.2 kΩ (CR-WP02-01 r2) | RC0402FR-0756K2L, Yageo (WP02's named part) | C183355 | **5** | Yageo RC_L series (LCSC copy) | 56.2 kΩ ±1 % 0402 | listed as named; **not orderable in volume (5 pcs)**. Orderable equivalent **AC0402FR-0756K2L C227142, 6 136** (Yageo AC series V.11, 17 Nov 2023; same value/tolerance/size, AEC-Q200; W1-06). WP04 recommends the AC part for the BOM |
 | A3-04a | U13 EN series resistor 10 kΩ (CR-WP02-01 r2) | RC0402FR-0710KL, Yageo | C60490 | 6 088 650 | Yageo RC_L series (LCSC copy) | 10 kΩ ±1 % 0402 | added in wave 1, pending owner confirmation of addenda |
 | A3-04b | U13 (CR-WP02-01 r2) | TPS2553DBVR, TI | C55266 | 29 186 (was 29 460 at 01:37, 5 133 at 02:48) | TI SLVS841 | as W1-05 | added in wave 1, pending owner confirmation of addenda; stock is volatile: re-read before order |
-| A3-05 | J17 bulk C_SB = C63 (CR-WP03-05, CR-WP05-01) | **25SVPF100M, Panasonic** (r4: owner ruling 2026-12-08, option 2) | C136279 | 820 (11:57:32) | Panasonic SVPF sheet 01 Nov 2015 | 25 V, 100 µF ±20 %, ESR ≤ 24 mΩ, 3 200 mA rms, ⌀8 x 6.9 mm; CR-WP03-05's 220 µF nominal not met (owner accepted) | **decided** at wave-1 exit; WP06 to confirm space |
+| A3-05 (r5) | J17 MLCC bank, C63/C64 (CR-WP03-06) | **CL31A226KAHNNNE, Samsung Electro-Mechanics** | **C12891** | **2,961,089** (2026-12-10 13:38:01 UTC, [snapshot](../review/jlc-stock-2026-12-10.csv)) | [Samsung reference sheet](https://static6.arrow.com/aropdfconversion/6afd5e987fcf71b73ec7f5dc08fb2f4945244454/specsheetcl31a226kahnnn20250210.pdf#page=1), issued 2024-05-09, p. 1 §§A–B | W1-08. 22 µF ±10%, 25 V, X5R, 1206 each. | **Approved** by owner, D-10 option A, 2026-12-10, fitted in all variants. |
 | A3-06 | installer-supplied servo bulk cap (CR-WP03-05, not on the PCB BOM) | EEUFR1C102, Panasonic FR | C407878 | 160 | Panasonic FR series sheet dated 07 Mar 2016 (LCSC copy `_cache/FR.pdf`, SHA-256 17fb01f5…abc60) | 16 V, 1000 µF ±20 %, ⌀10 x 16 mm; ripple 1 790 mA rms (100 kHz, 105 °C); impedance 0.028 Ω max (100 kHz, 20 °C; the sheet gives impedance, which bounds ESR from above); endurance 8 000 h at 105 °C. **Confirms WP03's 1.79 A / 28 mΩ** | confirmed (data); added in wave 1, pending owner confirmation of addenda |
 | A3-06a | installer cap alternate | EEUFR1E102L, Panasonic FR | C407889 | 906 | same sheet | 25 V, 1000 µF, ⌀10 x 25 mm (JLC listing); ripple 2 470 mA rms, impedance 0.018 Ω (100 kHz). Meets ≥ 1000 µF, ≥ 16 V, ≤ 30 mΩ, ≥ 1.8 A. Text rows for EEUFR1E102 / -1E102L are interleaved in the extracted text: verifier to read the row in the PDF | added in wave 1, pending owner confirmation of addenda |
 | — | (rejected as installer alternate) | EEUFR1C102L, Panasonic FR | C178696 | 2 995 | same sheet | 16 V 1000 µF ⌀8 x 20 mm; ripple 1 560 mA (< 1.8 A), impedance 0.030 Ω | rejected: ripple below CR-WP03-05 alternate limit |
 
-### A3-05 J17 bulk capacitor: lead rejected, no compliant part found at JLC
+### A3-05 J17 MLCC bank (r5)
+
+The owner’s 2026-12-10 D-04/D-10 decisions govern this application. The board bank adds C63/C64 on
+SERVO_V–GND at J17 under WP03's CR-WP03-06. The 1000 µF installer capacitor remains mandatory under D-04
+and is tracked separately at A3-06. Effective capacitance and stress on the populated board are **UNKNOWN**
+at worst case. WP08 must rerun ENG-04 on the corrected design. Bench qualification follows the program's physical test gates.
+
+#### Historical polymer search (superseded by r5)
+
+D-04/D-10 retire the 25SVPF100M (C136279) C_SB disposition and its earlier sourcing options. The data below
+document the prior search.
 CR-WP03-05 requirement: 220 µF nominal (≥ 100 µF only for the CP_Elec_5x5.8 fallback), ≥ 25 V, ESR ≤ 30 mΩ (100 kHz,
 20 °C), ripple ≥ 1.5 A rms (100 kHz, 105 °C), ⌀6.3 x ≤ 5.8 mm (Capacitor_SMD:CP_Elec_6.3x5.8), ≥ 105 °C rated, -40 °C operation.
 
@@ -309,7 +320,7 @@ CR-WP03-05 requirement: 220 µF nominal (≥ 100 µF only for the CP_Elec_5x5.8 
 | jieerrui MA25V220M6X8 | C46550464 (208 045 at 11:16, earlier reading) | no datasheet | 220 µF / 25 V (listing) | UNKNOWN | ⌀6.3 x 7.7 mm | fails height; unreviewed |
 
 Finding: JLC searches "220uF 25V polymer" and "100uF 25V polymer SMD" (11:16-11:17 UTC) returned **no 220 µF / ≥ 25 V part
-in ⌀6.3 x ≤ 5.8 mm**. WP04 did not search other distributors (UNKNOWN whether one exists). A3-05 is **BLOCKED** on one of:
+in ⌀6.3 x ≤ 5.8 mm**. WP04 did not search other distributors (UNKNOWN whether one exists). Before the r4 ruling, the polymer options were:
 1. WP03 relaxes to the ≥ 100 µF / 6.3 x 5.8 land and accepts a reviewed 100 µF part; no reviewed 100 µF part in that height
    meets ESR ≤ 30 mΩ (Lelon 40 mΩ; DMBJ/Honor data missing). A human would need the DMBJ datasheet (LCSC C19270705).
 2. WP06 confirms room for an ⌀8 mm can (height ≥ 6.9 mm) and WP03 changes the land; then 25SVPF100M C136279 (100 µF,
