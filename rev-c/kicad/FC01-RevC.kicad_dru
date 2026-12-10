@@ -21,18 +21,17 @@
     (constraint disallow track)
 )
 # Outer layers: only the CC2500 block (its pins, decoupling, balun, crystal, SPI/GDO and GND) may run inside the keep-out.
-# F.Cu (the CC2500 side): projection + 1.0 mm margin (RF_KO). B.Cu: the body projection only (rule area RF_BODY), because
-# B.Cu is 1.6 mm below the CC2500 behind four inner layers (In1/In4 GND, In2 +3V3) and Rev C already places SW1, D8, C12
-# and R34 (non-RF nets) on B.Cu inside the 1.0 mm margin; their own pad connections must reach them (WP06 Rev D, FIX-006;
-# the margin value itself is open in D-12 / RQ-RF-012).
+# F.Cu and B.Cu: projection + 1.0 mm margin (RF_KO), the same area as In1..In4 (SPEC 6a, ENG-06). Rev D wave-3 finish
+# (coordinator finding R-02, 2026-12-10): the S05c/S05d B.Cu body-only area RF_BODY is withdrawn; the non-RF B.Cu parts
+# that sat inside RF_KO were moved or re-connected outside it by scripts/S05e_rfko_bcu.py.
 (rule "RF keep-out: F.Cu carries CC2500-block nets only (projection + 1 mm)"
     (layer "F.Cu")
     (condition "(A.Type == 'Track' || A.Type == 'Via') && A.intersectsArea('RF_KO') && A.NetName != 'GND' && !(A.NetName == 'RF_3V3' || A.NetName == 'RF_DCOUPL' || A.NetName == 'RF_RBIAS' || A.NetName == 'RF_XQ1' || A.NetName == 'RF_XQ2' || A.NetName == 'RF_P' || A.NetName == 'RF_N' || A.NetName == 'RF_P1' || A.NetName == 'RF_N1' || A.NetName == 'RF_J' || A.NetName == 'RF_ANT' || A.NetName == 'RF_SCK' || A.NetName == 'RF_MISO' || A.NetName == 'RF_MOSI' || A.NetName == 'RF_CS' || A.NetName == 'RF_GDO0' || A.NetName == 'RF_GDO2')")
     (constraint disallow track via)
 )
-(rule "RF keep-out: B.Cu carries CC2500-block nets only (body projection)"
+(rule "RF keep-out: B.Cu carries CC2500-block nets only (projection + 1 mm)"
     (layer "B.Cu")
-    (condition "(A.Type == 'Track' || A.Type == 'Via') && A.intersectsArea('RF_BODY') && A.NetName != 'GND' && !(A.NetName == 'RF_3V3' || A.NetName == 'RF_DCOUPL' || A.NetName == 'RF_RBIAS' || A.NetName == 'RF_XQ1' || A.NetName == 'RF_XQ2' || A.NetName == 'RF_P' || A.NetName == 'RF_N' || A.NetName == 'RF_P1' || A.NetName == 'RF_N1' || A.NetName == 'RF_J' || A.NetName == 'RF_ANT' || A.NetName == 'RF_SCK' || A.NetName == 'RF_MISO' || A.NetName == 'RF_MOSI' || A.NetName == 'RF_CS' || A.NetName == 'RF_GDO0' || A.NetName == 'RF_GDO2')")
+    (condition "(A.Type == 'Track' || A.Type == 'Via') && A.intersectsArea('RF_KO') && A.NetName != 'GND' && !(A.NetName == 'RF_3V3' || A.NetName == 'RF_DCOUPL' || A.NetName == 'RF_RBIAS' || A.NetName == 'RF_XQ1' || A.NetName == 'RF_XQ2' || A.NetName == 'RF_P' || A.NetName == 'RF_N' || A.NetName == 'RF_P1' || A.NetName == 'RF_N1' || A.NetName == 'RF_J' || A.NetName == 'RF_ANT' || A.NetName == 'RF_SCK' || A.NetName == 'RF_MISO' || A.NetName == 'RF_MOSI' || A.NetName == 'RF_CS' || A.NetName == 'RF_GDO0' || A.NetName == 'RF_GDO2')")
     (constraint disallow track via)
 )
 # FIX-017: under the ICM-42688-P body (rule area U7_KO, B.Cu) only U7's own lead escapes; no pour (set on the area).
