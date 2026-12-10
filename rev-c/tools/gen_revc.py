@@ -53,7 +53,7 @@ SYMS = {
     "L": ("revb", "L1"), "TestPoint": ("revb", "TP1"),
     "TPS63061": ("Regulator_Switching", "TPS63061"), "Micro_SD_Card_Det_Hirose_DM3AT": ("Connector", "Micro_SD_Card_Det_Hirose_DM3AT"),
     "Crystal_GND24": ("Device", "Crystal_GND24"), "D_TVS": ("Device", "D_TVS"), "D_Schottky": ("Device", "D_Schottky"),
-    "D_Zener": ("Device", "D_Zener"), "C_Polarized": ("Device", "C_Polarized"),
+    "D_Zener": ("Device", "D_Zener"),
     "Q_PMOS_GSD": ("Transistor_FET", "Q_PMOS_GSD"), "Q_NMOS_GSD": ("Transistor_FET", "Q_NMOS_GSD"),
     "SolderJumper_3_Bridged12": ("Jumper", "SolderJumper_3_Bridged12"),
     "Conn_01x02": ("Connector_Generic", "Conn_01x02"), "Conn_01x03": ("Connector_Generic", "Conn_01x03"),
@@ -163,8 +163,7 @@ FP_SRC = {  # lib -> list of (footprint, source: "revb" | "stock")
     "Inductor_SMD": [("L_Coilcraft_XAL4020-XXX", "revb"), ("L_Coilcraft_XxL4020", "stock"), ("L_0402_1005Metric", "stock")],
     "Package_DFN_QFN": [("Texas_RGP0020H_VQFN-20-1EP_4x4mm_P0.5mm_EP2.4x2.4mm", "stock")],
     "Connector_Coaxial": [("U.FL_Hirose_U.FL-R-SMT-1_Vertical", "stock")],
-    "Capacitor_SMD": [("C_0402_1005Metric", "stock"), ("C_0603_1608Metric", "revb"), ("C_0805_2012Metric", "revb"), ("C_1206_3216Metric", "stock"),
-                      ("CP_Elec_8x6.9", "stock")],   # C_SB (CR-WP03-01 r2, owner 2026-12-08): Panasonic E7 case 8.0 x 6.9 mm
+    "Capacitor_SMD": [("C_0402_1005Metric", "stock"), ("C_0603_1608Metric", "revb"), ("C_0805_2012Metric", "revb"), ("C_1206_3216Metric", "stock")],
     "Resistor_SMD": [("R_0402_1005Metric", "stock"), ("R_0603_1608Metric", "revb")],
     "TestPoint": [("TestPoint_Pad_D1.0mm", "stock")],
     "Button_Switch_SMD": [("SW_SPST_PTS810", "stock")],
@@ -317,7 +316,6 @@ MFR = {
     "TPS630701RNMR": "Texas Instruments", "TPS2553DBVR": "Texas Instruments",   # CR-WP02-01 r2 / CR-WP04-08 r3 (C2876599, C55266)
     "AC0402FR-0756K2L": "YAGEO",                                                # R_ILIM, CR-WP04-08 r3 (C227142)
     "X32258MOB4SI": "YXC Crystal Oscillators", "X322526MQB4SI": "YXC Crystal Oscillators",
-    "25SVPF100M": "Panasonic",   # C_SB: owner ruling 2026-12-08 (STATUS.md wave-1 exit), APPROVED_PARTS W1-08 / A3-05 option 2 (C136279)
 }
 # CR-WP04-03 r2 (D-10, owner 2026-12-08: "default build STD (U8/C33 DNP)"): build variants from one schematic.
 # A part with variant="MAG" is fitted only in the MAG build; in the default STD build it is emitted (dnp yes) (in_bom no).
@@ -557,11 +555,14 @@ def design():
     # CR-WP02-01 r2 + CR-WP04-08 r3: U13 current-limit resistor (CR name R_ILIM) 56.2 k 1 %, BB_ILIM -> GND, placed at U13.5.
     # MPN per CR-WP04-08 r3 / APPROVED_PARTS A3-04: Yageo AC0402FR-0756K2L C227142 (WP02's RC0402FR-0756K2L C183355: 5 in stock).
     res("BB_ILIM", G, "56.2 k 1%", "R0402", "AC0402FR-0756K2L", "ports")  # R42 = R_ILIM
-    # CR-WP03-01 r2 (D-04 c): SERVO_V bulk per D-04(c): covers light-servo braking (>= 79 uF total). Installer 1000 uF remains
-    # mandatory (INSTALL-HELI). CR name C_SB; pin 1 (+) SERVO_V, pin 2 (-) GND. Part and land per the owner ruling 2026-12-08
-    # (records/STATUS.md, wave-1 exit): Panasonic OS-CON 25SVPF100M, 100 uF 25 V, ESR <= 24 mOhm, 3.2 A rms, 8.0 x 6.9 mm, on an
-    # 8 mm land (KiCad Capacitor_SMD:CP_Elec_8x6.9, Panasonic E7), replacing the 220 uF / 6.3 mm land of the CR. WP06 confirms space.
-    part("C", "C_Polarized", "100 uF 25 V", "Capacitor_SMD:CP_Elec_8x6.9", "25SVPF100M", {"1": "SERVO_V", "2": G}, "outputs")   # C63 = C_SB
+    # CR-WP03-06 (D-04 amended 2026-12-09/2026-12-10, D-10 2026-12-10 / DR-D-10 option A): SERVO_V MLCC bank at J17 replaces the
+    # staged polymer C_SB (CR-WP03-01 r2 section 1, superseded). Two fitted 22 uF 25 V X5R 1206 (Samsung CL31A226KAHNNNE, LCSC C12891),
+    # pin 1 SERVO_V, pin 2 GND, fitted in every build variant. WP06 places C63 at spot A and C64 at spot B, each <= 5 mm from J17
+    # (nearest same-net pad centre to J17 pad centre, DR-D-04 option A). This bank does not by itself cover servo braking: the
+    # installer-fitted 1000 uF across J17 stays mandatory per D-04 (INSTALL-HELI), and the ENG-04 servo-rail simulations are re-run
+    # on the as-integrated bank (CR-WP03-03 r3, WP08). C15/C16 and D6 (SMF9.0CA, CR-WP03-01 r2 section 2) are unchanged.
+    cap("SERVO_V", G, *C22U_16, "outputs")   # C63 = J17 MLCC spot A (CR-WP03-06)
+    cap("SERVO_V", G, *C22U_16, "outputs")   # C64 = J17 MLCC spot B (CR-WP03-06)
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
