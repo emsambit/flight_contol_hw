@@ -108,14 +108,18 @@ def cold_matrix(meas, g):
 def cold_cases(meas):
     """Report every planned cold-start case, including cases without complete output."""
     rows = []
-    for name in rs.power_cases():
+    for name, case in rs.power_cases().items():
         if not name.startswith(rs.P1_W5):
             continue
         m = meas.get(name)
         vin = None if m is None else m["vin_min_start"]
         vin_result = "UNKNOWN" if vin is None else ("YES" if vin < 3.0 else "NO")
         battery = None if m is None else m["battery_min_start"]
-        rows.append(dict(case=name, start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
+        board_amps = rs.LOAD5[case["load"]] - sum(rs.PORTS.values())
+        board_share = rs.PRE_BOARD.get(case["brd"], 1.0)
+        rows.append(dict(case=name, preboot_board_nominal_mA=f"{1000 * board_amps * board_share:.2f}",
+                         preboot_port_request_mA=f"{1000 * rs.PRE_PORT[case['port']]:.0f}",
+                         start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
                          vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
                          battery_terminal_min_V=None if battery is None else f"{battery:.6f}",
                          pg_ms=None if m is None else m["t_pg_ms"],
@@ -346,6 +350,8 @@ def main(group="all"):
                 "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
                 "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up. The case table gives the minimum loaded battery-terminal voltage over the same startup window as U10 VIN.",
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
+                "The primary 375 mA board-side grid uses the typical full-load level with TYP and MAX Q1. The 105 °C/HOT overload sensitivity uses 657 mA board-side at full load, so its nominal pre-boot currents are higher.",
+                "Port current is the requested load level before the boot transition, subject to the voltage-dependent load model. In option B, the modeled switch isolates the load until U10 reaches PG.",
                 "",
             ]
             cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
@@ -353,6 +359,9 @@ def main(group="all"):
                             [(f"Start result per condition, {g}: {name}", cold_matrix(pm, g)) for g, name in SETS.items()] + \
                             [("ENG-01 / ENG-02 running cases per condition (P2-P5)", running_table(res[g]["rows"]))]:
                 if q: md += [f"## {title}", ""] + table(q, cols(q)) + [""]
+    if any(n.startswith(("H0c_", "H1c_", "H2c_")) for n in res.get("heli", {}).get("meas", {})):
+        md += ["Curve-based 2S heli cases use extrapolation beyond the tabulated converter model knots. "
+               "These cases compare modeled behavior and do not establish converter current margin.", ""]
     mp = OUT / "missing_partial.json"
     if mp.exists():
         md += ["## Heli cases that aborted: partial results up to 20 us before the abort (missing_partial.py)", "",
