@@ -21,11 +21,19 @@ from its own folder. Outputs: `check/pins_check.txt`, `check/timers_check.txt`.
 `--gcc <path>\bin\arm-none-eabi-gcc.exe` or set `FC01_ARM_GCC`. It takes the effective value of the six required
 defines (Betaflight `DEFAULT_DSHOT_BITBANG`, `DEFAULT_DSHOT_BURST`, `ADC1_DMA_OPT` in `config.h`; Rotorflight
 `DSHOT_BITBANG_DEFAULT`, `ENABLE_DSHOT_DMAR`, `ADC1_DMA_OPT` in `target.h`) from `arm-none-eabi-gcc -E -dM -undef
--nostdinc -x c -std=gnu11 <header>`, so comments, conditionals, line splicing and digraphs count exactly as the compiler
+-nostdinc -x c -std=gnu17 <header>`, so comments, conditionals, line splicing and digraphs count exactly as the compiler
 sees them. Before use it checks the driver SHA-256 `c141461948dd5f551b647e08dd7ed2c9de06920232c83a08c429eda420e57baa`,
 the `cc1.exe` the driver reports (`911f28c190c9af8c0ead6452050394fb4a60f6c800d8cac8e0450e76d4cdb0fe`) and the
 `--version` line, and drops `GCC_EXEC_PREFIX`/`COMPILER_PATH`/include-path variables from the compiler's environment.
 No compiler, another compiler or a failed run makes the check FAIL (exit 1); there is no fallback.
+Hard rule (WP07-VF-12/13): the audited files `betaflight/FC01REVC/config.h`, `rotorflight/FC01REVC/target.h`,
+`rotorflight/FC01REVC/target.c` and `inav/FC01REVC/target.c` must contain **no preprocessor conditional of any kind**
+(`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, also when written with digraphs, splices or comments), so
+the values cannot depend on build flags the check does not model. Use only `#pragma once`, `#define` and `#include`.
+The pinned GCC detects conditionals itself (every line prefix of the file is included in one `gcc -M -MG` run; a
+prefix that leaves a conditional open is reported as "unterminated #if"), and the timer tables are read from GCC's
+output (`TIMER_PIN_MAPPING` from `-dM`, `DEF_TIM` rows from `gcc -E -P` of `target.c` with its includes stubbed).
+A required-define header (`config.h`, Rotorflight `target.h`) must also not `#include` anything.
 
 Default heli mapping (Rotorflight, NEXUS-XR style): M1 (J2.5) main ESC; M5/M6/M7 (J11–J13) swash S1–S3 on TIM4 at
 333 Hz; M8 (J14) tail ESC = MOTOR 2 on its own TIM2 with Motorized tail mode by default (servo tail: `resource MOTOR 2 NONE`, `resource SERVO 4 A15`, tail mode Variable); M2–M4 spare. RX: CRSF on UART6 (J7), or the on-board CC2500 (SPI4) in
