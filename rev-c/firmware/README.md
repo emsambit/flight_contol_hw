@@ -113,6 +113,14 @@ BMP388 is 0x50, BST-BMP388-DS001-07 rev 1.7, p. 31). Driver status at the pinned
 `rotorflight/patches/0001-bmp388-accept-bmp390-chip-id.patch` adds the 0x60 ID to the Rotorflight 4.6.0 driver, as
 Betaflight 4.5.2 does. Status: compiles with the target (Rev D `b2ed7c3`); not qualified on hardware.
 
-Apply it in the Rotorflight checkout with `git apply <path>/0001-bmp388-accept-bmp390-chip-id.patch`. The patch must
-keep LF line endings: `.gitattributes` in this folder sets `*.patch text eol=lf`, so a Windows checkout with
-`core.autocrlf=true` still writes LF. A copy that already has CRLF applies with `git apply --ignore-space-change`.
+Apply it from the Rotorflight checkout by streaming the committed (LF) blob, which works whatever line endings the
+FC01 working tree has (`<fc01>` = path of this repository's checkout):
+`git -C <fc01> show HEAD:rev-c/firmware/rotorflight/patches/0001-bmp388-accept-bmp390-chip-id.patch | git apply -`
+(run `git apply --check -` the same way first). The patch must keep LF line endings: `.gitattributes` in this folder
+sets `*.patch text eol=lf`, so a checkout made after that rule landed writes LF even with `core.autocrlf=true`, and
+`git apply <path>/0001-bmp388-accept-bmp390-chip-id.patch` also works. A checkout that already held the file before the
+rule (Windows, `core.autocrlf=true`) keeps the CRLF copy, and plain `git apply <path>` then fails at
+`barometer_bmp388.c:48`. Renormalize that copy once, in the FC01 checkout:
+`rm rev-c/firmware/rotorflight/patches/0001-bmp388-accept-bmp390-chip-id.patch` then
+`git checkout -- rev-c/firmware/rotorflight/patches/0001-bmp388-accept-bmp390-chip-id.patch`
+(`git ls-files --eol` then shows `w/lf`). Fallback without renormalizing: `git apply --ignore-space-change <path>`.
