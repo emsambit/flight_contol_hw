@@ -40,6 +40,71 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def active_define(text, name):
+    """Value of the single active (uncommented) `#define NAME value` in C text.
+
+    Block and line comments are removed first, so `// #define ...` and `/* #define ... */` do not count
+    (WP07-VF-06). Fails on no or several active definitions and on any active `#undef NAME`.
+    Preprocessor conditionals (#if 0 ...) are not evaluated.
+    """
+    text = re.sub(r"/\*.*?\*/", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
+    values = []
+    for line in text.splitlines():
+        line = line.split("//", 1)[0]
+        require(not re.match(rf"\s*#\s*undef\s+{name}\b", line), f"{name} is #undef'd")
+        match = re.match(rf"\s*#\s*define\s+{name}\s+(\S+)\s*$", line)
+        if match:
+            values.append(match[1])
+    require(len(values) == 1, f"expected one active #define {name}, found {values or 'none'}")
+    return values[0]
+
+
+def require_define(text, name, value, message):
+    try:
+        actual = active_define(text, name)
+    except ValueError as error:
+        raise ValueError(f"{message}: {error}") from None
+    require(actual == value, f"{message}: active #define {name} is {actual}")
+
+
+def self_test(upstream):
+    """Negative tests for the define checks (WP07-VF-06). Each mutation of the shipped text must fail."""
+    good = "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF  // note\n"
+    require_define(good, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", "self-test positive")
+    bad_cases = {
+        "line comment": "// #define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n",
+        "block comment": "/*\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n*/\n",
+        "inline block comment": "/* #define DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF */\n",
+        "wrong value": "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_AUTO\n",
+        "longer name": "#define DEFAULT_DSHOT_BITBANG_X  DSHOT_BITBANG_OFF\n",
+        "undef": good + "#undef DEFAULT_DSHOT_BITBANG\n",
+        "redefined": good + "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n",
+        "absent": "\n",
+    }
+    for case, text in bad_cases.items():
+        try:
+            require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", case)
+        except ValueError:
+            continue
+        raise ValueError(f"self-test: define check accepted the '{case}' case")
+    # End to end: the shipped Betaflight config with either DShot define commented out must fail.
+    import tempfile
+    shipped = (REV_C / "firmware/betaflight/FC01REVC/config.h").read_text(encoding="utf-8-sig")
+    for name in ("DEFAULT_DSHOT_BITBANG", "DEFAULT_DSHOT_BURST"):
+        mutated, count = re.subn(rf"(?m)^(\s*)#define\s+{name}\b", rf"\1// #define {name}", shipped)
+        require(count == 1, f"self-test: shipped config.h has {count} lines defining {name}")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "config.h"
+            path.write_text(mutated, encoding="utf-8")
+            try:
+                betaflight(path, upstream)
+            except ValueError:
+                continue
+        raise ValueError(f"self-test: config.h with {name} commented out passed")
+    print("PASS self-test: line-commented, block-commented, inline-block-commented, #undef, redefined, wrong-value, longer-name and absent "
+          "defines are rejected (8 cases); shipped config.h with either DShot define commented out fails (2 cases).")
+
+
 def stream(option):
     require(0 <= option < 16, f"invalid H7 DMA option {option}")
     return f"DMA{1 + option // 8} S{option % 8}"
@@ -88,12 +153,10 @@ def c_target(name):
     banks = {}
     adc_stream = "DMA2 S0"
     if name == "Rotorflight":
-        header = (path.parent / "target.h").read_text()
-        adc_stream = stream(int(re.search(r"#define ADC1_DMA_OPT\s+(\d+)", header)[1]))
-        require(bool(re.search(r"#define ENABLE_DSHOT_DMAR\s+DSHOT_DMAR_OFF", header)),
-                "Rotorflight burst setting changed")
-        require(bool(re.search(r"#define DSHOT_BITBANG_DEFAULT\s+DSHOT_BITBANG_OFF", header)),
-                "Rotorflight bitbang setting changed")
+        header = (path.parent / "target.h").read_text(encoding="utf-8-sig")
+        adc_stream = stream(int(active_define(header, "ADC1_DMA_OPT")))
+        require_define(header, "ENABLE_DSHOT_DMAR", "DSHOT_DMAR_OFF", "Rotorflight burst setting changed")
+        require_define(header, "DSHOT_BITBANG_DEFAULT", "DSHOT_BITBANG_OFF", "Rotorflight bitbang setting changed")
     for index, match in enumerate(matches):
         tim, ch, pin, flag, option, update_option = match.groups()
         port = {"BEEPER": "Beeper", "FREQ": "RPM"}.get(flag, f"M{index + 1}")
@@ -195,7 +258,7 @@ def betaflight(config, upstream):
     rows = {}
     banks = {}
     streams = []
-    text = config.read_text()
+    text = config.read_text(encoding="utf-8-sig")
     for match in re.finditer(r"TIMER_PIN_MAP\(\s*(\d+),\s*(\w+)\s*,\s*(\d+),\s*(-?\d+)\)", text):
         index, pin, occurrence, option = match.groups()
         port = PORTS[int(index)]
@@ -209,15 +272,16 @@ def betaflight(config, upstream):
         rows[port] = (pin, function, dma)
         banks[port] = (function.split("_")[0], int(option))
     require(set(rows) == set(PORTS[:-1]), "Betaflight output is missing")
-    adc_stream = stream(int(re.search(r"#define ADC1_DMA_OPT\s+(\d+)", text)[1]))
+    adc_stream = stream(int(active_define(text, "ADC1_DMA_OPT")))
     unique_streams(streams + [(adc_stream, "ADC1")])
     # Betaflight 024f8e13: pg/motor.c:35-36 defaults DEFAULT_DSHOT_BITBANG to AUTO, and drivers/motor.c:395-402
     # selects bitbang DShot on non-F4 under AUTO (USE_DSHOT_BITBANG from target/common_pre.h:57). Bitbang DMA
     # is not audited here, so the shipped config must select timer DShot and burst off.
-    require(bool(re.search(r"#define DEFAULT_DSHOT_BITBANG\s+DSHOT_BITBANG_OFF\b", text)),
-            "Betaflight config must set DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF (audited timer DShot path)")
-    require(bool(re.search(r"#define DEFAULT_DSHOT_BURST\s+DSHOT_DMAR_OFF\b", text)),
-            "Betaflight config must set DEFAULT_DSHOT_BURST DSHOT_DMAR_OFF")
+    # Active (uncommented) defines only (WP07-VF-06); negative cases in self_test().
+    require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF",
+                   "Betaflight config must set DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF (audited timer DShot path)")
+    require_define(text, "DEFAULT_DSHOT_BURST", "DSHOT_DMAR_OFF",
+                   "Betaflight config must set DEFAULT_DSHOT_BURST DSHOT_DMAR_OFF")
     show_table("Betaflight (read-only comparison)", rows)
     print("PASS for timer-channel DMA in config.h. config.h selects timer DShot (DEFAULT_DSHOT_BITBANG OFF) and")
     print("burst off, so the Y verdicts cover this channel-DMA path. Bitbang DShot (dshot_bitbang = ON/AUTO) is not checked.")
@@ -334,6 +398,7 @@ def main():
     print("M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.")
     print("TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.")
     try:
+        self_test(args.betaflight_timers)
         boards = {"Rotorflight": (c_target("Rotorflight"), set())}
         boards["ArduPilot"] = ardupilot(args.ap_hwdef)
         boards["INAV"] = (c_target("INAV"), set())

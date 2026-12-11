@@ -2,6 +2,7 @@ AF: ST DS12110 Rev 11 Table 10. DMAMUX1: ST RM0433 Rev 9 Table 124.
 Rate groups are the reference installation. M1-M4 share TIM1 intentionally.
 M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.
 TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.
+PASS self-test: line-commented, block-commented, inline-block-commented, #undef, redefined, wrong-value, longer-name and absent defines are rejected (8 cases); shipped config.h with either DShot define commented out fails (2 cases).
 
 Rotorflight
 Port    Pin    Function     AF     Rate group     DMA stream / request
