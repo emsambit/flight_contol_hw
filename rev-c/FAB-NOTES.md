@@ -1,6 +1,6 @@
 # FC-01 fabrication and assembly notes, revision D (D-01)
 
-Branch `rev-d`; release candidate b2ed7c3 (board `kicad/FC01-RevC.kicad_pcb` LF SHA-256 `95de4dc0…e76c4`). Board marking on the
+Branch `rev-d`; release candidate 0b1b785 (board `kicad/FC01-RevC.kicad_pcb` LF SHA-256 `c20c5f3a…31b3`, zone fills saved). Board marking on the
 bottom silk: **FC-01 D 2026-12**. File names keep the KiCad project name `FC01-RevC`; the revision is in the title block, in
 every Gerber `TF.ProjectId` (…,D), in the job file (`"Revision": "D"`) and in `gerbers/ORDER-NOTES.txt`.
 
@@ -25,10 +25,10 @@ present; every Gerber `TF.ProjectId` revision = D (never `rev?`) and job file `R
 board setup `(filling yes)` and `(capping yes)`; the filling and capping layers hold exactly the board's via positions; BOM has
 no MAG-only part, C63/C64 = CL31A226KAHNNNE / C12891, every BOM part has a placement and C63/C64 are on the bottom.
 
-**Zone fills.** The zone fills stored in the board file at b2ed7c3 are stale: plotted as stored, B.Cu GND touches C63.1/C64.1
-(SERVO_V), F.Cu GND touches a VBAT track and In2 +3V3 touches a GND via (DRC without refill: 8 violations). The script
-therefore plots from a temporary copy with every zone refilled and requires DRC 0 / 0 / 0 on that copy as plotted.
-Do not plot the board from the KiCad GUI without refilling zones first. CR-WP09-01 asks WP06 to save the refilled board.
+**Zone fills.** At b2ed7c3 the zone fills stored in the board file were stale (B.Cu GND touched C63.1/C64.1 SERVO_V; DRC
+without refill: 8 violations, WP09-F-01). CR-WP09-01 is done in e00987f: WP06 saved the refilled board (c20c5f3a…31b3). The
+script still plots from a temporary copy with every zone refilled and requires DRC 0 / 0 / 0 on that copy as plotted; on
+c20c5f3a the refill changes nothing (0.0 mm², `MANIFEST.txt`). Refill zones before plotting from the KiCad GUI after any board edit.
 
 ## Board order (JLCPCB)
 
