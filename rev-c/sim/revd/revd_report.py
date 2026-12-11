@@ -1,7 +1,7 @@
 """Analysis and report for revd_sim.py runs (WP08 wave 4, Claude subagent). SIMULATION ONLY (GOV-008).
 Writes <run root>/RESULTS_revd.md, results_revd.json and per-group CSV files. Criteria are the proposed ones named in
 CR-WP02-03 r2 / CR-WP03-03 r2-r3; a PASS here means "conforms to proposed criterion" until the D-12 limits are final."""
-import os, sys, json, csv, math
+import os, sys, json, csv, math, re
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -105,6 +105,14 @@ def cold_matrix(meas, g):
                     row.setdefault(k, []).append(m["starts"])
                 out.append({k: v5(x) if isinstance(x, list) else x for k, x in row.items()})
     return out
+def solver_abort_ms(name):
+    log = OUT / f"{name}.log"
+    if not log.is_file():
+        return None
+    match = re.search(r"Timestep too small; time = ([0-9.eE+-]+)", log.read_text(encoding="utf-8", errors="replace"))
+    return None if match is None else float(match.group(1)) * 1e3
+
+
 def cold_cases(meas):
     """Report every planned cold-start case, including cases without complete output."""
     rows = []
@@ -112,6 +120,11 @@ def cold_cases(meas):
         if not name.startswith(rs.P1_W5):
             continue
         m = meas.get(name)
+        abort = solver_abort_ms(name) if m is None else None
+        if m is None:
+            status = "NO OUTPUT" if abort is None else "SOLVER ABORT"
+        else:
+            status = "PASS" if m["starts"] else "FAIL"
         vin = None if m is None else m["vin_min_start"]
         vin_result = "UNKNOWN" if vin is None else ("YES" if vin < 3.0 else "NO")
         battery = None if m is None else m["battery_min_start"]
@@ -119,7 +132,7 @@ def cold_cases(meas):
         board_share = rs.PRE_BOARD.get(case["brd"], 1.0)
         rows.append(dict(case=name, preboot_board_nominal_mA=f"{1000 * board_amps * board_share:.2f}",
                          preboot_port_request_mA=f"{1000 * rs.PRE_PORT[case['port']]:.0f}",
-                         start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
+                         start=status, solver_abort_ms=None if abort is None else f"{abort:.5f}",
                          vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
                          battery_terminal_min_V=None if battery is None else f"{battery:.6f}",
                          pg_ms=None if m is None else m["t_pg_ms"],
@@ -346,7 +359,7 @@ def main(group="all"):
         if g == "power":
             pm = res[g]["meas"]
             md += [
-                "Wave-5 P1 start results cover PG, modeled full load sustained over 20–25 ms and rail checks. U10 VIN compliance is reported separately.",
+                "Wave-5 P1 start results cover PG, modeled full load sustained over 20–25 ms and rail checks. U10 VIN compliance is reported separately. Solver aborts have no modeled electrical verdict.",
                 "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
                 "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up. The case table gives the minimum loaded battery-terminal voltage over the same startup window as U10 VIN.",
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
