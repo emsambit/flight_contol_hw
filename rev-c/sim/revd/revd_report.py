@@ -329,6 +329,7 @@ def main(group="all"):
             md += [
                 "Wave-5 P1 start results cover PG, full-load application and rail checks. U10 VIN compliance is reported separately.",
                 "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
+                "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up.",
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
                 "",
             ]
