@@ -40,6 +40,59 @@ def require(condition, message):
         raise ValueError(message)
 
 
+# ---- Pinned inputs (WP07-VF-12/14/15/16, coordinator decision round 7) ----
+# No check in this file models every way C source can change a value: a local #include, a nested macro or a compiler
+# macro can make the real build differ from what is read here. So the audited files are pinned: LF-normalised SHA-256
+# of content that was preprocessed with each firmware's own build flags and compared row by row with this check's
+# output (records/WP07/w5r7). To change a pinned file follow "Changing a pinned file" in firmware/README.md.
+# There is no option or environment variable that skips or updates the pins.
+PINS = {
+    "betaflight/FC01REVC/config.h": "723add123bac922c0887de4158dd246fcbacfc1aa021a7f64f3b8fc97f47b638",
+    "rotorflight/FC01REVC/target.h": "12794450eda0862b1c07217305f742f6a4801e4c5a8c9830f370dcc58d05f777",
+    "rotorflight/FC01REVC/target.c": "f4a869784aca33f0c2f638e729bc8ea90a11e8bc1eeb5977e4daa2334bd8aaf8",
+    "rotorflight/FC01REVC/config.c": "9b5ed3c419f2868359acd38df52cb851e46b5b369396a9c3d7951217a188ec15",
+    "rotorflight/FC01REVC/target.mk": "a61b7797f6fb60b5b2c91843bbb219c9fa50958f589a7dbf7d5861136dc6acaa",
+    "inav/FC01REVC/target.h": "852ae99499f2b2f5e041775f85475feeb45a003a83e9c791ff9794b8d7b6082c",
+    "inav/FC01REVC/target.c": "13542cc9971fa7ac9d38069b49e4cc681f0cc100adb2b1f1be150fe126c21601",
+    "inav/FC01REVC/config.c": "d55516e85ddc4dae19bee56e33350ba9ee07e0737b8ad0c37ba58dfc10e6b914",
+    "inav/FC01REVC/CMakeLists.txt": "ec2a9d5987ddbea67096d6d6ff4f9d468662aa01845741254b1da46640d88946",
+    "check/ref/betaflight-timer_stm32h7xx.c": "b3aa69797fd8e8b8ac5662c4a66c72dc3bfbfd9a5903d63a771e01af8c814ff9",
+}
+# Every file in these folders is copied into the firmware tree and is on the compiler's include path, so a file that
+# is not pinned (for example a local platform.h) is refused too. Only this README, which no build reads, is exempt.
+PINNED_FOLDERS = ("betaflight/FC01REVC", "rotorflight/FC01REVC", "inav/FC01REVC")
+UNPINNED = {"betaflight/FC01REVC/README.md"}
+BETAFLIGHT_CONFIG = "betaflight/FC01REVC/config.h"
+BETAFLIGHT_TIMERS = "check/ref/betaflight-timer_stm32h7xx.c"
+
+
+def require_pins(root, betaflight=None, upstream=None):
+    """Fail unless every audited file is byte-identical (after CRLF -> LF) to the content that was audited.
+
+    `betaflight` and `upstream` are the files actually read (the command line can name other paths); they must
+    match the same pins, in addition to the files under `root`.
+    """
+    import hashlib
+    files = [(name, Path(root) / name) for name in PINS]
+    files += [(name, Path(path)) for name, path in ((BETAFLIGHT_CONFIG, betaflight), (BETAFLIGHT_TIMERS, upstream)) if path]
+    problems = []
+    for name, path in files:
+        if not path.is_file():
+            problems.append(f"{path} is missing")
+            continue
+        digest = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if digest != PINS[name]:
+            problems.append(f"{path} changed (LF SHA-256 {digest}, pinned {PINS[name]})")
+    for folder in PINNED_FOLDERS:
+        for path in sorted((Path(root) / folder).rglob("*")):
+            name = path.relative_to(root).as_posix()
+            if not path.is_dir() and name not in PINS and name not in UNPINNED:
+                problems.append(f"{path} is not a pinned file")
+    require(not problems, "pinned input: " + "; ".join(problems) +
+            '. Must be re-audited: see "Changing a pinned file" in firmware/README.md')
+    return len(PINS)
+
+
 # ---- Required defines: effective value from the real preprocessor (WP07-VF-07..11, coordinator decision round 5) ----
 # The hand-written directive parser of rounds 2-4 is removed: GCC decides. The pinned compiler is xPack GNU Arm Embedded
 # GCC 10.3.1-2.3 (win32-x64). Its release zip matched the xPack published SHA-256 169744f7...f9c4 (WP07 downloads.log);
@@ -133,8 +186,9 @@ def require_no_conditionals(path):
 def gcc_macros(path):
     """Macros in effect after preprocessing `path` alone: name -> replacement text (object-like macros only).
 
-    The file must first pass require_no_conditionals(), so -undef and the missing build -D flags cannot change
-    the result (WP07-VF-12).
+    The file must first pass require_no_conditionals(). That alone does not make -undef equal to the real build: a
+    local #include or a pasted compiler macro can still differ (WP07-VF-14/16). The pins close that gap, because
+    the pinned content was compared with the real build flags (require_pins).
     """
     import subprocess
     require_no_conditionals(path)
@@ -184,6 +238,91 @@ def gcc_code(path):
 def require_define(macros, name, value, message):
     require(name in macros, f"{message}: {name} is not defined after preprocessing")
     require(macros[name] == value, f"{message}: {name} expands to {macros[name]!r}")
+
+
+def pin_self_test():
+    """WP07-VF-14/15/16 variants and a one-byte change, removal or addition of a file must all fail require_pins()."""
+    import shutil
+    import tempfile
+    off = r"(?m)^#define DEFAULT_DSHOT_BITBANG\b.*$"
+    row = r"(?m)^.*DEF_TIM\(TIM2, CH1, PA15.*$"
+    paste = "#define SEL_(v) SEL_##v\n#define SEL(v) SEL_(v)\n#define SEL___GNUC__\n"
+    pop = '_Pragma("pop_macro(\\"DEFAULT_DSHOT_BITBANG\\")")'
+    auto = "#define DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_AUTO\n"
+    config, rf_target = BETAFLIGHT_CONFIG, "rotorflight/FC01REVC/target.c"
+    variants = {  # label -> (file, pattern, replacement of the matched text)
+        "VF-14 config.h local #include": (config, off, lambda t: '#include "dshot_opts.h"'),
+        "VF-14 Rotorflight target.c local #include":
+            (rf_target, r'(?m)^#include "drivers/timer_def.h"$', lambda t: t + '\n#include "opts.h"'),
+        "VF-15 t1 helper macro in TIMER_PIN_MAPPING":
+            (config, r"#define TIMER_PIN_MAPPING\b(?:.*\\\n)*.*",
+             lambda t: "#define M8_MAP TIMER_PIN_MAP( 7, PA15, 1, 6)\n" + t + " \\\n    M8_MAP"),
+        "VF-15 t2 redefined pin": (config, r"(?m)^#define TIMER_PIN_MAPPING\b", lambda t: "#define PA15 PB3\n" + t),
+        "VF-16 x1 #pragma push_macro and pasted pop_macro":
+            (config, off, lambda t: auto + '#pragma push_macro("DEFAULT_DSHOT_BITBANG")\n#undef DEFAULT_DSHOT_BITBANG\n' +
+             t + "\n" + paste + f"#define SEL_10 {pop}\nSEL(__GNUC__)"),
+        "VF-16 x2 _Pragma only":
+            (config, off, lambda t: auto + pop.replace("pop_", "push_") + "\n" + t + "\n" + paste +
+             f"#define SEL_10 {pop}\nSEL(__GNUC__)"),
+        "VF-16 Rotorflight M8 row selected by __GNUC__":
+            (rf_target, row, lambda t: "    ROW(__GNUC__)"),
+    }
+    runs = 0
+
+    def must_fail(label, root, expect, **files):
+        nonlocal runs
+        try:
+            require_pins(root, **files)
+        except ValueError as error:
+            require(expect in str(error) and "re-audited" in str(error),
+                    f"self-test: {label} failed for another reason: {error}")
+            runs += 1
+            return
+        raise ValueError(f"self-test: {label} passed the pin check")
+
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        for name in PINS:
+            (root / name).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / name, root / name)
+        require_pins(root)  # an unchanged copy passes
+        for name in PINS:
+            path, original = root / name, (ROOT / name).read_bytes()
+            middle = len(original) // 2
+            while original[middle:middle + 1] in b"\r\n":
+                middle += 1
+            for how, data in (("one byte changed", original[:middle] + bytes([original[middle] ^ 1]) + original[middle + 1:]),
+                              ("one byte appended", original + b" ")):
+                path.write_bytes(data)
+                must_fail(f"{name} {how}", root, f"{path} changed")
+            path.unlink()
+            must_fail(f"{name} removed", root, f"{path} is missing")
+            path.write_bytes(original)
+        for label, (name, pattern, change) in variants.items():
+            path, original = root / name, (ROOT / name).read_bytes()
+            text, count = re.subn(pattern, lambda m: change(m[0]), original.decode().replace("\r\n", "\n"))
+            require(count == 1, f"self-test: {label}: pattern found {count} times")
+            if label.endswith("selected by __GNUC__"):
+                text = text.replace("const timerHardware_t", "#define ROW_(v) ROW_##v\n#define ROW(v) ROW_(v)\n"
+                                    "#define ROW___GNUC__ DEF_TIM(TIM2, CH1, PA15, TIM_USE_MOTOR,  0, 7, 13),\n"
+                                    "#define ROW_9 DEF_TIM(TIM2, CH1, PA15, TIM_USE_MOTOR,  0, 6, 13),\n"
+                                    "const timerHardware_t", 1)
+            path.write_bytes(text.encode())
+            must_fail(label, root, f"{path} changed")
+            if name == config:  # the same file given with --betaflight
+                path.write_bytes(original)
+                other = root / "variant.h"
+                other.write_bytes(text.encode())
+                must_fail(label + " via --betaflight", root, f"{other} changed", betaflight=other)
+            path.write_bytes(original)
+        for pinned_folder in PINNED_FOLDERS:
+            extra = root / pinned_folder / "platform.h"
+            extra.write_bytes(b"")
+            must_fail(f"extra file in {pinned_folder}", root, f"{extra} is not a pinned file")
+            extra.unlink()
+        require_pins(root)  # every change above was undone
+    print(f"PASS pin self-test: {len(PINS)} pinned files; {runs} changed inputs fail (one byte changed, one byte "
+          "appended or file removed for each file; VF-14, VF-15 and VF-16 variants; unpinned file in a target folder).")
 
 
 def self_test(upstream):
@@ -642,6 +781,9 @@ def main():
     try:
         import os
         global _GCC
+        count = require_pins(ROOT, args.betaflight, args.betaflight_timers)  # first: nothing else runs on changed inputs
+        print(f"PASS pins: {count} audited files match their pinned SHA-256.")
+        pin_self_test()
         _GCC = validate_gcc(args.gcc or os.environ.get(GCC_ENV))
         print("Required defines: effective values from xPack arm-none-eabi-gcc 10.3.1-2.3 -E -dM "
               f"(driver SHA-256 {GCC_PINNED['arm-none-eabi-gcc.exe'][:16]}..., cc1 {GCC_PINNED['cc1.exe'][:16]}...).")
