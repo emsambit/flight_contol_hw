@@ -34,13 +34,19 @@ def cold5(rows, n, c, t, d):
         emf = np.interp(t[startup], [0.0, 10e-6, 11e-6], [0.0, 0.0, c["vb"]])
         battery_min = float((emf - c["rint"] * d["ll101#branch"][startup]).min())
     pg = bool((pgf > 0.5).any()); up = first(m3 >= 3.0, t)
-    full = d["p5v_ports"] >= 4.0  # port load law reaches its requested current at 4 V
+    # Loads reach their requested current once the voltage at each load reaches its model clamp.
+    # At 4 V on a port pin, that port's drop through its trace is Iport * Rtrace.
+    full_port_voltage = max(4.0 + current * rs.cu("+5V_PORTS", f"U13.6->{port}.1")
+                            for port, current in rs.PORTS.items())
+    full = (d["p5v_ports"] >= full_port_voltage) & (p5 >= 4.0) & (m3 >= 2.8)
     if "bt" in d:
         full &= d["bt"] >= 0.99
     tfull = first(full, t)
+    full_at_end = bool(full[end].all())
     chk(rows, n, "U10 VIN min from start until VOUT >= 3.0 V (V)", vmin, ">=", 3.0, f"{S70} VIN for start-up (Vout < 3.0 V) 3.0 V min")
     chk(rows, n, "U10 PG level 4.8 V reached (1 = yes)", float(pg), ">=", 1, f"{S70} 8.4.4: soft-start limit until PG")
-    chk(rows, n, "full load applied (1 = yes)", float(tfull is not None), ">=", 1, "port rail reached full-load voltage after any boot timer expired")
+    chk(rows, n, "full load held at 20–25 ms (1 = yes)", float(full_at_end), ">=", 1,
+        "modeled board and port voltage clamps reached and boot gate at least 99% throughout the window")
     chk(rows, n, "+5V min 20-25 ms (V)", p5[end].min(), ">=", 4.5, "CR-WP02-03 r2 P1: +5V >= 4.5 V")
     chk(rows, n, "+3V3 min 20-25 ms (V)", m3[end].min(), ">=", 3.0, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
     chk(rows, n, "+3V3 max (V)", m3.max(), "<=", 3.6, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
@@ -49,7 +55,7 @@ def cold5(rows, n, c, t, d):
     r = rows[-7:]
     m.update(pg=pg, vin_start_ok=r[0]["result"] == "PASS", starts=all(x["result"] == "PASS" for x in r[1:]),
              t_pg_ms=None if not pg else round(first(pgf > 0.5, t) * 1e3, 3), t_3v3_ms=None if up is None else round(up * 1e3, 3),
-             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, battery_min_start=battery_min, p5v_min_end=float(p5[end].min()))
+             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, battery_min_start=battery_min, full_at_end=full_at_end, p5v_min_end=float(p5[end].min()))
     return m
 
 SRC_NAME = {"F25C": "25 C curve", "Fm40C": "-40 C curve", "F125C": "125 C curve", "ASSUMED": "0.8 A x 0.80 (ASSUMED)"}
@@ -113,7 +119,8 @@ def cold_cases(meas):
                          vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
                          battery_terminal_min_V=None if battery is None else f"{battery:.6f}",
                          pg_ms=None if m is None else m["t_pg_ms"],
-                         full_load_ms=None if m is None else m["t_full_ms"]))
+                         full_load_ms=None if m is None else m["t_full_ms"],
+                         full_load_at_end=None if m is None else ("YES" if m["full_at_end"] else "NO")))
     return rows
 
 def running_table(rows):
@@ -335,7 +342,7 @@ def main(group="all"):
         if g == "power":
             pm = res[g]["meas"]
             md += [
-                "Wave-5 P1 start results cover PG, full-load application and rail checks. U10 VIN compliance is reported separately.",
+                "Wave-5 P1 start results cover PG, modeled full load sustained over 20–25 ms and rail checks. U10 VIN compliance is reported separately.",
                 "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
                 "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up. The case table gives the minimum loaded battery-terminal voltage over the same startup window as U10 VIN.",
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
