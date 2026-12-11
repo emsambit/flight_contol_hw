@@ -28,12 +28,27 @@ the `cc1.exe` the driver reports (`911f28c190c9af8c0ead6452050394fb4a60f6c800d8c
 No compiler, another compiler or a failed run makes the check FAIL (exit 1); there is no fallback.
 Hard rule (WP07-VF-12/13): the audited files `betaflight/FC01REVC/config.h`, `rotorflight/FC01REVC/target.h`,
 `rotorflight/FC01REVC/target.c` and `inav/FC01REVC/target.c` must contain **no preprocessor conditional of any kind**
-(`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, also when written with digraphs, splices or comments), so
-the values cannot depend on build flags the check does not model. Use only `#pragma once`, `#define` and `#include`.
+(`#if`, `#ifdef`, `#ifndef`, `#elif`, `#else`, `#endif`, also when written with digraphs, splices or comments). Use only `#pragma once`, `#define` and `#include`.
 The pinned GCC detects conditionals itself (every line prefix of the file is included in one `gcc -M -MG` run; a
 prefix that leaves a conditional open is reported as "unterminated #if"), and the timer tables are read from GCC's
 output (`TIMER_PIN_MAPPING` from `-dM`, `DEF_TIM` rows from `gcc -E -P` of `target.c` with its includes stubbed).
 A required-define header (`config.h`, Rotorflight `target.h`) must also not `#include` anything.
+
+### Changing a pinned file
+
+These rules do not catch every way C source can change a value (local `#include`, nested or pasted macros), so
+`calc_timers.py` first compares the LF-normalised SHA-256 of every audited file with `PINS` in the script: Betaflight
+`config.h`, all files of `rotorflight/FC01REVC/` and `inav/FC01REVC/`, and `check/ref/betaflight-timer_stm32h7xx.c`.
+A changed, missing or additional file in a target folder gives exit 1 ("must be re-audited"). No option or environment
+variable skips this. The pinned content was compared with each firmware's real build flags
+(`records/WP07/w5r7/` of the corrective-action repo). After an intended change (including a regenerated `config.h`):
+
+1. Re-run the real-flag comparison on the new files with `realflags_pp.py` and `realflags_compare.py` from that folder
+   (commands in `COMMANDS.md` there). All six defines and every timer-table row must match. The checker's printed
+   output needs the new pin, so put it in a scratch copy of this folder for this step, not in the repository.
+2. Record the commands, outputs and new SHA-256 values in `records/WP07/`.
+3. Someone other than the editor verifies that record and repeats the comparison.
+4. Only then update `PINS` and `check/timers_check.txt`, in the same commit as the file.
 
 Default heli mapping (Rotorflight, NEXUS-XR style): M1 (J2.5) main ESC; M5/M6/M7 (J11–J13) swash S1–S3 on TIM4 at
 333 Hz; M8 (J14) tail ESC = MOTOR 2 on its own TIM2 with Motorized tail mode by default (servo tail: `resource MOTOR 2 NONE`, `resource SERVO 4 A15`, tail mode Variable); M2–M4 spare. RX: CRSF on UART6 (J7), or the on-board CC2500 (SPI4) in
