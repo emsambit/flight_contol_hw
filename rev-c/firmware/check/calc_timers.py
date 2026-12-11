@@ -40,20 +40,44 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def logical_lines(text):
+    """C translation phases 2-3 as GCC applies them to directives (WP07-VF-08).
+
+    Phase 2: a backslash at the end of a physical line (GCC also accepts trailing blanks after it) splices the
+    next line on. Phase 3: each comment becomes one space; a `//` comment ends at the end of the logical line, so a
+    spliced line comment swallows the next physical line. Yields (first physical line number, logical line).
+    String literals and trigraphs are not modelled (the audited headers have neither in directives).
+    """
+    joined, buffer, start = [], "", None
+    for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
+        start = number if start is None else start
+        spliced = re.match(r"(.*)\\[ \t]*$", line, flags=re.S)
+        if spliced:
+            buffer += spliced[1]
+            continue
+        joined.append((start, buffer + line))
+        buffer, start = "", None
+    if start is not None:
+        joined.append((start, buffer))
+    text = "\n".join(line for _, line in joined)
+    text = re.sub(r"/\*.*?\*/", lambda match: " " + "\n" * match[0].count("\n"), text, flags=re.S)
+    for (number, _), line in zip(joined, text.split("\n")):
+        yield number, line.split("//", 1)[0]
+
+
 def active_define(text, name):
     """Value of the single active (uncommented, unconditional) `#define NAME value` in C text.
 
-    Block and line comments are removed first, so `// #define ...` and `/* #define ... */` do not count
-    (WP07-VF-06). Conditionals are not evaluated; instead the definition must sit outside every
-    #if/#ifdef/#ifndef block (WP07-VF-07), so `#if 0` cannot hide it from the compiler while the audit
-    still sees it. Fails on no or several definitions (at any depth), a definition inside a conditional,
-    any `#undef NAME` (at any depth), unbalanced conditionals, and a definition continued with a backslash.
+    Lines are spliced and comments removed first (logical_lines), so `// #define ...`, `/* #define ... */` and
+    keywords split by backslash-newline are seen as the compiler sees them (WP07-VF-06, WP07-VF-08).
+    Conditionals are not evaluated; instead the definition must sit outside every #if/#ifdef/#ifndef block
+    (WP07-VF-07), so `#if 0` cannot hide it from the compiler while the audit still sees it. Fails on no or
+    several definitions (at any depth), a definition inside a conditional, any `#undef NAME` (at any depth),
+    unbalanced conditionals, and a definition whose value is not a single token.
     """
-    text = re.sub(r"/\*.*?\*/", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
     values = []
     depth = 0
-    for number, line in enumerate(text.splitlines(), 1):
-        line = line.split("//", 1)[0]
+    for number, line in logical_lines(text):
         directive = re.match(r"\s*#\s*(\w+)", line)
         keyword = directive[1] if directive else ""
         if keyword in ("if", "ifdef", "ifndef"):
@@ -65,7 +89,7 @@ def active_define(text, name):
             depth -= 1
         require(not re.match(rf"\s*#\s*undef\s+{name}\b", line), f"{name} is #undef'd (line {number})")
         if re.match(rf"\s*#\s*define\s+{name}\b", line):
-            match = re.match(rf"\s*#\s*define\s+{name}\s+([^\s\\]+)\s*$", line)
+            match = re.match(rf"\s*#\s*define\s+{name}\s+(\S+)\s*$", line)
             require(match is not None, f"line {number}: #define {name} has no single-token value")
             require(depth == 0, f"line {number}: #define {name} is inside a preprocessor conditional")
             values.append(match[1])
@@ -85,7 +109,14 @@ def require_define(text, name, value, message):
 def self_test(upstream):
     """Negative tests for the define checks (WP07-VF-06). Each mutation of the shipped text must fail."""
     good = "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF  // note\n"
-    require_define(good, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", "self-test positive")
+    good_cases = {
+        "plain": good,
+        "spliced value": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_OFF\n",
+        "spliced keyword": "#def\\\nine DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
+        "comment between tokens": "#define /* x */ DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
+    }
+    for case, text in good_cases.items():
+        require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", f"self-test positive '{case}'")
     bad_cases = {
         "line comment": "// #define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n",
         "block comment": "/*\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n*/\n",
@@ -103,7 +134,12 @@ def self_test(upstream):
         "#if 0 with spaces": "  #  if 0\n" + good + "  #  endif\n",
         "unbalanced #if": "#if 0\n" + good,
         "conditional redefinition": good + "#ifdef X\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n#endif\n",
-        "backslash continuation": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_OFF\n",
+        "spliced wrong value": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_AUTO\n",
+        "spliced #if 0 / #endif keywords": "#i\\\nf 0\n" + good + "#end\\\nif\n",
+        "spliced #if 0, blank after backslash": "#if \\ \n 0\n" + good + "#endif\n",
+        "spliced line comment": "// note \\\n" + good,
+        "comment inside keyword": "#de/**/fine DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
+        "dangling splice": "#define DEFAULT_DSHOT_BITBANG \\",
     }
     for case, text in bad_cases.items():
         try:
@@ -117,6 +153,7 @@ def self_test(upstream):
     mutations = {
         "commented out": lambda line: "// " + line,
         "inside #if 0": lambda line: "#if 0\n" + line + "\n#endif",
+        "inside spliced #if 0": lambda line: "#i\\\nf 0\n" + line + "\n#end\\\nif",
     }
     for name in ("DEFAULT_DSHOT_BITBANG", "DEFAULT_DSHOT_BURST"):
         for how, mutate in mutations.items():
@@ -130,9 +167,11 @@ def self_test(upstream):
                 except ValueError:
                     continue
             raise ValueError(f"self-test: config.h with {name} {how} passed")
-    print(f"PASS self-test: {len(bad_cases)} define mutations are rejected (comments, #undef, redefinition, wrong value, "
-          "longer name, absent, #if 0/#ifdef/#ifndef/#else/#elif blocks, unbalanced #if, continuation); shipped config.h "
-          "with either DShot define commented out or inside #if 0 fails (4 cases).")
+    print(f"PASS self-test: {len(good_cases)} accepted forms (plain, spliced value, spliced keyword, comment between "
+          f"tokens); {len(bad_cases)} define mutations rejected (comments, #undef, redefinition, wrong value, longer name, "
+          "absent, #if 0/#ifdef/#ifndef/#else/#elif blocks, unbalanced #if, spliced #if/#endif, spliced comment, "
+          "dangling splice); shipped config.h with either DShot define commented out, inside #if 0 or inside a "
+          f"spliced #if 0 fails ({2 * len(mutations)} cases).")
 
 
 def stream(option):
