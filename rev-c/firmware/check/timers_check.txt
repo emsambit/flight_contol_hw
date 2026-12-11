@@ -3,7 +3,7 @@ Rate groups are the reference installation. M1-M4 share TIM1 intentionally.
 M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.
 TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.
 Required defines: effective values from xPack arm-none-eabi-gcc 10.3.1-2.3 -E -dM (driver SHA-256 c141461948dd5f55..., cc1 911f28c190c9af8c...).
-PASS self-test (GCC path): 6 accepted and 23 rejected define variants as expected; shipped config.h with either DShot define hidden fails (12 cases, incl. VF-07..11 forms).
+PASS self-test (GCC path): 7 accepted and 37 rejected header variants as expected; 26 end-to-end mutations of the shipped Betaflight and Rotorflight files fail (VF-07..13 forms incl. conditionals of any kind, comments, splices, digraphs, timer tables).
 
 Rotorflight
 Port    Pin    Function     AF     Rate group     DMA stream / request
