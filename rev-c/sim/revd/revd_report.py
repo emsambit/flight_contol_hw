@@ -1,7 +1,7 @@
 """Analysis and report for revd_sim.py runs (WP08 wave 4, Claude subagent). SIMULATION ONLY (GOV-008).
 Writes <run root>/RESULTS_revd.md, results_revd.json and per-group CSV files. Criteria are the proposed ones named in
 CR-WP02-03 r2 / CR-WP03-03 r2-r3; a PASS here means "conforms to proposed criterion" until the D-12 limits are final."""
-import os, sys, json, csv, math, hashlib
+import os, sys, json, csv, math
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,16 +18,141 @@ def chk(rows, case, item, val, op, lim, basis):
     rows.append(dict(case=case, item=item, value=None if val is None else round(float(val), 4), op=op, limit=lim,
                      result="INFO" if ok is None else ("PASS" if ok else "FAIL"), basis=basis))
 
+# ------------------------------------------------------------------------------------------------ wave-5 cold starts
+def cold5(rows, n, c, t, d):
+    """Wave-5 cold starts (rs.p1_w5_cases). Run 25 ms; end window = last 5 ms."""
+    vin, p5, m3, ok, pgf = d["vbat_u10"], d["p5v"], d["mcu3v3"], d["xu10.ok"] > 0.5, d["xu10.pgf"]
+    end = t >= 20e-3; ts = first(ok, t)
+    m = dict(started=ts is not None)
+    vmin = battery_min = None
+    if ts is not None:
+        t3 = first((t > ts) & (p5 >= 3.0), t, t[-1])
+        startup = (t >= ts) & (t <= t3)
+        vmin = float(vin[startup].min())
+        # In the cold deck, R101 is the only element between the ideal source and the battery terminal.
+        # Current continuing through L101 is therefore the same branch current.
+        emf = np.interp(t[startup], [0.0, 10e-6, 11e-6], [0.0, 0.0, c["vb"]])
+        battery_min = float((emf - c["rint"] * d["ll101#branch"][startup]).min())
+    pg = bool((pgf > 0.5).any()); up = first(m3 >= 3.0, t)
+    # Loads reach their requested current once the voltage at each load reaches its model clamp.
+    # At 4 V on a port pin, that port's drop through its trace is Iport * Rtrace.
+    full_port_voltage = max(4.0 + current * rs.cu("+5V_PORTS", f"U13.6->{port}.1")
+                            for port, current in rs.PORTS.items())
+    full = (d["p5v_ports"] >= full_port_voltage) & (p5 >= 4.0) & (m3 >= 2.8)
+    if "bt" in d:
+        full &= d["bt"] >= 0.99
+    tfull = first(full, t)
+    full_at_end = bool(full[end].all())
+    chk(rows, n, "U10 VIN min from start until VOUT >= 3.0 V (V)", vmin, ">=", 3.0, f"{S70} VIN for start-up (Vout < 3.0 V) 3.0 V min")
+    chk(rows, n, "U10 PG level 4.8 V reached (1 = yes)", float(pg), ">=", 1, f"{S70} 8.4.4: soft-start limit until PG")
+    chk(rows, n, "full load held at 20–25 ms (1 = yes)", float(full_at_end), ">=", 1,
+        "modeled board and port voltage clamps reached and boot gate at least 99% throughout the window")
+    chk(rows, n, "+5V min 20-25 ms (V)", p5[end].min(), ">=", 4.5, "CR-WP02-03 r2 P1: +5V >= 4.5 V")
+    chk(rows, n, "+3V3 min 20-25 ms (V)", m3[end].min(), ">=", 3.0, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
+    chk(rows, n, "+3V3 max (V)", m3.max(), "<=", 3.6, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
+    chk(rows, n, "+3V3 min after first reaching 3.0 V (V) [NRST high: no supply dip]", m3[t >= up].min() if up is not None else 0.0, ">=", 3.0,
+        "CR-WP02-03 r2 P1 'NRST high after reset release' (derived); 0 = never reached 3.0 V")
+    r = rows[-7:]
+    m.update(pg=pg, vin_start_ok=r[0]["result"] == "PASS", starts=all(x["result"] == "PASS" for x in r[1:]),
+             t_pg_ms=None if not pg else round(first(pgf > 0.5, t) * 1e3, 3), t_3v3_ms=None if up is None else round(up * 1e3, 3),
+             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, battery_min_start=battery_min, full_at_end=full_at_end, p5v_min_end=float(p5[end].min()))
+    return m
+
+SRC_NAME = {"F25C": "25 C curve", "Fm40C": "-40 C curve", "F125C": "125 C curve", "ASSUMED": "0.8 A x 0.80 (ASSUMED)"}
+SETS = {"P1d": "as designed, delay 1 ms", "P1e": "as designed, delay 10 ms", "P1f": "as designed, full load from t = 0 (bounding)",
+        "P1n": "as P1d, 360 mA ports, no U3 soft start (model check)", "P1b": "OPTION B STUDY, not the design, delay 1 ms",
+        "P1g": "OPTION B STUDY, not the design, full load from t = 0"}
+v5 = lambda a: "" if not a else f"{'PASS' if sum(a) == len(a) else 'FAIL' if not sum(a) else 'MIXED'} {sum(a)}/{len(a)}"
+def w5(meas):
+    cs = rs.power_cases(); return [(n.split("_")[0], cs[n], m) for n, m in meas.items() if n.startswith(rs.P1_W5)]
+def vin_shortfall(cases):
+    measured = [m["vin_min_start"] for m in cases if m["vin_min_start"] is not None]
+    return f"{sum(v < 3.0 for v in measured)}/{len(measured)} ({min(measured):.6f} V)" if measured else "UNKNOWN"
+
+def cold_sets(meas):
+    """One row per set and U10 source. start = every P1 check except the VIN one; VIN >= 3.0 V is counted separately."""
+    out = []
+    for g, name in SETS.items():
+        for src in rs.U10_SRC:
+            s = [m for x, c, m in w5(meas) if x == g and c["src"] == src]
+            if s: out.append(dict(set=f"{g}: {name}", u10=SRC_NAME[src], cases=len(s), start=v5([m["starts"] for m in s]),
+                                  vin_below_3V0=vin_shortfall(s)))
+    return out
+def cold_vin(meas):
+    """U10 VIN < 3.0 V before VOUT reaches 3.0 V: cases short / cases run, and worst value, per source condition."""
+    out = []
+    for vb in (3.3, 3.2):
+        for rint in (0.06, 0.10):
+            for load, q1 in rs.P1_CORNERS:
+                for src in rs.U10_SRC:
+                    row = dict(emf=f"{vb} V", rint_mOhm=round(rint * 1e3), q1=q1, full_load=load, u10=SRC_NAME[src])
+                    for g in SETS:
+                        s = [m for x, c, m in w5(meas) if x == g and (c["vb"], c["rint"], c["load"], c["q1"], c["src"]) == (vb, rint, load, q1, src)]
+                        row[g] = "" if not s else vin_shortfall(s)
+                    out.append(row)
+    return out
+def cold_matrix(meas, g):
+    """Start result per condition for one set. Columns: pre-boot ports / board side. Rows: EMF, U10 source, Q1 + load corner; two Rint each."""
+    out = []
+    for vb in (3.3, 3.2):
+        for src in rs.U10_SRC:
+            for load, q1 in rs.P1_CORNERS:
+                s = [(c, m) for x, c, m in w5(meas) if x == g and (c["vb"], c["src"], c["load"], c["q1"]) == (vb, src, load, q1)]
+                if not s: continue
+                row = dict(emf=f"{vb} V", u10=SRC_NAME[src], q1=q1, full_load=load)
+                for c, m in s:
+                    k = "full from t=0" if c["brd"] == "full" else f"{rs.PRE_PORT[c['port']] * 1e3:.0f} mA / {rs.PRE_BOARD[c['brd']] * 100:.0f} %"
+                    row.setdefault(k, []).append(m["starts"])
+                out.append({k: v5(x) if isinstance(x, list) else x for k, x in row.items()})
+    return out
+def cold_cases(meas):
+    """Report every planned cold-start case, including cases without complete output."""
+    rows = []
+    for name, case in rs.power_cases().items():
+        if not name.startswith(rs.P1_W5):
+            continue
+        m = meas.get(name)
+        vin = None if m is None else m["vin_min_start"]
+        vin_result = "UNKNOWN" if vin is None else ("YES" if vin < 3.0 else "NO")
+        battery = None if m is None else m["battery_min_start"]
+        board_amps = rs.LOAD5[case["load"]] - sum(rs.PORTS.values())
+        board_share = rs.PRE_BOARD.get(case["brd"], 1.0)
+        rows.append(dict(case=name, preboot_board_nominal_mA=f"{1000 * board_amps * board_share:.2f}",
+                         preboot_port_request_mA=f"{1000 * rs.PRE_PORT[case['port']]:.0f}",
+                         start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
+                         vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
+                         battery_terminal_min_V=None if battery is None else f"{battery:.6f}",
+                         pg_ms=None if m is None else m["t_pg_ms"],
+                         full_load_ms=None if m is None else m["t_full_ms"],
+                         full_load_at_end=None if m is None else ("YES" if m["full_at_end"] else "NO")))
+    return rows
+
+def running_table(rows):
+    """P2-P5 per condition, flat-eta cases next to the SLVSC58B-curve cases: worst value and PASS/FAIL of each case."""
+    cs = rs.power_cases(); by = {}
+    for r in rows: by.setdefault(r["case"], []).append(r)
+    out = {}
+    for n, rr in by.items():
+        g = n.split("_")[0]
+        if g not in ("P2", "P3", "P4", "P5", "P2c", "P3c", "P4c", "P5c"): continue
+        c = cs[n]; kind = g.rstrip("c"); k = (kind, "ramp" if kind == "P2" else c["vb"], c["rint"], c["load"], c["q1"])
+        x = out.setdefault(k, dict(test=k[0], emf=k[1], rint_mOhm=round(k[2] * 1e3), load=k[3], q1=k[4]))
+        a = x.setdefault("typ curves" if g.endswith("c") else "eta 0.80 flat", [0, 0]); a[0] += all(r["result"] != "FAIL" for r in rr); a[1] += 1
+    return [{k: (f"{'PASS' if v[0] == v[1] else 'FAIL' if not v[0] else 'MIXED'} {v[0]}/{v[1]}" if isinstance(v, list) else v) for k, v in x.items()} for x in out.values()]
+
 # ------------------------------------------------------------------------------------------------ power (CR-WP02-03 r2)
 S70 = "SLVSC58B 7.5"; ENG1 = "ENG-01"; ENG2 = "ENG-02"
 def power(names):
     cases = rs.power_cases(); rows = []; meas = {}
     for n in names:
-        c = cases[n]; k = c["kind"]
+        c = cases[n]; k = c["kind"]; w5 = n.startswith(rs.P1_W5)
         try: t, d = load(n)
         except FileNotFoundError: chk(rows, n, "run", None, "", None, "NO OUTPUT (run failed)"); continue
         vin, p5, m3 = d["vbat_u10"], d["p5v"], d["mcu3v3"]; m = {}
         ib = np.abs(d["ll101#branch"]); pq1 = np.abs(d["q1_d"] - d["vbat"]) * ib
+        if w5:
+            rs5 = cold5(rows, n, c, t, d); meas[n] = rs5
+            continue
         if k == "cold":
             ok = d["xu10.ok"] > 0.5; ts = first(ok, t)
             if ts is None:
@@ -64,6 +189,7 @@ def power(names):
                 il = c.get("ilim_val", rs.U10_ILIM["min"]); pg = d["xu10.pgf"]
                 ilim_eff = 1.0 + (il - 1.0) * pg
                 frac = float(np.mean(iin[ws] >= 0.98 * ilim_eff[ws]))
+                if "tj" in c: frac = float(np.mean(d["xu10.io"][ws] >= 0.98 * d["xu10.imax"][ws]))   # output capability = Fig. 43 curve
                 chk(rows, n, "fraction of 12.1-62 ms with U10 in input current limit", frac, "<=", 0.0, "CR-WP02-03 r2 P4: U10 not in input limit after U13 response")
                 m.update(i_port_short_A=float(np.abs((d["p5v_ports"] - d[c["port"].lower() + "_1"]) / rs.cu("+5V_PORTS", f"U13.6->{c['port']}.1"))[ws].mean()))
             if k == "servo_same": m.update(servo_min_V=float(d["j17_1"][w].min()), note="NOT SUPPORTED installation (CR-WP02-04 r2)")
@@ -211,12 +337,31 @@ def main(group="all"):
             w = csv.DictWriter(f, fieldnames=["case", "item", "value", "op", "limit", "result", "basis"]); w.writeheader(); w.writerows(rows)
     if (OUT / "dccheck.json").exists(): res["dccheck"] = json.load(open(OUT / "dccheck.json"))
     json.dump(res, open(ROOT / "results_revd.json", "w"), indent=1, default=str)
-    md = ["# FC-01 Rev D corrective simulations (WP08 wave 4) - generated by revd_report.py", "",
+    md = ["# FC-01 Rev D corrective simulations (WP08 waves 4 and 5) - generated by revd_report.py", "",
           "**SIMULATION ONLY, NOT PHYSICAL EVIDENCE (GOV-008).** PASS = conforms to the proposed criterion (D-12 limits not final).", ""]
     for g in ("power", "inrush", "heli"):
         if g not in res: continue
         md += [f"## {g}: {res[g]['ran']} of {res[g]['cases']} cases with output", ""]
         md += table(summarize(res[g]["rows"]), ["group", "item", "n", "fail", "worst", "worst_case", "op", "limit", "basis"]) + [""]
+        if g == "power":
+            pm = res[g]["meas"]
+            md += [
+                "Wave-5 P1 start results cover PG, modeled full load sustained over 20–25 ms and rail checks. U10 VIN compliance is reported separately.",
+                "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
+                "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up. The case table gives the minimum loaded battery-terminal voltage over the same startup window as U10 VIN.",
+                "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
+                "The primary 375 mA board-side grid uses the typical full-load level with TYP and MAX Q1. The 105 °C/HOT overload sensitivity uses 657 mA board-side at full load, so its nominal pre-boot currents are higher.",
+                "Port current is the requested load level before the boot transition, subject to the voltage-dependent load model. In option B, the modeled switch isolates the load until U10 reaches PG.",
+                "",
+            ]
+            cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
+            for title, q in [("Wave-5 cold starts by set", cold_sets(pm)), ("Individual wave-5 cold-start cases", cold_cases(pm)), ("U10 VIN below 3.0 V before VOUT reaches 3.0 V: cases short / run (worst V)", cold_vin(pm))] + \
+                            [(f"Start result per condition, {g}: {name}", cold_matrix(pm, g)) for g, name in SETS.items()] + \
+                            [("ENG-01 / ENG-02 running cases per condition (P2-P5)", running_table(res[g]["rows"]))]:
+                if q: md += [f"## {title}", ""] + table(q, cols(q)) + [""]
+    if any(n.startswith(("H0c_", "H1c_", "H2c_")) for n in res.get("heli", {}).get("meas", {})):
+        md += ["Curve-based 2S heli cases use extrapolation beyond the tabulated converter model knots. "
+               "These cases compare modeled behavior and do not establish converter current margin.", ""]
     mp = OUT / "missing_partial.json"
     if mp.exists():
         md += ["## Heli cases that aborted: partial results up to 20 us before the abort (missing_partial.py)", "",
@@ -226,7 +371,7 @@ def main(group="all"):
         md += table(rowsp, ["case", "abort_s", "simulated_to_s", "j17_max_V", "j17_min_after_6ms_V", "first_over_8V4_s", "d6_ipk_A", "eng04"]) + [""]
     if "dccheck" in res:
         md += ["## AO3401A model check (CR-WP02-05)", ""] + table(res["dccheck"], ["model", "vgs", "id", "rds_mohm", "kind", "pF"]) + [""]
-    (ROOT / "RESULTS_revd.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (ROOT / "RESULTS_revd.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")   # LF: same hash as the git blob (WP08-VF-05)
     print(f"report: {ROOT / 'RESULTS_revd.md'}")
 
 if __name__ == "__main__":
