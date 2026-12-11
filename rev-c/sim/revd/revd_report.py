@@ -352,6 +352,7 @@ def main(group="all"):
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
                 "The primary 375 mA board-side grid uses the typical full-load level with TYP and MAX Q1. The 105 °C/HOT overload sensitivity uses 657 mA board-side at full load, so its nominal pre-boot currents are higher.",
                 "Port current is the requested load level before the boot transition, subject to the voltage-dependent load model. In option B, the modeled switch isolates the load until U10 reaches PG.",
+                "Option B also adds an assumed 100 µF of module capacitance and uses the 526 mA maximum U13 limit (468 mA typical in the as-wired cases). Its results combine these settings with PG gating.",
                 "",
             ]
             cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
