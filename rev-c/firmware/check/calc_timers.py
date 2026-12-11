@@ -40,138 +40,151 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def logical_lines(text):
-    """C translation phases 2-3 as GCC applies them to directives (WP07-VF-08).
-
-    Phase 2: a backslash at the end of a physical line (GCC also accepts trailing blanks after it) splices the
-    next line on. Phase 3: each comment becomes one space; a `//` comment ends at the end of the logical line, so a
-    spliced line comment swallows the next physical line. Yields (first physical line number, logical line).
-    String literals and trigraphs are not modelled (the audited headers have neither in directives).
-    """
-    joined, buffer, start = [], "", None
-    for number, line in enumerate(text.replace("\r\n", "\n").split("\n"), 1):
-        start = number if start is None else start
-        spliced = re.match(r"(.*)\\[ \t]*$", line, flags=re.S)
-        if spliced:
-            buffer += spliced[1]
-            continue
-        joined.append((start, buffer + line))
-        buffer, start = "", None
-    if start is not None:
-        joined.append((start, buffer))
-    text = "\n".join(line for _, line in joined)
-    text = re.sub(r"/\*.*?\*/", lambda match: " " + "\n" * match[0].count("\n"), text, flags=re.S)
-    for (number, _), line in zip(joined, text.split("\n")):
-        yield number, line.split("//", 1)[0]
+# ---- Required defines: effective value from the real preprocessor (WP07-VF-07..11, coordinator decision round 5) ----
+# The hand-written directive parser of rounds 2-4 is removed: GCC decides. The pinned compiler is xPack GNU Arm Embedded
+# GCC 10.3.1-2.3 (win32-x64). Its release zip matched the xPack published SHA-256 169744f7...f9c4 (WP07 downloads.log);
+# the two files below are byte-identical to the zip members. Any other compiler, a missing compiler or a failed run
+# makes the audit FAIL; there is no fallback.
+GCC_ENV = "FC01_ARM_GCC"
+GCC_PINNED = {
+    "arm-none-eabi-gcc.exe": "c141461948dd5f551b647e08dd7ed2c9de06920232c83a08c429eda420e57baa",
+    "cc1.exe": "911f28c190c9af8c0ead6452050394fb4a60f6c800d8cac8e0450e76d4cdb0fe",
+}
+GCC_VERSION = "arm-none-eabi-gcc.exe (xPack GNU Arm Embedded GCC x86_64) 10.3.1 20210824 (release)"
+# Variables that could make the driver load another cc1 or extra headers are removed from its environment.
+GCC_ENV_DROP = ("GCC_EXEC_PREFIX", "COMPILER_PATH", "LIBRARY_PATH", "CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH",
+                "OBJC_INCLUDE_PATH", "DEPENDENCIES_OUTPUT", "SUNPRO_DEPENDENCIES", "GCC_COMPARE_DEBUG")
+_GCC = None
 
 
-def active_define(text, name):
-    """Value of the single active (uncommented, unconditional) `#define NAME value` in C text.
-
-    Lines are spliced and comments removed first (logical_lines), so `// #define ...`, `/* #define ... */` and
-    keywords split by backslash-newline are seen as the compiler sees them (WP07-VF-06, WP07-VF-08).
-    Conditionals are not evaluated; instead the definition must sit outside every #if/#ifdef/#ifndef block
-    (WP07-VF-07), so `#if 0` cannot hide it from the compiler while the audit still sees it. Fails on no or
-    several definitions (at any depth), a definition inside a conditional, any `#undef NAME` (at any depth),
-    unbalanced conditionals, and a definition whose value is not a single token.
-    """
-    values = []
-    depth = 0
-    for number, line in logical_lines(text):
-        directive = re.match(r"\s*#\s*(\w+)", line)
-        keyword = directive[1] if directive else ""
-        if keyword in ("if", "ifdef", "ifndef"):
-            depth += 1
-        elif keyword in ("elif", "else"):
-            require(depth > 0, f"line {number}: #{keyword} without #if")
-        elif keyword == "endif":
-            require(depth > 0, f"line {number}: #endif without #if")
-            depth -= 1
-        require(not re.match(rf"\s*#\s*undef\s+{name}\b", line), f"{name} is #undef'd (line {number})")
-        if re.match(rf"\s*#\s*define\s+{name}\b", line):
-            match = re.match(rf"\s*#\s*define\s+{name}\s+(\S+)\s*$", line)
-            require(match is not None, f"line {number}: #define {name} has no single-token value")
-            require(depth == 0, f"line {number}: #define {name} is inside a preprocessor conditional")
-            values.append(match[1])
-    require(depth == 0, f"unbalanced preprocessor conditionals ({depth} open #if)")
-    require(len(values) == 1, f"expected one active #define {name}, found {values or 'none'}")
-    return values[0]
+def sha256_file(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def require_define(text, name, value, message):
-    try:
-        actual = active_define(text, name)
-    except ValueError as error:
-        raise ValueError(f"{message}: {error}") from None
-    require(actual == value, f"{message}: active #define {name} is {actual}")
+def gcc_env():
+    import os
+    return {key: value for key, value in os.environ.items() if key.upper() not in GCC_ENV_DROP}
+
+
+def validate_gcc(path):
+    """Return the validated compiler path or raise ValueError (no fallback)."""
+    import subprocess
+    require(path, f"arm-none-eabi-gcc not given: pass --gcc or set {GCC_ENV} "
+                  "(pinned xPack 10.3.1-2.3, see firmware/README.md)")
+    gcc = Path(path).resolve()
+    require(gcc.is_file(), f"compiler not found: {gcc}")
+    require(sha256_file(gcc) == GCC_PINNED["arm-none-eabi-gcc.exe"],
+            f"compiler SHA-256 {sha256_file(gcc)} is not the pinned xPack 10.3.1-2.3 driver")
+    cc1 = subprocess.run([str(gcc), "-print-prog-name=cc1"], capture_output=True, text=True, env=gcc_env())
+    require(cc1.returncode == 0, f"gcc -print-prog-name=cc1 exit {cc1.returncode}")
+    cc1_path = Path(cc1.stdout.strip()).resolve()
+    require(cc1_path.is_file() and sha256_file(cc1_path) == GCC_PINNED["cc1.exe"],
+            f"cc1 {cc1_path} missing or not the pinned xPack 10.3.1-2.3 cc1")
+    version = subprocess.run([str(gcc), "--version"], capture_output=True, text=True, env=gcc_env())
+    require(version.returncode == 0 and version.stdout.splitlines()[:1] == [GCC_VERSION],
+            f"unexpected gcc --version: {version.stdout.splitlines()[:1]}")
+    return gcc
+
+
+def gcc_macros(path):
+    """Macros in effect after preprocessing `path` alone: name -> replacement text (object-like macros only)."""
+    import subprocess
+    require(_GCC is not None, "compiler not validated")
+    run = subprocess.run([str(_GCC), "-E", "-dM", "-undef", "-nostdinc", "-x", "c", "-std=gnu11", str(path)],
+                         capture_output=True, text=True, env=gcc_env())
+    require(run.returncode == 0, f"gcc -E -dM {Path(path).name} exit {run.returncode}: {run.stderr.strip()[:200]}")
+    macros = {}
+    for line in run.stdout.splitlines():
+        match = re.match(r"#define (\w+)(?: (.*))?$", line)
+        if match:
+            macros[match[1]] = match[2] if match[2] is not None else ""
+    return macros
+
+
+def require_define(macros, name, value, message):
+    require(name in macros, f"{message}: {name} is not defined after preprocessing")
+    require(macros[name] == value, f"{message}: {name} expands to {macros[name]!r}")
 
 
 def self_test(upstream):
-    """Negative tests for the define checks (WP07-VF-06). Each mutation of the shipped text must fail."""
-    good = "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF  // note\n"
-    good_cases = {
-        "plain": good,
-        "spliced value": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_OFF\n",
-        "spliced keyword": "#def\\\nine DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
-        "comment between tokens": "#define /* x */ DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
-    }
-    for case, text in good_cases.items():
-        require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", f"self-test positive '{case}'")
-    bad_cases = {
-        "line comment": "// #define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n",
-        "block comment": "/*\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_OFF\n*/\n",
-        "inline block comment": "/* #define DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF */\n",
-        "wrong value": "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_AUTO\n",
-        "longer name": "#define DEFAULT_DSHOT_BITBANG_X  DSHOT_BITBANG_OFF\n",
-        "undef": good + "#undef DEFAULT_DSHOT_BITBANG\n",
-        "redefined": good + "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n",
-        "absent": "\n",
-        "#if 0": "#if 0\n" + good + "#endif\n",
-        "#ifdef": "#ifdef USE_DSHOT\n" + good + "#endif\n",
-        "#ifndef": "#ifndef DEFAULT_DSHOT_BITBANG\n" + good + "#endif\n",
-        "#else branch": "#if 1\n#else\n" + good + "#endif\n",
-        "#elif branch": "#if 0\n#elif 1\n" + good + "#endif\n",
-        "#if 0 with spaces": "  #  if 0\n" + good + "  #  endif\n",
-        "unbalanced #if": "#if 0\n" + good,
-        "conditional redefinition": good + "#ifdef X\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n#endif\n",
-        "spliced wrong value": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_AUTO\n",
-        "spliced #if 0 / #endif keywords": "#i\\\nf 0\n" + good + "#end\\\nif\n",
-        "spliced #if 0, blank after backslash": "#if \\ \n 0\n" + good + "#endif\n",
-        "spliced line comment": "// note \\\n" + good,
-        "comment inside keyword": "#de/**/fine DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF\n",
-        "dangling splice": "#define DEFAULT_DSHOT_BITBANG \\",
-    }
-    for case, text in bad_cases.items():
-        try:
-            require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF", case)
-        except ValueError:
-            continue
-        raise ValueError(f"self-test: define check accepted the '{case}' case")
-    # End to end: the shipped Betaflight config with either DShot define commented out must fail.
+    """All verifier variants (WP07-VF-06..11) and earlier cases through the GCC path. Each must give the stated verdict."""
     import tempfile
-    shipped = (REV_C / "firmware/betaflight/FC01REVC/config.h").read_text(encoding="utf-8-sig")
+    name, value = "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF"
+    good = f"#define {name}  {value}  // note\n"
+    cases = {  # case -> (text, accepted?)
+        "plain": (good, True),
+        "spliced value": (f"#define {name} \\\n  {value}\n", True),
+        "spliced keyword": (f"#def\\\nine {name} {value}\n", True),
+        "comment between tokens": (f"#define /* x */ {name} {value}\n", True),
+        "#ifndef guard (defined)": (f"#ifndef {name}\n" + good + "#endif\n", True),
+        "#elif 1 branch (defined)": ("#if 0\n#elif 1\n" + good + "#endif\n", True),
+        "line comment": (f"// #define {name}  {value}\n", False),
+        "block comment": (f"/*\n#define {name}  {value}\n*/\n", False),
+        "inline block comment": (f"/* #define {name} {value} */\n", False),
+        "wrong value": (f"#define {name}  DSHOT_BITBANG_AUTO\n", False),
+        "longer name": (f"#define {name}_X  {value}\n", False),
+        "undef": (good + f"#undef {name}\n", False),
+        "redefined": (good + f"#define {name}  DSHOT_BITBANG_ON\n", False),
+        "absent": ("\n", False),
+        "#if 0": ("#if 0\n" + good + "#endif\n", False),
+        "#ifdef undefined": ("#ifdef USE_DSHOT\n" + good + "#endif\n", False),
+        "#else branch": ("#if 1\n#else\n" + good + "#endif\n", False),
+        "#  if 0 with spaces": ("  #  if 0\n" + good + "  #  endif\n", False),
+        "unbalanced #if (gcc error)": ("#if 0\n" + good, False),
+        "spliced wrong value": (f"#define {name} \\\n  DSHOT_BITBANG_AUTO\n", False),
+        "spliced #if 0/#endif (VF-08)": ("#i\\\nf 0\n" + good + "#end\\\nif\n", False),
+        "spliced #if 0, blank after backslash": ("#if \\ \n 0\n" + good + "#endif\n", False),
+        "spliced line comment": ("// note \\\n" + good, False),
+        "comment inside keyword (gcc error)": (f"#de/**/fine {name} {value}\n", False),
+        "VF-09 // /* around spliced #if 0": ("// /*\n#i\\\nf 0\n// */\n" + good + "// /*\n#end\\\nif\n// */\n", False),
+        "VF-09 // /* around #if 0": ("// /*\n#if 0\n// */\n" + good + "// /*\n#endif\n// */\n", False),
+        "VF-09 multiline comment after #": ("# /* text\n*/ if 0\n" + good + "# /* text\n*/ endif\n", False),
+        "VF-10 digraph %:if 0": ("%:if 0\n" + good + "%:endif\n", False),
+        "VF-11 final backslash, no newline": (f"#define {name} {value}\\", False),
+    }
+    with tempfile.TemporaryDirectory() as folder:
+        for index, (case, (text, accepted)) in enumerate(cases.items()):
+            path = Path(folder) / f"case{index}.h"
+            path.write_bytes(text.encode())
+            try:
+                require_define(gcc_macros(path), name, value, case)
+                verdict = True
+            except ValueError:
+                verdict = False
+            require(verdict == accepted, f"self-test: '{case}' was {'accepted' if verdict else 'rejected'}")
+    # End to end: the shipped Betaflight config.h with each DShot define hidden must fail the full Betaflight audit.
+    shipped = (REV_C / "firmware/betaflight/FC01REVC/config.h").read_bytes().decode("utf-8-sig").replace("\r\n", "\n")
     mutations = {
         "commented out": lambda line: "// " + line,
         "inside #if 0": lambda line: "#if 0\n" + line + "\n#endif",
         "inside spliced #if 0": lambda line: "#i\\\nf 0\n" + line + "\n#end\\\nif",
+        "VF-09 comment-wrapped spliced #if 0": lambda line: "// /*\n#i\\\nf 0\n// */\n" + line + "\n// /*\n#end\\\nif\n// */",
+        "VF-10 digraph #if 0": lambda line: "%:if 0\n" + line + "\n%:endif",
     }
-    for name in ("DEFAULT_DSHOT_BITBANG", "DEFAULT_DSHOT_BURST"):
+    runs = 0
+    for define in ("DEFAULT_DSHOT_BITBANG", "DEFAULT_DSHOT_BURST"):
         for how, mutate in mutations.items():
-            mutated, count = re.subn(rf"(?m)^[ \t]*#define[ \t]+{name}\b.*$", lambda m: mutate(m[0]), shipped)
-            require(count == 1, f"self-test: shipped config.h has {count} lines defining {name}")
-            with tempfile.TemporaryDirectory() as folder:
-                path = Path(folder) / "config.h"
-                path.write_text(mutated, encoding="utf-8")
-                try:
-                    betaflight(path, upstream)
-                except ValueError:
-                    continue
-            raise ValueError(f"self-test: config.h with {name} {how} passed")
-    print(f"PASS self-test: {len(good_cases)} accepted forms (plain, spliced value, spliced keyword, comment between "
-          f"tokens); {len(bad_cases)} define mutations rejected (comments, #undef, redefinition, wrong value, longer name, "
-          "absent, #if 0/#ifdef/#ifndef/#else/#elif blocks, unbalanced #if, spliced #if/#endif, spliced comment, "
-          "dangling splice); shipped config.h with either DShot define commented out, inside #if 0 or inside a "
-          f"spliced #if 0 fails ({2 * len(mutations)} cases).")
+            mutated, count = re.subn(rf"(?m)^[ \t]*#define[ \t]+{define}\b.*$", lambda m: mutate(m[0]), shipped)
+            require(count == 1, f"self-test: shipped config.h has {count} lines defining {define}")
+            variants = {how: mutated}
+            if how == "commented out":  # VF-11: definition moved to the end, final backslash, no newline
+                stripped = re.sub(rf"(?m)^[ \t]*#define[ \t]+{define}\b.*\n", "", shipped).rstrip("\n")
+                value = "DSHOT_BITBANG_OFF" if define.endswith("BITBANG") else "DSHOT_DMAR_OFF"
+                variants["VF-11 final backslash"] = stripped + f"\n#define {define} {value}\\"
+            for label, text in variants.items():
+                with tempfile.TemporaryDirectory() as folder:
+                    path = Path(folder) / "config.h"
+                    path.write_bytes(text.encode())
+                    try:
+                        betaflight(path, upstream, quiet=True)
+                    except ValueError:
+                        runs += 1
+                        continue
+                raise ValueError(f"self-test: config.h with {define} {label} passed")
+    accepted = sum(1 for _, ok in cases.values() if ok)
+    print(f"PASS self-test (GCC path): {accepted} accepted and {len(cases) - accepted} rejected define variants as "
+          f"expected; shipped config.h with either DShot define hidden fails ({runs} cases, incl. VF-07..11 forms).")
 
 
 def stream(option):
@@ -222,8 +235,9 @@ def c_target(name):
     banks = {}
     adc_stream = "DMA2 S0"
     if name == "Rotorflight":
-        header = (path.parent / "target.h").read_text(encoding="utf-8-sig")
-        adc_stream = stream(int(active_define(header, "ADC1_DMA_OPT")))
+        header = gcc_macros(path.parent / "target.h")  # effective values from the pinned GCC
+        require("ADC1_DMA_OPT" in header, "Rotorflight ADC1_DMA_OPT not defined after preprocessing")
+        adc_stream = stream(int(header["ADC1_DMA_OPT"]))
         require_define(header, "ENABLE_DSHOT_DMAR", "DSHOT_DMAR_OFF", "Rotorflight burst setting changed")
         require_define(header, "DSHOT_BITBANG_DEFAULT", "DSHOT_BITBANG_OFF", "Rotorflight bitbang setting changed")
     for index, match in enumerate(matches):
@@ -319,7 +333,7 @@ def ardupilot(generated):
     return banks, bidir
 
 
-def betaflight(config, upstream):
+def betaflight(config, upstream, quiet=False):
     definitions = defaultdict(list)
     for match in C_TIMER.finditer(upstream.read_text()):
         tim, ch, pin, *_ = match.groups()
@@ -341,16 +355,20 @@ def betaflight(config, upstream):
         rows[port] = (pin, function, dma)
         banks[port] = (function.split("_")[0], int(option))
     require(set(rows) == set(PORTS[:-1]), "Betaflight output is missing")
-    adc_stream = stream(int(active_define(text, "ADC1_DMA_OPT")))
+    macros = gcc_macros(config)  # effective values from the pinned GCC (WP07-VF-07..11)
+    require("ADC1_DMA_OPT" in macros, "Betaflight ADC1_DMA_OPT not defined after preprocessing")
+    adc_stream = stream(int(macros["ADC1_DMA_OPT"]))
     unique_streams(streams + [(adc_stream, "ADC1")])
     # Betaflight 024f8e13: pg/motor.c:35-36 defaults DEFAULT_DSHOT_BITBANG to AUTO, and drivers/motor.c:395-402
     # selects bitbang DShot on non-F4 under AUTO (USE_DSHOT_BITBANG from target/common_pre.h:57). Bitbang DMA
     # is not audited here, so the shipped config must select timer DShot and burst off.
-    # Active (uncommented) defines only (WP07-VF-06); negative cases in self_test().
-    require_define(text, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF",
+    # Values as GCC sees them after preprocessing config.h; negative cases in self_test().
+    require_define(macros, "DEFAULT_DSHOT_BITBANG", "DSHOT_BITBANG_OFF",
                    "Betaflight config must set DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF (audited timer DShot path)")
-    require_define(text, "DEFAULT_DSHOT_BURST", "DSHOT_DMAR_OFF",
+    require_define(macros, "DEFAULT_DSHOT_BURST", "DSHOT_DMAR_OFF",
                    "Betaflight config must set DEFAULT_DSHOT_BURST DSHOT_DMAR_OFF")
+    if quiet:
+        return banks
     show_table("Betaflight (read-only comparison)", rows)
     print("PASS for timer-channel DMA in config.h. config.h selects timer DShot (DEFAULT_DSHOT_BITBANG OFF) and")
     print("burst off, so the Y verdicts cover this channel-DMA path. Bitbang DShot (dshot_bitbang = ON/AUTO) is not checked.")
@@ -461,12 +479,18 @@ def main():
     parser.add_argument("--betaflight-timers", type=Path, default=ROOT / "check/ref/betaflight-timer_stm32h7xx.c")
     parser.add_argument("--betaflight", type=Path,
                         default=REV_C / "firmware/betaflight/FC01REVC/config.h")
+    parser.add_argument("--gcc", help=f"pinned arm-none-eabi-gcc.exe (xPack 10.3.1-2.3); default: ${GCC_ENV}")
     args = parser.parse_args()
     print("AF: ST DS12110 Rev 11 Table 10. DMAMUX1: ST RM0433 Rev 9 Table 124.")
     print("Rate groups are the reference installation. M1-M4 share TIM1 intentionally.")
     print("M5-M7 share TIM4 at 333 Hz. M8 has an independent tail timebase on TIM2.")
     print("TIM3 (beeper) and TIM5 (RPM, when enabled) are independent of the motor timers.")
     try:
+        import os
+        global _GCC
+        _GCC = validate_gcc(args.gcc or os.environ.get(GCC_ENV))
+        print("Required defines: effective values from xPack arm-none-eabi-gcc 10.3.1-2.3 -E -dM "
+              f"(driver SHA-256 {GCC_PINNED['arm-none-eabi-gcc.exe'][:16]}..., cc1 {GCC_PINNED['cc1.exe'][:16]}...).")
         self_test(args.betaflight_timers)
         boards = {"Rotorflight": (c_target("Rotorflight"), set())}
         boards["ArduPilot"] = ardupilot(args.ap_hwdef)
