@@ -16,6 +16,17 @@ a tagged disposition. `python check/calc_timers.py` lists every output's timer, 
 clash, and recomputes the FIX-029 output/protocol matrix. Run `calc_timers.py` without `-I`: it imports `calc_pins.py`
 from its own folder. Outputs: `check/pins_check.txt`, `check/timers_check.txt`.
 
+`calc_timers.py` needs the pinned **xPack GNU Arm Embedded GCC 10.3.1-2.3** (win32-x64; release zip SHA-256
+`169744f784fb04ae10c60bc6a2cd69cff93cff0bf5657e9333776036f347f9c4`, the xPack published value): pass
+`--gcc <path>\bin\arm-none-eabi-gcc.exe` or set `FC01_ARM_GCC`. It takes the effective value of the six required
+defines (Betaflight `DEFAULT_DSHOT_BITBANG`, `DEFAULT_DSHOT_BURST`, `ADC1_DMA_OPT` in `config.h`; Rotorflight
+`DSHOT_BITBANG_DEFAULT`, `ENABLE_DSHOT_DMAR`, `ADC1_DMA_OPT` in `target.h`) from `arm-none-eabi-gcc -E -dM -undef
+-nostdinc -x c -std=gnu11 <header>`, so comments, conditionals, line splicing and digraphs count exactly as the compiler
+sees them. Before use it checks the driver SHA-256 `c141461948dd5f551b647e08dd7ed2c9de06920232c83a08c429eda420e57baa`,
+the `cc1.exe` the driver reports (`911f28c190c9af8c0ead6452050394fb4a60f6c800d8cac8e0450e76d4cdb0fe`) and the
+`--version` line, and drops `GCC_EXEC_PREFIX`/`COMPILER_PATH`/include-path variables from the compiler's environment.
+No compiler, another compiler or a failed run makes the check FAIL (exit 1); there is no fallback.
+
 Default heli mapping (Rotorflight, NEXUS-XR style): M1 (J2.5) main ESC; M5/M6/M7 (J11–J13) swash S1–S3 on TIM4 at
 333 Hz; M8 (J14) tail ESC = MOTOR 2 on its own TIM2 with Motorized tail mode by default (servo tail: `resource MOTOR 2 NONE`, `resource SERVO 4 A15`, tail mode Variable); M2–M4 spare. RX: CRSF on UART6 (J7), or the on-board CC2500 (SPI4) in
 Rotorflight/Betaflight. ESC telemetry: UART7 RX (J2.4). Governor RPM: PA1 / TIM5_CH2 (J18), Rotorflight FREQ 1.
