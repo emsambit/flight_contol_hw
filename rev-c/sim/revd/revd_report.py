@@ -18,16 +18,100 @@ def chk(rows, case, item, val, op, lim, basis):
     rows.append(dict(case=case, item=item, value=None if val is None else round(float(val), 4), op=op, limit=lim,
                      result="INFO" if ok is None else ("PASS" if ok else "FAIL"), basis=basis))
 
+# ------------------------------------------------------------------------------------------------ wave-5 cold starts
+def cold5(rows, n, c, t, d):
+    """Wave-5 cold starts (rs.p1_w5_cases). Run 25 ms; end window = last 5 ms."""
+    vin, p5, m3, ok, pgf = d["vbat_u10"], d["p5v"], d["mcu3v3"], d["xu10.ok"] > 0.5, d["xu10.pgf"]
+    end = t >= 20e-3; ts = first(ok, t)
+    m = dict(started=ts is not None)
+    vmin = None
+    if ts is not None:
+        t3 = first((t > ts) & (p5 >= 3.0), t, t[-1]); vmin = float(vin[(t >= ts) & (t <= t3)].min())
+    pg = bool((pgf > 0.5).any()); up = first(m3 >= 3.0, t)
+    tfull = first(d["bt"] >= 0.99, t) if "bt" in d else 0.0
+    chk(rows, n, "U10 VIN min from start until VOUT >= 3.0 V (V)", vmin, ">=", 3.0, f"{S70} VIN for start-up (Vout < 3.0 V) 3.0 V min")
+    chk(rows, n, "U10 PG level 4.8 V reached (1 = yes)", float(pg), ">=", 1, f"{S70} 8.4.4: soft-start limit until PG")
+    chk(rows, n, "full load applied (1 = yes)", float(tfull is not None), ">=", 1, "the boot timer ran out, so the full load was really tested")
+    chk(rows, n, "+5V min 20-25 ms (V)", p5[end].min(), ">=", 4.5, "CR-WP02-03 r2 P1: +5V >= 4.5 V")
+    chk(rows, n, "+3V3 min 20-25 ms (V)", m3[end].min(), ">=", 3.0, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
+    chk(rows, n, "+3V3 max (V)", m3.max(), "<=", 3.6, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
+    chk(rows, n, "+3V3 min after first reaching 3.0 V (V) [NRST high: no supply dip]", m3[t >= up].min() if up is not None else 0.0, ">=", 3.0,
+        "CR-WP02-03 r2 P1 'NRST high after reset release' (derived); 0 = never reached 3.0 V")
+    r = rows[-7:]
+    m.update(pg=pg, vin_start_ok=r[0]["result"] == "PASS", starts=all(x["result"] == "PASS" for x in r[1:]),
+             t_pg_ms=None if not pg else round(first(pgf > 0.5, t) * 1e3, 3), t_3v3_ms=None if up is None else round(up * 1e3, 3),
+             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, p5v_min_end=float(p5[end].min()))
+    return m
+
+SRC_NAME = {"F25C": "25 C curve", "Fm40C": "-40 C curve", "F125C": "125 C curve", "ASSUMED": "0.8 A x 0.80 (ASSUMED)"}
+SETS = {"P1d": "as designed, delay 1 ms", "P1e": "as designed, delay 10 ms", "P1f": "as designed, full load from t = 0 (bounding)",
+        "P1n": "as P1d, 360 mA ports, no U3 soft start (model check)", "P1b": "OPTION B STUDY, not the design, delay 1 ms",
+        "P1g": "OPTION B STUDY, not the design, full load from t = 0"}
+v5 = lambda a: "" if not a else f"{'PASS' if sum(a) == len(a) else 'FAIL' if not sum(a) else 'MIXED'} {sum(a)}/{len(a)}"
+def w5(meas):
+    cs = rs.power_cases(); return [(n.split("_")[0], cs[n], m) for n, m in meas.items() if n.startswith(rs.P1_W5)]
+def cold_sets(meas):
+    """One row per set and U10 source. start = every P1 check except the VIN one; VIN >= 3.0 V is counted separately."""
+    out = []
+    for g, name in SETS.items():
+        for src in rs.U10_SRC:
+            s = [m for x, c, m in w5(meas) if x == g and c["src"] == src]
+            if s: out.append(dict(set=f"{g}: {name}", u10=SRC_NAME[src], cases=len(s), start=v5([m["starts"] for m in s]),
+                                  vin_below_3V0=f"{sum(not m['vin_start_ok'] for m in s)}/{len(s)}", worst_vin_V=min(m["vin_min_start"] for m in s)))
+    return out
+def cold_vin(meas):
+    """U10 VIN < 3.0 V before VOUT reaches 3.0 V: cases short / cases run, and worst value, per source condition."""
+    out = []
+    for vb in (3.3, 3.2):
+        for rint in (0.06, 0.10):
+            for load, q1 in rs.P1_CORNERS:
+                for src in rs.U10_SRC:
+                    row = dict(emf=f"{vb} V", rint_mOhm=round(rint * 1e3), q1=q1, full_load=load, u10=SRC_NAME[src])
+                    for g in SETS:
+                        s = [m for x, c, m in w5(meas) if x == g and (c["vb"], c["rint"], c["load"], c["q1"], c["src"]) == (vb, rint, load, q1, src)]
+                        row[g] = "" if not s else f"{sum(not m['vin_start_ok'] for m in s)}/{len(s)} ({min(m['vin_min_start'] for m in s):.3f})"
+                    out.append(row)
+    return out
+def cold_matrix(meas, g):
+    """Start result per condition for one set. Columns: pre-boot ports / board side. Rows: EMF, U10 source, Q1 + load corner; two Rint each."""
+    out = []
+    for vb in (3.3, 3.2):
+        for src in rs.U10_SRC:
+            for load, q1 in rs.P1_CORNERS:
+                s = [(c, m) for x, c, m in w5(meas) if x == g and (c["vb"], c["src"], c["load"], c["q1"]) == (vb, src, load, q1)]
+                if not s: continue
+                row = dict(emf=f"{vb} V", u10=SRC_NAME[src], q1=q1, full_load=load)
+                for c, m in s:
+                    k = "full from t=0" if c["brd"] == "full" else f"{rs.PRE_PORT[c['port']] * 1e3:.0f} mA / {rs.PRE_BOARD[c['brd']] * 100:.0f} %"
+                    row.setdefault(k, []).append(m["starts"])
+                out.append({k: v5(x) if isinstance(x, list) else x for k, x in row.items()})
+    return out
+def running_table(rows):
+    """P2-P5 per condition, flat-eta cases next to the SLVSC58B-curve cases: worst value and PASS/FAIL of each case."""
+    cs = rs.power_cases(); by = {}
+    for r in rows: by.setdefault(r["case"], []).append(r)
+    out = {}
+    for n, rr in by.items():
+        g = n.split("_")[0]
+        if g not in ("P2", "P3", "P4", "P5", "P2c", "P3c", "P4c", "P5c"): continue
+        c = cs[n]; kind = g.rstrip("c"); k = (kind, "ramp" if kind == "P2" else c["vb"], c["rint"], c["load"], c["q1"])
+        x = out.setdefault(k, dict(test=k[0], emf=k[1], rint_mOhm=round(k[2] * 1e3), load=k[3], q1=k[4]))
+        a = x.setdefault("typ curves" if g.endswith("c") else "eta 0.80 flat", [0, 0]); a[0] += all(r["result"] != "FAIL" for r in rr); a[1] += 1
+    return [{k: (f"{'PASS' if v[0] == v[1] else 'FAIL' if not v[0] else 'MIXED'} {v[0]}/{v[1]}" if isinstance(v, list) else v) for k, v in x.items()} for x in out.values()]
+
 # ------------------------------------------------------------------------------------------------ power (CR-WP02-03 r2)
 S70 = "SLVSC58B 7.5"; ENG1 = "ENG-01"; ENG2 = "ENG-02"
 def power(names):
     cases = rs.power_cases(); rows = []; meas = {}
     for n in names:
-        c = cases[n]; k = c["kind"]
+        c = cases[n]; k = c["kind"]; w5 = n.startswith(rs.P1_W5)
         try: t, d = load(n)
         except FileNotFoundError: chk(rows, n, "run", None, "", None, "NO OUTPUT (run failed)"); continue
         vin, p5, m3 = d["vbat_u10"], d["p5v"], d["mcu3v3"]; m = {}
         ib = np.abs(d["ll101#branch"]); pq1 = np.abs(d["q1_d"] - d["vbat"]) * ib
+        if w5:
+            rs5 = cold5(rows, n, c, t, d); meas[n] = rs5
+            continue
         if k == "cold":
             ok = d["xu10.ok"] > 0.5; ts = first(ok, t)
             if ts is None:
@@ -64,6 +148,7 @@ def power(names):
                 il = c.get("ilim_val", rs.U10_ILIM["min"]); pg = d["xu10.pgf"]
                 ilim_eff = 1.0 + (il - 1.0) * pg
                 frac = float(np.mean(iin[ws] >= 0.98 * ilim_eff[ws]))
+                if "tj" in c: frac = float(np.mean(d["xu10.io"][ws] >= 0.98 * d["xu10.imax"][ws]))   # output capability = Fig. 43 curve
                 chk(rows, n, "fraction of 12.1-62 ms with U10 in input current limit", frac, "<=", 0.0, "CR-WP02-03 r2 P4: U10 not in input limit after U13 response")
                 m.update(i_port_short_A=float(np.abs((d["p5v_ports"] - d[c["port"].lower() + "_1"]) / rs.cu("+5V_PORTS", f"U13.6->{c['port']}.1"))[ws].mean()))
             if k == "servo_same": m.update(servo_min_V=float(d["j17_1"][w].min()), note="NOT SUPPORTED installation (CR-WP02-04 r2)")
@@ -211,12 +296,18 @@ def main(group="all"):
             w = csv.DictWriter(f, fieldnames=["case", "item", "value", "op", "limit", "result", "basis"]); w.writeheader(); w.writerows(rows)
     if (OUT / "dccheck.json").exists(): res["dccheck"] = json.load(open(OUT / "dccheck.json"))
     json.dump(res, open(ROOT / "results_revd.json", "w"), indent=1, default=str)
-    md = ["# FC-01 Rev D corrective simulations (WP08 wave 4) - generated by revd_report.py", "",
+    md = ["# FC-01 Rev D corrective simulations (WP08 waves 4 and 5) - generated by revd_report.py", "",
           "**SIMULATION ONLY, NOT PHYSICAL EVIDENCE (GOV-008).** PASS = conforms to the proposed criterion (D-12 limits not final).", ""]
     for g in ("power", "inrush", "heli"):
         if g not in res: continue
         md += [f"## {g}: {res[g]['ran']} of {res[g]['cases']} cases with output", ""]
         md += table(summarize(res[g]["rows"]), ["group", "item", "n", "fail", "worst", "worst_case", "op", "limit", "basis"]) + [""]
+        if g == "power":
+            pm = res[g]["meas"]; cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
+            for title, q in [("Wave-5 cold starts by set", cold_sets(pm)), ("U10 VIN below 3.0 V before VOUT reaches 3.0 V: cases short / run (worst V)", cold_vin(pm))] + \
+                            [(f"Start result per condition, {g}: {name}", cold_matrix(pm, g)) for g, name in SETS.items()] + \
+                            [("ENG-01 / ENG-02 running cases per condition (P2-P5)", running_table(res[g]["rows"]))]:
+                if q: md += [f"## {title}", ""] + table(q, cols(q)) + [""]
     mp = OUT / "missing_partial.json"
     if mp.exists():
         md += ["## Heli cases that aborted: partial results up to 20 us before the abort (missing_partial.py)", "",
@@ -226,7 +317,7 @@ def main(group="all"):
         md += table(rowsp, ["case", "abort_s", "simulated_to_s", "j17_max_V", "j17_min_after_6ms_V", "first_over_8V4_s", "d6_ipk_A", "eng04"]) + [""]
     if "dccheck" in res:
         md += ["## AO3401A model check (CR-WP02-05)", ""] + table(res["dccheck"], ["model", "vgs", "id", "rds_mohm", "kind", "pF"]) + [""]
-    (ROOT / "RESULTS_revd.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (ROOT / "RESULTS_revd.md").write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")   # LF: same hash as the git blob (WP08-VF-05)
     print(f"report: {ROOT / 'RESULTS_revd.md'}")
 
 if __name__ == "__main__":

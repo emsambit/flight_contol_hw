@@ -22,7 +22,8 @@
 *             reaches the PG rising threshold (96 %, [S70] 7.5); then IIN,max ilim (3.05 / 3.6 / 4.15 A [S70] 7.5,
 *             specified at VIN 5 V, VOUT 6.5 V: ASSUMED to hold at low VIN).
 *  output capability: IOUT <= eta * IIN,lim * VIN / VOUT (average current limit on the input side).
-*  eta: flat (ASSUMED 0.80, WP02 FIX-003 analysis; the [S70] Fig. 38-40 curves could not be read in this environment).
+*  eta: flat, ASSUMED. The default 0.80 (WP02 FIX-003 analysis) is below the typical curve of [S70] Fig. 39 at these loads, so
+*             it is the conservative corner. TPS630701_FIG below uses the figure values.
 *  PI regulation and modulator lag as in TPS63061_AVG (fc01c_power.lib), ASSUMED.
 * Pins: VIN EN VOUT GND ; extra node-free outputs: none
 .subckt TPS630701_AVG VIN EN VOUT GND
@@ -50,6 +51,47 @@ B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/({eta}*max(V(VIN,GND),0.5)) + 6
 R_leak VOUT GND 1.5Meg
 .ends TPS630701_AVG
 
+* TPS630701_FIG: same start / run latch, PG latch, PI regulation and lag as TPS630701_AVG, but with the maker's typical curves
+* instead of the flat eta, iss and ilim. Graph readings (vector data of SLVSC58B page 28, accuracy about +-0.01):
+*   efficiency      Fig. 39 "PWM", VOUT 5 V, 25 C, VIN 3 / 4.2 / 5 / 7 / 9 V. Fig. 39 applies, not Fig. 38 (PFM): U10 PS/SYNC is
+*                   tied to GND on this board, which is forced PWM ([S70] 8.4.5). Linear interpolation in VIN.
+*   until PG        Fig. 42 "Typical Start-up Current": output current capability at VOUT 5 V, resistive load, by TJ. Applied as
+*                   constant output power 5 V x I42(VIN) while VOUT is lower (= constant input current limit).
+*   after PG        Fig. 43 "Maximum Load Current vs Input Voltage" (PG high), by TJ, as output power 5 V x I43(VIN).
+*   tj: 0 / 1 / 2 / 3 = -40 / 25 / 85 / 125 C curve of Figs. 42 and 43.
+* ASSUMED: below VIN 3 V the 3 V efficiency curve holds (optimistic); Fig. 42 below 3.03 V and Fig. 43 below 2.05 V are
+* extrapolated linearly; the 25 C efficiency holds at every TJ and at VOUT < 5 V. All curves are TYPICAL: part spread UNKNOWN.
+.subckt TPS630701_FIG VIN EN VOUT GND
++ params: tj=1 uvlo_f=1.85 vstart=3.0 vref=5.0 kp=10 fz=5k
+.param ki={kp*6.2832*fz}
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_f}+({vstart}-{uvlo_f})*(1-V(uvf))))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_ok ok GND V = V(uvf)*0.5*(1+tanh((V(EN,GND)-0.8)/0.02))
+B_pgs pgr GND V = V(ok)>0.5 ? max(V(pgf), 0.5*(1+tanh((V(VOUT,GND)-0.96*{vref})/0.01))) : 0
+R_pgf pgr pgf 1k
+C_pgf pgf GND 1n
+B_vs vs GND V = max(V(VIN,GND),0)
+B_e0 e0 GND V = pwl(V(io), 0.01,0.524, 0.02,0.687, 0.05,0.841, 0.1,0.904, 0.2,0.93, 0.3,0.929, 0.4,0.924, 0.5,0.916, 0.6,0.904, 0.7,0.891, 0.8,0.878, 1,0.846, 1.2,0.804, 1.5,0.711, 1.9,0.656)
+B_e1 e1 GND V = pwl(V(io), 0.01,0.559, 0.02,0.716, 0.05,0.861, 0.1,0.92, 0.2,0.95, 0.3,0.954, 0.4,0.954, 0.5,0.952, 0.6,0.949, 0.7,0.945, 0.8,0.94, 1,0.93, 1.2,0.916, 1.5,0.896, 1.9,0.864)
+B_e2 e2 GND V = pwl(V(io), 0.01,0.515, 0.02,0.68, 0.05,0.84, 0.1,0.908, 0.2,0.948, 0.3,0.956, 0.4,0.959, 0.5,0.958, 0.6,0.956, 0.7,0.954, 0.8,0.951, 1,0.943, 1.2,0.932, 1.5,0.917, 1.9,0.896)
+B_e3 e3 GND V = pwl(V(io), 0.01,0.32, 0.02,0.487, 0.05,0.704, 0.1,0.825, 0.2,0.901, 0.3,0.928, 0.4,0.941, 0.5,0.948, 0.6,0.952, 0.7,0.953, 0.8,0.955, 1,0.953, 1.2,0.949, 1.5,0.941, 1.9,0.929)
+B_e4 e4 GND V = pwl(V(io), 0.01,0.243, 0.02,0.392, 0.05,0.618, 0.1,0.763, 0.2,0.864, 0.3,0.899, 0.4,0.918, 0.5,0.929, 0.6,0.935, 0.7,0.939, 0.8,0.941, 1,0.942, 1.2,0.94, 1.5,0.934, 1.9,0.922)
+B_eta eta GND V = V(vs)<=3 ? V(e0) : (V(vs)<=4.2 ? V(e0)+(V(e1)-V(e0))*(V(vs)-3)/1.2 : (V(vs)<=5 ? V(e1)+(V(e2)-V(e1))*(V(vs)-4.2)/0.8 : (V(vs)<=7 ? V(e2)+(V(e3)-V(e2))*(V(vs)-5)/2 : (V(vs)<=9 ? V(e3)+(V(e4)-V(e3))*(V(vs)-7)/2 : V(e4)))))
+B_i42 i42 GND V = ({tj}==0 ? pwl(V(vs), 2,0.02, 3.03,0.371, 3.25,0.46, 3.5,0.564, 3.75,0.665, 5.25,0.665, 5.5,0.719) : ({tj}==1 ? pwl(V(vs), 2,0.02, 3.03,0.429, 3.25,0.562, 3.5,0.665, 3.75,0.717, 4,0.766, 5.25,0.766, 5.5,0.816) : ({tj}==2 ? pwl(V(vs), 2,0.613, 3.03,0.613, 3.25,0.613, 3.5,0.716, 4.75,0.716, 5,0.765, 5.25,0.765, 5.5,0.817) : pwl(V(vs), 2,0.364, 3.03,0.57, 3.25,0.614, 3.5,0.614, 3.75,0.665, 4,0.719, 5.5,0.719, 5.75,0.768))))
+B_i43 i43 GND V = ({tj}==0 ? pwl(V(vs), 1.7,0.1467, 2.05,0.66, 2.2,0.88, 2.5,1.31, 2.7,1.56, 3,1.84, 3.3,2.09, 3.6,2.36, 5,3.98) : ({tj}==1 ? pwl(V(vs), 1.7,0.1933, 2.05,0.59, 2.2,0.76, 2.5,1.12, 2.7,1.34, 3,1.6, 3.3,1.8, 3.6,2.07, 5,3.49) : ({tj}==2 ? pwl(V(vs), 1.7,0.16, 2.05,0.51, 2.2,0.66, 2.5,0.96, 2.7,1.15, 3,1.38, 3.3,1.56, 3.6,1.71, 5,2.98) : pwl(V(vs), 1.7,0.1667, 2.05,0.47, 2.2,0.6, 2.5,0.86, 2.7,0.95, 3,1.11, 3.3,1.26, 3.6,1.4, 5,2.15))))
+B_imax imax GND V = {vref}*(V(i42)+(V(i43)-V(i42))*V(pgf))/max(V(VOUT,GND),0.5)
+B_e e GND V = {vref}-V(VOUT,GND)
+C_i vi GND 1
+B_int GND vi I = V(ok)*{ki}*V(e)*(V(e)>0 ? (V(vi)<V(imax) ? 1 : 0) : (V(vi)>0 ? 1 : 0)) - (1-V(ok))*V(vi)*1e3
+B_cmd cmd GND V = V(ok)*min(max(V(vi)+{kp}*V(e),0),V(imax))
+R_lag cmd io 1k
+C_lag io GND 1n
+B_out GND VOUT I = max(V(io),0)
+B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/(V(eta)*max(V(VIN,GND),0.5)) + 60u*V(ok)
+R_leak VOUT GND 1.5Meg
+.ends TPS630701_FIG
+
 * ------------------------------------------------------------------------------------------------------------------
 * USB-type current-limited switch (TPS2553 / TPS2051C), static model:
 *   I(IN->OUT) = ios * tanh(Vds / (ron * ios)) for Vds > 0 (no reverse current: reverse blocking ASSUMED ideal).
@@ -60,6 +102,44 @@ R_leak VOUT GND 1.5Meg
 B_sw IN OUT I = {ios}*tanh(max(V(IN,OUT),0)/({ron}*{ios}))
 R_off IN OUT 10Meg
 .ends ISW_CL
+* ISW_EN: ISW_CL with an enable input (EN 0..1 V). Used only by the option-B study (U13 EN driven from U10 PG); the turn-on ramp
+*   of the real switch (tr up to 1.5 ms, [S2553]) is not modelled, so the switch-on step is abrupt (conservative).
+* Pins: IN OUT GND EN
+.subckt ISW_EN IN OUT GND EN params: ron=0.1 ios=0.468
+B_sw IN OUT I = min(1,max(V(EN,GND),0))*{ios}*tanh(max(V(IN,OUT),0)/({ron}*{ios}))
+R_off IN OUT 10Meg
+.ends ISW_EN
+
+* ------------------------------------------------------------------------------------------------------------------
+* AP63203_SS: AP63203_AVG (heli_extra.lib) plus the 4 ms typical internal soft start and the 3.50 V rising / 0.44 V hysteresis
+*   UVLO of DS41326 Rev 3-2 (electrical table; "built-in 4ms soft-start"). AP63203_AVG has no soft start, so in a cold start it
+*   charges +3V3 in about 0.1 ms. The reference ramps linearly (ASSUMED shape); tolerance of the 4 ms is UNKNOWN.
+.subckt AP63203_SS VIN EN VOUT GND
++ params: eta=0.85 isw=2.8 uvlo_f=3.06 hys=0.44 vref=3.3 tss=4m kp=10 fz=5k
+.param ki={kp*6.2832*fz}
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_f}+{hys}*(1-V(uvf))))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_ok ok GND V = V(uvf)*0.5*(1+tanh((V(EN,GND)-1.2)/0.02))
+* current capability (soft start fold-back below 1.2 V out, boost-mode limit)
+B_isw isw GND V = 0.4+({isw}-0.4)*min(1,max(V(VOUT,GND),0)/1.2)
+B_imax imax GND V = V(isw)*min(1,{eta}*max(V(VIN,GND),0)/max(V(VOUT,GND),1.2))
+* PI regulator; integrator state V(vi) is in amps (1 F), with anti-windup and reset while disabled
+C_ss ss GND 1u
+B_ss GND ss I = V(ok)>0.5 ? (V(ss)<1 ? {1u/tss} : 0) : -V(ss)*0.1
+R_ss ss GND 1G
+B_e e GND V = {vref}*min(V(ss),1)-V(VOUT,GND)
+C_i vi GND 1
+B_int GND vi I = V(ok)*{ki}*V(e)*(V(e)>0 ? (V(vi)<V(imax) ? 1 : 0) : (V(vi)>0 ? 1 : 0)) - (1-V(ok))*V(vi)*1e3
+B_cmd cmd GND V = V(ok)*min(max(V(vi)+{kp}*V(e),0),V(imax))
+* modulator lag
+R_lag cmd io 1k
+C_lag io GND 1n
+B_out GND VOUT I = max(V(io),0)
+* input power = output power / eta, plus quiescent
+B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/({eta}*max(V(VIN,GND),0.5)) + 30u*V(ok)
+R_leak VOUT GND 1.5Meg
+.ends AP63203_SS
 
 * ------------------------------------------------------------------------------------------------------------------
 * AO3401A P-channel MOSFET, VDMOS fits. PAO3401 (= fc01c_power.lib, typical) is kept for reference.

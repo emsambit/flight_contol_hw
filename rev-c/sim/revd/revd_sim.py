@@ -45,7 +45,16 @@ U13_RON = {"typ": 0.085, "max": 0.150}                  # SLVS841G 6.5 DBV: 85 m
 TPS2051C_IOS = {"min": 0.65, "typ": 0.85, "max": 1.05}  # ZHCS443G/SLVSAU6 IOS, 0.5 A-rated TPS20xxC
 U10_ILIM = {"min": 3.05, "typ": 3.6, "max": 4.15}       # SLVSC58B 7.5 IIN,max (VIN 5 V, VOUT 6.5 V; ASSUMED at low VIN)
 U10_ISS = (0.8, 1.0, 1.2)                               # SLVSC58B 8.4.4 "typically 1 A"; max not specified -> swept
-ETA_U10 = 0.80                                          # ASSUMED (WP02 FIX-003; [S70] curves not readable here)
+ETA_U10 = 0.80                                          # ASSUMED conservative corner (WP02 FIX-003); SLVSC58B Fig. 39 typ is 0.89-0.93 at 0.1-0.7 A, VIN 3 V
+TJ = {"m40C": 0, "25C": 1, "85C": 2, "125C": 3}         # SLVSC58B Fig. 42 / 43 curve used by TPS630701_FIG (revd.lib)
+TJ_FOR_LOAD = {"typ": "25C", "85C": "85C", "105C": "125C"}   # running cases: U10 curve paired with the U1 temperature (ASSUMED)
+# P1 cold-start boot sequence (wave-5 fix of WP08-VF-01). +5V load = external ports (behind U13, on from power-up) + board side
+# (U3 input for the +3V3 load, and the other +5V loads; 375 mA of the 735 mA typical total). Both have their own pre-boot level.
+# The board side and the ports rise to the full load (LOAD5 with 360 mA ports) in 0.1 ms, `delay` ms after +3V3 has been above
+# 3.0 V without a break. The timer restarts if +3V3 falls below 2.7 V (ASSUMED).
+PRE_BOARD = {"b05": 0.05, "b25": 0.25, "b50": 0.50}     # share of the board-side load; WP02 PREBOOT-LOAD_r1: actual value UNKNOWN
+PRE_PORT = {"p0": 0.0, "p200": 0.200, "p360": 0.360}    # A, all ports together: none / SPEC RX + GPS / WP08 aggregate
+CMOD_B = 100e-6                                         # option B study: module input capacitance on +5V_PORTS, ASSUMED (UNKNOWN)
 # derated values (uF) of the Murata GRM21 0805 parts, whose DC-bias curves are UNKNOWN in the records: the archived owner
 # derating table (fc01c_power_sim DERATE, "Murata curves, approximate") is reused, per part
 GRM21_25V = {"1s": 9.0, "2s": 6.0}    # C5/C6/C60/C58/C62 22 uF 25 V (archived c45 value of a 10 uF 25 V 0805: conservative)
@@ -138,7 +147,9 @@ def to_spice(P, title, tran, interp=False):
     return "\n".join([out[0]] + [f'.include "{l}"' for l in libs] + out[1:] + models + [SPICE_OPTS + (" interp" if interp else ""), f".tran {tran}", ".end"]) + "\n"
 
 # ======================================================================================== ngspice runner
-def ngspice_run(name, deck, tend, grid_dt):
+P1_W5 = ("P1d_", "P1e_", "P1f_", "P1n_", "P1b_", "P1g_")
+COLD_KEEP = ("vbat_u10", "p5v", "mcu3v3", "ll101#branch", "vi_u10i#branch", "q1_d", "vbat", "bt", "btm", "j3_1", "reg3v3_in", "p5v_ports", "pgs")
+def ngspice_run(name, deck, tend, grid_dt, keep=None):
     DECKS.mkdir(parents=True, exist_ok=True); OUT.mkdir(parents=True, exist_ok=True)
     (DECKS / f"{name}.cir").write_text(deck, encoding="utf-8", newline="\n")
     os.add_dll_directory(BIN); os.environ["PATH"] = BIN + os.pathsep + os.environ["PATH"]
@@ -168,7 +179,7 @@ def ngspice_run(name, deck, tend, grid_dt):
     if t is None or t[-1] < tend * 0.999: raise SystemExit(f"{name}: incomplete run\n" + "".join(log[-60:]))
     ext = {k: (float(v.min()), float(t[v.argmin()]), float(v.max()), float(t[v.argmax()])) for k, v in d.items()}
     tg = np.arange(0, tend, grid_dt)
-    grid = {k: np.interp(tg, t, v).astype(np.float32) for k, v in d.items()}
+    grid = {k: np.interp(tg, t, v).astype(np.float32) for k, v in d.items() if keep is None or k in keep or k.startswith("xu10.")}
     np.savez_compressed(OUT / f"{name}.npz", t=tg, **grid)
     json.dump(ext, open(OUT / f"{name}_extremes.json", "w"))
     print(f"{name}: {len(t)} points, {len(d)} vectors, {time.time() - t0:.0f} s", flush=True)
@@ -196,41 +207,58 @@ def board(p, cfg, cell="1s"):
     p.C("C5", "VBAT_U10", "C5_E", f"{3 * GRM21_25V[cell]:g}u", "C5 + C6 + C60 GRM21 22 uF 25 V (derated)"); p.R("R106", "C5_E", "GND", "2m")
     p.C("C61", "VBAT_U10", "GND", "10n", "C61")
     p.meas("U10I", "VBAT_U10", "U10_VIN", "U10 input current probe")
-    p.X("U10", LIB_REVD, "TPS630701_AVG", ["U10_VIN", "U10_VIN", "P5V", "GND"],
+    if "tj" in cfg:
+        p.X("U10", LIB_REVD, "TPS630701_FIG", ["U10_VIN", "U10_VIN", "P5V", "GND"], f"tj={TJ[cfg['tj']]} uvlo_f={cfg.get('uvlo_f', 1.85)}",
+            f"U10 TPS630701, SLVSC58B Fig. 39/42/43 typical curves, TJ {cfg['tj']}")
+    else: p.X("U10", LIB_REVD, "TPS630701_AVG", ["U10_VIN", "U10_VIN", "P5V", "GND"],
         f"eta={cfg['eta']} ilim={cfg['ilim']} iss={cfg['iss']} uvlo_f={cfg.get('uvlo_f', 1.85)}", "U10 TPS630701 averaged (EN via R41 10k)")
     p.C("C7", "P5V", "C7_E", f"{3 * GRM21_10V_5V + GRM21_25V['1s']:g}u", "C7-C9 22 uF 10 V + C62 22 uF 25 V (derated)"); p.R("R107", "C7_E", "GND", "1m")
     # load sequencing (cfg seq): the MCU-side loads (+3V3 load, rest of +5V) draw 5 % (ASSUMED reset/idle level) until
     # +3V3 has been above 3.0 V for ~1 ms (RC 1 ms, ASSUMED boot delay), then full; port loads draw from power-up
-    # seq = "boot": as above; "time": MCU-side and port loads at 5 % until 5 ms, full from 5.5 ms (pre-conditioning of
+    # seq = "boot": as above, kept as run in wave 4. It is NOT a delay (WP08-VF-01): the load starts to rise as soon as +3V3
+    # reaches 3.0 V. "delay": real delay after +3V3 >= 3.0 V and explicit pre-boot levels (see PRE_BOARD, PRE_PORT); "time": MCU-side and port loads at 5 % until 5 ms, full from 5.5 ms (pre-conditioning of
     # the P3/P4/P5 decks, whose start-up is not under test); "full": everything from power-up
-    seq = cfg.get("seq", "full")
+    seq = cfg.get("seq", "full"); gx = gp = None
     if seq == "boot":
         p.B("BBT", "BT0", "GND", "v", "V(MCU3V3)>3.0 ? 1 : 0", "boot comparator"); p.R("RBT", "BT0", "BT", "1k"); p.C("CBT", "BT", "GND", "1u")
         g = "(0.05+0.95*min(1,max(V(BT),0)/0.63))*"
+    elif seq == "delay":
+        fb, td = PRE_BOARD[cfg["brd"]], cfg["delay"]; fp = PRE_PORT[cfg["port"]] / sum(PORTS.values())   # V(BTM) = time above threshold / td
+        p.B("BCS", "BCR", "GND", "v", "V(MCU3V3)>(V(BCF)>0.5 ? 2.7 : 3.0) ? 1 : 0", "+3V3 comparator: 3.0 V rising, 2.7 V falling")
+        p.R("RCS", "BCR", "BCF", "1k"); p.C("CCS", "BCF", "GND", "1n")
+        p.B("BTI", "GND", "BTM", "i", f"V(BCF)>0.5 ? (V(BTM)<{1 + 0.2 / td:g} ? {1e-3 / td:g} : 0) : -V(BTM)*0.1", "boot delay timer")
+        p.C("CTI", "BTM", "GND", "1u"); p.R("RTI", "BTM", "GND", "1G")
+        p.B("BBG", "BT", "GND", "v", f"min(1,max(0,(V(BTM)-1)*{td / 0.1:g}))", "load gate (0..1)"); p.R("RBG", "BT", "GND", "1Meg")
+        g, gx, gp = (f"({f:g}+{1 - f:g}*V(BT))*" for f in (fb, fb, fp))
     elif seq == "time":
         p.V("VBT", "BT", "GND", [(0, 0), (5e-3, 0), (5.5e-3, 1)], "load gate"); p.R("RBT", "BT", "GND", "1Meg")
         g = "(0.05+0.95*V(BT))*"
     else: g = ""
-    p.B("B5X", "P5V", "GND", "i", f"{g}{extra5(cfg['load']):.4f}*min(1,max(V(P5V),0)/4.0)", "rest of the +5V load")
+    p.B("B5X", "P5V", "GND", "i", f"{gx if gx is not None else g}{extra5(cfg['load']):.4f}*min(1,max(V(P5V),0)/4.0)", "rest of the +5V load")
     p.RW("R108", "P5V", "D8_A", cu("+5V", "U10.7->D8.2"), "+5V copper U10 -> D8")
     p.D("D8", "REG3V3_IN", "D8_A", "is=2e-6 n=1.05 rs=0.15 cjo=60p bv=40", "D8 B5819WS (archived fit)")
     p.RW("R108B", "REG3V3_IN", "P5V_U3", cu("REG3V3_IN", "D8.1->U3.3"), "REG3V3_IN copper D8 -> U3")
     p.C("C12", "P5V_U3", "C12_E", f"{GRM21_C12:g}u", "C12 10 uF 25 V (derated)"); p.R("R109", "C12_E", "GND", "3m")
-    p.X("U3", LIB_HELI, "AP63203_AVG", ["P5V_U3", "P5V_U3", "L2_2", "GND"], note="U3 AP63203 averaged (heli_extra.lib)")
+    if cfg.get("u3ss"): p.X("U3", LIB_REVD, "AP63203_SS", ["P5V_U3", "P5V_U3", "L2_2", "GND"], note="U3 AP63203 averaged with 4 ms soft start")
+    else: p.X("U3", LIB_HELI, "AP63203_AVG", ["P5V_U3", "P5V_U3", "L2_2", "GND"], note="U3 AP63203 averaged (heli_extra.lib)")
     p.R("R110", "L2_2", "P3V3", "0.035", "L2 DCR")
     p.C("C13", "P3V3", "C13_E", "22u", "C13 + C14 22 uF 10 V at 3.3 V (derated, archived)"); p.R("R111", "C13_E", "GND", "2m")
     p.RW("R112", "P3V3", "MCU3V3", cu("+3V3", "L2.2->U1.50"), "+3V3 copper L2 -> U1 (In2 pour not credited)")
     p.C("C16", "MCU3V3", "GND", "12u", "MCU/sensor/radio/SD decoupling (derated, archived)")
     p.B("B1", "MCU3V3", "GND", "i", f"{g}{I3V3}*min(1,max(V(MCU3V3),0)/2.8)", "+3V3 load 420 mA (archived)")
     p.RW("R113", "P5V", "U13_IN", cu("+5V", "U10.7->U13.1"), "+5V copper U10 -> U13")
-    if cfg.get("sw", "TPS2553") == "TPS2553":
+    if cfg.get("optb"):   # OPTION STUDY, not the design: EN from U10 PG (96 % rising, 92 % falling, SLVSC58B 7.5), plus module capacitance
+        p.B("BPG", "PGR", "GND", "v", "V(P5V)>(V(PGS)>0.5 ? 4.6 : 4.8) ? 1 : 0", "option B: U10 PG"); p.R("RPG", "PGR", "PGS", "1k"); p.C("CPG", "PGS", "GND", "10n")
+        p.X("U13", LIB_REVD, "ISW_EN", ["U13_IN", "P5V_PORTS", "GND", "PGS"], f"ron={cfg['ron']} ios={U13_IOS['max']}", "U13 TPS2553, EN from PG (option B), IOS max")
+        p.C("CMOD", "P5V_PORTS", "GND", f"{CMOD_B * 1e6:g}u", "module input capacitance (ASSUMED)")
+    elif cfg.get("sw", "TPS2553") == "TPS2553":
         p.X("U13", LIB_REVD, "ISW_CL", ["U13_IN", "P5V_PORTS", "GND"], f"ron={cfg['ron']} ios={cfg['ios']}", "U13 TPS2553 RILIM 56.2k")
     else:
         p.X("U13", LIB_REVD, "ISW_CL", ["U13_IN", "P5V_PORTS", "GND"], f"ron=0.096 ios={cfg['ios']}", "U13 as-built TPS2051C (baseline)")
     p.C("C58", "P5V_PORTS", "C58_E", f"{GRM21_25V['1s']:g}u", "C58 22 uF 25 V (derated)"); p.R("R114", "C58_E", "GND", "2m")
     for j, i in PORTS.items():
         p.RW(f"RP{j}", "P5V_PORTS", f"{j}_1", cu("+5V_PORTS", f"U13.6->{j}.1"), f"+5V_PORTS copper U13 -> {j}.1")
-        gate = ("V(PON)*" if cfg.get("ports_on") else "") + (g[:-1] if seq == "time" else "1")
+        gate = ("V(PON)*" if cfg.get("ports_on") else "") + (g[:-1] if seq == "time" else gp[:-1] if gp and fp != 1 else "1")
         p.B(f"BP{j}", f"{j}_1", "GND", "i", f"{gate}*{i}*min(1,max(V({j}_1),0)/4.0)", f"{j} port load {i} A")
     if cfg.get("ports_on"):
         p.V("VPON", "PON", "GND", cfg["ports_on"], "port load gate (0..1)"); p.R("RPON", "PON", "GND", "1Meg")
@@ -263,7 +291,7 @@ def batt(p, voc_pts, rint, rlead=0.025, llead="0.3u"):
 
 def power_case(c):
     p = Parts(); k = c["kind"]; vb = c["vb"]
-    if k == "cold":   voc = [(0, 0), (10e-6, 0), (11e-6, vb)]; tend = 15e-3
+    if k == "cold":   voc = [(0, 0), (10e-6, 0), (11e-6, vb)]; tend = c.get("tend", 15e-3)
     elif k == "ramp": voc = [(0, 0), (10e-6, 0), (11e-6, 3.6), (8e-3, 3.6), (48e-3, 1.8)]; tend = 48e-3
     elif k in ("step", "short", "short2051"):
         v0 = max(vb, 3.6); voc = [(0, 0), (10e-6, 0), (11e-6, v0), (6e-3, v0), (8e-3, vb)]
@@ -276,6 +304,8 @@ def power_case(c):
     cfg = dict(q1=c["q1"], eta=c.get("eta", ETA_U10), ilim=U10_ILIM[c.get("ilim", "min")], iss=c.get("iss", 1.0), load=c["load"],
                ios=c.get("ios", U13_IOS["typ"]), ron=U13_RON["typ"], sw="TPS2051C" if k == "short2051" else "TPS2553",
                uvlo_f=c.get("uvlo_f", 1.85), seq=c.get("seq", "time"))
+    for x in ("tj", "port", "brd", "delay", "u3ss", "optb"):
+        if x in c: cfg[x] = c[x]
     if k == "step":
         pts = [(0, 1), (12e-3, 1)]; t = 12e-3
         while t < 22e-3: pts += [(t + 1e-6, 0), (t + 1e-3, 0), (t + 1e-3 + 1e-6, 1), (t + 2e-3, 1)]; t += 2e-3
@@ -298,6 +328,32 @@ def power_case(c):
     tran = "2n 1.2m 0 5n" if k == "hotplug" else f"1u {tend * 1e3:g}m 0 0.5u"
     return to_spice(p.P, f"FC-01 Rev D power case {c['name']}", tran), tend, (2e-8 if k == "hotplug" else 1e-6), p
 
+# U10 settings of the wave-5 cold starts: three typical datasheet temperatures, and one ASSUMED conservative corner (flat eta
+# 0.80 and 0.8 A soft-start limit: 0.39 A out at 3.05 V, about the -40 C typical curve, so it is not a guaranteed minimum)
+U10_SRC = {"F25C": dict(tj="25C"), "Fm40C": dict(tj="m40C"), "F125C": dict(tj="125C"), "ASSUMED": dict(eta=0.80, iss=0.8)}
+P1_CORNERS = (("typ", "TYP"), ("typ", "MAX"), ("105C", "HOT"))   # (full-load level, Q1 model)
+def p1_w5_cases():
+    """Wave-5 cold starts. P1d: as designed, real delay, 1 ms; P1e: as P1d with 10 ms (worst source only); P1f: full load from
+    t = 0 (bounding); P1n: as P1d without the U3 soft start (shows its effect); P1b / P1g: OPTION STUDY, NOT THE DESIGN: as
+    P1d / P1f with U13 held off until U10 PG (option B of WP02 DR-ENG01_start_r1), then switched on."""
+    C = []
+    for src, u10 in U10_SRC.items():
+        for vb in (3.3, 3.2):
+            for rint in (0.06, 0.10):
+                for load, q1 in P1_CORNERS:
+                    b = dict(kind="cold", vb=vb, rint=rint, load=load, q1=q1, tend=25e-3, src=src, **u10)
+                    tag = f"{vb}V_{int(rint*1e3)}m_{load}_{q1}_{src}"
+                    def add(g, port, brd, td, u3ss=True, **kw):
+                        name = f"{g}_{tag}_{port}_{brd}" if brd != "full" else f"{g}_{tag}_full"
+                        C.append(dict(b, name=name, seq="full" if brd == "full" else "delay", port=port, brd=brd, delay=td, u3ss=u3ss, **kw))
+                    add("P1f", "p360", "full", 0); add("P1g", "p360", "full", 0, optb=True)
+                    for port in PRE_PORT:
+                        for brd in PRE_BOARD:
+                            add("P1d", port, brd, 1)
+                            if vb == 3.3 and rint == 0.10 and q1 != "TYP": add("P1e", port, brd, 10)
+                            if port != "p0": add("P1b", port, brd, 1, optb=True)
+                            if vb == 3.3 and port == "p360": add("P1n", port, brd, 1, u3ss=False)
+    return C
 def power_cases():
     C = []
     for vb in (3.3, 3.2):
@@ -335,6 +391,13 @@ def power_cases():
         C.append(dict(name=f"P6_hotplug_2s_1uH_{q1}", kind="hotplug", vb=8.4, rint=0.03, load="typ", q1=q1, rlead=0.05, llead="1u"))
     for q1 in ("TYP", "MAX"):
         C.append(dict(name=f"P7_servo_2s_7.0V_80m_{q1}", kind="servo_same", vb=7.0, rint=0.08, load="typ", q1=q1))
+    # wave 5 (WP08-VF-01 / VF-02): the cases above are unchanged. Running cases again with the SLVSC58B typical curves
+    # (group suffix "c"); P6 is not repeated (it ends 1.2 ms after plug-in and checks VIN, VGS and VDS peaks only)
+    for c in list(C):
+        g = c["name"].split("_")[0]
+        if g in ("P2", "P3", "P3b", "P4", "P5", "P7"):
+            C.append(dict(c, name=c["name"].replace(g, g + "c", 1), tj=TJ_FOR_LOAD[c["load"]]))
+    C += p1_w5_cases()
     return {c["name"]: c for c in C}
 
 # ======================================================================================== heli cases (CR-WP03-03 r2/r3)
@@ -346,6 +409,7 @@ def heli_cases():
     for lead in (10, 25): add(f"H1_76_lead{lead}", topo="H1", prof="flight_2s", lead=lead, bank="typ", inst="nom")
     add("H2_76", topo="H2", prof="flight_2s", lead=15, bank="typ", inst="nom")
     add("H2_68", topo="H2", prof="flight_2s_low", lead=15, bank="typ", inst="nom")
+    for n in list(C): add(n.replace("_", "c_", 1), **{k: v for k, v in C[n].items() if k != "name"}, tj="25C")   # wave 5: SLVSC58B curves
     # ENG-04 matrix on H1 (15 cm lead): fitted (installer nominal / initial min / aged-cold) and installer missing
     for prof in ("flight_2s", "flight_2s_low", "flight_2s_lightservo"):
         for bank, inst in (("typ", "nom"), ("lo", "min"), ("lo", "aged"), ("typ", None), ("lo", None), ("uncredited", None)):
@@ -376,7 +440,7 @@ def heli_build(c):
     p.P = [x for x in P if x[0] not in drop]; p.W = [w for w in W if w[0] not in drop]
     vbatin_t(p, "J3_1", "J2_1", "Q1_D")
     p.R("RJ3OPEN", "J3_1", "GND", "1G", "keeps J3.1 defined when unwired")
-    board(p, dict(q1="TYP", eta=ETA_U10, ilim=U10_ILIM["min"], iss=1.0, load="typ", ios=U13_IOS["typ"], ron=U13_RON["typ"]), "2s")
+    board(p, dict(**({"tj": c["tj"]} if "tj" in c else {}), q1="TYP", eta=ETA_U10, ilim=U10_ILIM["min"], iss=1.0, load="typ", ios=U13_IOS["typ"], ron=U13_RON["typ"]), "2s")
     servo_bank(p, c["bank"], c["inst"], "GJ17")
     for j in ("11", "12", "13"): p.RW(f"RS{j}", "J17_1", f"J{j}_2", cu("SERVO_V", f"J17.1->J{j}.2"), f"SERVO_V copper J17.1 -> J{j}.2")
     p.R("RS14", "J17_1", "J14_2", float(cu("SERVO_V", "J17.1->J14.2")), "SERVO_V copper -> J14.2 (tail ESC red wire not connected)")
@@ -465,7 +529,7 @@ def run_case(group, name):
     else: deck, tend, dt, p = inrush_build(c)
     OUT.mkdir(parents=True, exist_ok=True)
     if group != "heli": json.dump({"parts": [[x[0], x[1], x[2], x[3], x[5]] for x in p.P], "wires": p.W}, open(OUT / f"{name}_parts.json", "w"), indent=0)
-    ngspice_run(name, deck, tend, dt)
+    ngspice_run(name, deck, tend, dt, COLD_KEEP if name.startswith(P1_W5) else None)   # many cases: save disk
 
 def run_group(group, jobs, only=None):
     names = [n for n in GROUPS[group]() if not only or any(o in n for o in only)]

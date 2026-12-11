@@ -22,6 +22,8 @@ param(
     [string[]] $Scenarios = @()
 )
 $ErrorActionPreference = 'Stop'
+# `pwsh -File` passes "a,b,c" as one string (WP08-VF-06): split it here, so -File and -Command behave the same
+$Scenarios = @($Scenarios | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 $here = $PSScriptRoot
 $kicad = if ($env:FC01_KICAD_HOME) { $env:FC01_KICAD_HOME } else { Join-Path $env:LOCALAPPDATA 'Programs\KiCad\10.0' }
 $py = Join-Path $kicad 'bin\python.exe'
