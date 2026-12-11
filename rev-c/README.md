@@ -23,10 +23,10 @@ kicad-cli pcb drc --schematic-parity rev-c/kicad/FC01-RevC.kicad_pcb
 - `--pcb` **rebuilds the board from scratch.** Use it only until layout starts.
 - After that, change the schematic in KiCad, then run *Tools → Update PCB from Schematic*. (Or keep the generator as the source and stop using `--pcb`.)
 
-KiCad 10.0.8 checks on the Rev D candidate `eb8562d` reported **0 ERC violations** and
+KiCad 10.0.8 checks on Rev D candidate 31488ad reported **0 ERC violations** and
 **0 DRC violations, 0 unconnected items, and 0 schematic-parity issues** with zone refill.
-Both checks exited `0`. See the commands and report SHA-256 digests for `k/erc.json`
-and `t06c_out/drc_refill.json` in `fixer_hw_flc/records/WP00/VER-w5_sandbox_steps_claude.md`.
+Both checks exited 0. The archived evidence includes the JSON reports, commands and checksums.
+[Rev D candidate ERC and DRC reports](https://github.com/emsambit/fixer_hw_flc/blob/85791466a9a403bfb7f358bc7b0e60f744e106bb/records/WP00/evidence/rev-d-31488ad/README.md)
 
 ## What's on it
 - **MCU and sensors:** STM32H743VIT6 with an 8 MHz crystal; ICM-42688-P on its own SPI2 bus; BMP390, MMC5983MA and TMP117 on I2C1, with the barometer and magnetometer interrupts wired. See [SPEC §2](SPEC.md#2-mcu-usb-and-reset) and the [BOM](FC01-RevC-bom.csv). Governor RPM input on PA1 (J18).
