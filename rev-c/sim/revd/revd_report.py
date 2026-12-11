@@ -1,7 +1,7 @@
 """Analysis and report for revd_sim.py runs (WP08 wave 4, Claude subagent). SIMULATION ONLY (GOV-008).
 Writes <run root>/RESULTS_revd.md, results_revd.json and per-group CSV files. Criteria are the proposed ones named in
 CR-WP02-03 r2 / CR-WP03-03 r2-r3; a PASS here means "conforms to proposed criterion" until the D-12 limits are final."""
-import os, sys, json, csv, math, hashlib
+import os, sys, json, csv, math
 from pathlib import Path
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -50,6 +50,10 @@ SETS = {"P1d": "as designed, delay 1 ms", "P1e": "as designed, delay 10 ms", "P1
 v5 = lambda a: "" if not a else f"{'PASS' if sum(a) == len(a) else 'FAIL' if not sum(a) else 'MIXED'} {sum(a)}/{len(a)}"
 def w5(meas):
     cs = rs.power_cases(); return [(n.split("_")[0], cs[n], m) for n, m in meas.items() if n.startswith(rs.P1_W5)]
+def vin_shortfall(cases):
+    measured = [m["vin_min_start"] for m in cases if m["vin_min_start"] is not None]
+    return f"{sum(v < 3.0 for v in measured)}/{len(measured)} ({min(measured):.6f} V)" if measured else "UNKNOWN"
+
 def cold_sets(meas):
     """One row per set and U10 source. start = every P1 check except the VIN one; VIN >= 3.0 V is counted separately."""
     out = []
@@ -57,7 +61,7 @@ def cold_sets(meas):
         for src in rs.U10_SRC:
             s = [m for x, c, m in w5(meas) if x == g and c["src"] == src]
             if s: out.append(dict(set=f"{g}: {name}", u10=SRC_NAME[src], cases=len(s), start=v5([m["starts"] for m in s]),
-                                  vin_below_3V0=f"{sum(not m['vin_start_ok'] for m in s)}/{len(s)}", worst_vin_V=min(m["vin_min_start"] for m in s)))
+                                  vin_below_3V0=vin_shortfall(s)))
     return out
 def cold_vin(meas):
     """U10 VIN < 3.0 V before VOUT reaches 3.0 V: cases short / cases run, and worst value, per source condition."""
@@ -69,7 +73,7 @@ def cold_vin(meas):
                     row = dict(emf=f"{vb} V", rint_mOhm=round(rint * 1e3), q1=q1, full_load=load, u10=SRC_NAME[src])
                     for g in SETS:
                         s = [m for x, c, m in w5(meas) if x == g and (c["vb"], c["rint"], c["load"], c["q1"], c["src"]) == (vb, rint, load, q1, src)]
-                        row[g] = "" if not s else f"{sum(not m['vin_start_ok'] for m in s)}/{len(s)} ({min(m['vin_min_start'] for m in s):.3f})"
+                        row[g] = "" if not s else vin_shortfall(s)
                     out.append(row)
     return out
 def cold_matrix(meas, g):
@@ -86,6 +90,21 @@ def cold_matrix(meas, g):
                     row.setdefault(k, []).append(m["starts"])
                 out.append({k: v5(x) if isinstance(x, list) else x for k, x in row.items()})
     return out
+def cold_cases(meas):
+    """Report every planned cold-start case, including cases without complete output."""
+    rows = []
+    for name, case in rs.power_cases().items():
+        if not name.startswith(rs.P1_W5):
+            continue
+        m = meas.get(name)
+        vin = None if m is None else m["vin_min_start"]
+        vin_result = "UNKNOWN" if vin is None else ("YES" if vin < 3.0 else "NO")
+        rows.append(dict(case=name, start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
+                         vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
+                         pg_ms=None if m is None else m["t_pg_ms"],
+                         full_load_ms=None if m is None else m["t_full_ms"]))
+    return rows
+
 def running_table(rows):
     """P2-P5 per condition, flat-eta cases next to the SLVSC58B-curve cases: worst value and PASS/FAIL of each case."""
     cs = rs.power_cases(); by = {}
@@ -303,8 +322,15 @@ def main(group="all"):
         md += [f"## {g}: {res[g]['ran']} of {res[g]['cases']} cases with output", ""]
         md += table(summarize(res[g]["rows"]), ["group", "item", "n", "fail", "worst", "worst_case", "op", "limit", "basis"]) + [""]
         if g == "power":
-            pm = res[g]["meas"]; cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
-            for title, q in [("Wave-5 cold starts by set", cold_sets(pm)), ("U10 VIN below 3.0 V before VOUT reaches 3.0 V: cases short / run (worst V)", cold_vin(pm))] + \
+            pm = res[g]["meas"]
+            md += [
+                "Wave-5 P1 start results cover PG, full-load application and rail checks. U10 VIN compliance is reported separately.",
+                "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
+                "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
+                "",
+            ]
+            cols = lambda q: list(dict.fromkeys(k for r in q for k in r))
+            for title, q in [("Wave-5 cold starts by set", cold_sets(pm)), ("Individual wave-5 cold-start cases", cold_cases(pm)), ("U10 VIN below 3.0 V before VOUT reaches 3.0 V: cases short / run (worst V)", cold_vin(pm))] + \
                             [(f"Start result per condition, {g}: {name}", cold_matrix(pm, g)) for g, name in SETS.items()] + \
                             [("ENG-01 / ENG-02 running cases per condition (P2-P5)", running_table(res[g]["rows"]))]:
                 if q: md += [f"## {title}", ""] + table(q, cols(q)) + [""]
