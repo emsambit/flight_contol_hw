@@ -39,7 +39,8 @@ A required-define header (`config.h`, Rotorflight `target.h`) must also not `#in
 These rules do not catch every way C source can change a value (local `#include`, nested or pasted macros), so
 `calc_timers.py` first compares the LF-normalised SHA-256 of every audited file with `PINS` in the script: Betaflight
 `config.h`, the files in `rotorflight/FC01REVC/`, `inav/FC01REVC/` and `ardupilot/FC01REVC/`, and the Betaflight
-4.5.2 timer driver from `024f8e13` at `check/ref/betaflight-timer_stm32h7xx.c`.
+4.5.2 timer driver from `024f8e13` at `check/ref/betaflight-timer_stm32h7xx.c`. The generated ArduPilot header at
+`check/ref/ardupilot-generated-hwdef.h` is also pinned. An alternate `--ap-hwdef` path must match its pinned content.
 A changed, missing or additional file in a target folder gives exit 1 ("must be re-audited"). No option or environment
 variable skips this. The pinned content was compared with the Betaflight, Rotorflight and INAV build flags
 (`records/WP07/w5r7/` of the corrective-action repo). After an intended change (including a regenerated `config.h`):

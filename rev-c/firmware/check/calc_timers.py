@@ -56,6 +56,7 @@ PINS = {
     "inav/FC01REVC/target.c": "13542cc9971fa7ac9d38069b49e4cc681f0cc100adb2b1f1be150fe126c21601",
     "inav/FC01REVC/config.c": "d55516e85ddc4dae19bee56e33350ba9ee07e0737b8ad0c37ba58dfc10e6b914",
     "inav/FC01REVC/CMakeLists.txt": "ec2a9d5987ddbea67096d6d6ff4f9d468662aa01845741254b1da46640d88946",
+    "check/ref/ardupilot-generated-hwdef.h": "1c3fb4a89fe205226eccf91e5a48dca81174ee9c59e9529b6d9b60cc8a0db4ee",
     "ardupilot/FC01REVC/hwdef.dat": "9db5659f35a8a00c00464702a0832275d61182ded85cfb07ef6cd9c4812d859c",
     "ardupilot/FC01REVC/hwdef-bl.dat": "6b74c2ef0a1528103e2d90be564e0f7067f880dc19011a2c689b7671fda5f4a5",
     "check/ref/betaflight-timer_stm32h7xx.c": "4219553a96e5eb88bfebd87da7cfc1bcb6c4b8b18d3aa295ebda65a17da12b58",
@@ -64,19 +65,21 @@ PINS = {
 # is not pinned (for example a local platform.h) is refused too. Only this README, which no build reads, is exempt.
 PINNED_FOLDERS = ("betaflight/FC01REVC", "rotorflight/FC01REVC", "inav/FC01REVC", "ardupilot/FC01REVC")
 UNPINNED = {"betaflight/FC01REVC/README.md"}
+ARDUPILOT_HWDEF = "check/ref/ardupilot-generated-hwdef.h"
 BETAFLIGHT_CONFIG = "betaflight/FC01REVC/config.h"
 BETAFLIGHT_TIMERS = "check/ref/betaflight-timer_stm32h7xx.c"
 
 
-def require_pins(root, betaflight=None, upstream=None):
+def require_pins(root, betaflight=None, upstream=None, ap_hwdef=None):
     """Fail unless every audited file is byte-identical (after CRLF -> LF) to the content that was audited.
 
-    `betaflight` and `upstream` are the files actually read (the command line can name other paths); they must
+    The command line can name alternate paths for the files actually read. They must
     match the same pins, in addition to the files under `root`.
     """
     import hashlib
     files = [(name, Path(root) / name) for name in PINS]
-    files += [(name, Path(path)) for name, path in ((BETAFLIGHT_CONFIG, betaflight), (BETAFLIGHT_TIMERS, upstream)) if path]
+    overrides = ((BETAFLIGHT_CONFIG, betaflight), (BETAFLIGHT_TIMERS, upstream), (ARDUPILOT_HWDEF, ap_hwdef))
+    files.extend((name, Path(path)) for name, path in overrides if path is not None)
     problems = []
     for name, path in files:
         if not path.is_file():
@@ -322,7 +325,13 @@ def pin_self_test():
             extra.write_bytes(b"")
             must_fail(f"extra file in {pinned_folder}", root, f"{extra} is not a pinned file")
             extra.unlink()
-        require_pins(root)  # every change above was undone
+        ap_override = root / "ap-hwdef-override.h"
+        ap_override.write_bytes((root / ARDUPILOT_HWDEF).read_bytes())
+        require_pins(root, ap_hwdef=ap_override)
+        with ap_override.open("ab") as f:
+            f.write(b" ")
+        must_fail("changed --ap-hwdef input", root, f"{ap_override} changed", ap_hwdef=ap_override)
+        require_pins(root)  # default inputs restored
     print(f"PASS pin self-test: {len(PINS)} pinned files; {runs} changed inputs fail (one byte changed, one byte "
           "appended or file removed for each file; VF-14, VF-15 and VF-16 variants; unpinned file in a target folder).")
 
@@ -770,7 +779,7 @@ def protocol_matrix(boards):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ap-hwdef", type=Path, default=ROOT / "check/ref/ardupilot-generated-hwdef.h")
+    parser.add_argument("--ap-hwdef", type=Path, default=ROOT / ARDUPILOT_HWDEF)
     parser.add_argument("--betaflight-timers", type=Path, default=ROOT / "check/ref/betaflight-timer_stm32h7xx.c")
     parser.add_argument("--betaflight", type=Path,
                         default=REV_C / "firmware/betaflight/FC01REVC/config.h")
@@ -783,7 +792,7 @@ def main():
     try:
         import os
         global _GCC
-        count = require_pins(ROOT, args.betaflight, args.betaflight_timers)  # first: nothing else runs on changed inputs
+        count = require_pins(ROOT, args.betaflight, args.betaflight_timers, args.ap_hwdef)  # first: nothing else runs on changed inputs
         print(f"PASS pins: {count} audited files match their pinned SHA-256.")
         pin_self_test()
         _GCC = validate_gcc(args.gcc or os.environ.get(GCC_ENV))
