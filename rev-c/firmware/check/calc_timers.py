@@ -41,20 +41,35 @@ def require(condition, message):
 
 
 def active_define(text, name):
-    """Value of the single active (uncommented) `#define NAME value` in C text.
+    """Value of the single active (uncommented, unconditional) `#define NAME value` in C text.
 
     Block and line comments are removed first, so `// #define ...` and `/* #define ... */` do not count
-    (WP07-VF-06). Fails on no or several active definitions and on any active `#undef NAME`.
-    Preprocessor conditionals (#if 0 ...) are not evaluated.
+    (WP07-VF-06). Conditionals are not evaluated; instead the definition must sit outside every
+    #if/#ifdef/#ifndef block (WP07-VF-07), so `#if 0` cannot hide it from the compiler while the audit
+    still sees it. Fails on no or several definitions (at any depth), a definition inside a conditional,
+    any `#undef NAME` (at any depth), unbalanced conditionals, and a definition continued with a backslash.
     """
     text = re.sub(r"/\*.*?\*/", lambda match: "\n" * match[0].count("\n"), text, flags=re.S)
     values = []
-    for line in text.splitlines():
+    depth = 0
+    for number, line in enumerate(text.splitlines(), 1):
         line = line.split("//", 1)[0]
-        require(not re.match(rf"\s*#\s*undef\s+{name}\b", line), f"{name} is #undef'd")
-        match = re.match(rf"\s*#\s*define\s+{name}\s+(\S+)\s*$", line)
-        if match:
+        directive = re.match(r"\s*#\s*(\w+)", line)
+        keyword = directive[1] if directive else ""
+        if keyword in ("if", "ifdef", "ifndef"):
+            depth += 1
+        elif keyword in ("elif", "else"):
+            require(depth > 0, f"line {number}: #{keyword} without #if")
+        elif keyword == "endif":
+            require(depth > 0, f"line {number}: #endif without #if")
+            depth -= 1
+        require(not re.match(rf"\s*#\s*undef\s+{name}\b", line), f"{name} is #undef'd (line {number})")
+        if re.match(rf"\s*#\s*define\s+{name}\b", line):
+            match = re.match(rf"\s*#\s*define\s+{name}\s+([^\s\\]+)\s*$", line)
+            require(match is not None, f"line {number}: #define {name} has no single-token value")
+            require(depth == 0, f"line {number}: #define {name} is inside a preprocessor conditional")
             values.append(match[1])
+    require(depth == 0, f"unbalanced preprocessor conditionals ({depth} open #if)")
     require(len(values) == 1, f"expected one active #define {name}, found {values or 'none'}")
     return values[0]
 
@@ -80,6 +95,15 @@ def self_test(upstream):
         "undef": good + "#undef DEFAULT_DSHOT_BITBANG\n",
         "redefined": good + "#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n",
         "absent": "\n",
+        "#if 0": "#if 0\n" + good + "#endif\n",
+        "#ifdef": "#ifdef USE_DSHOT\n" + good + "#endif\n",
+        "#ifndef": "#ifndef DEFAULT_DSHOT_BITBANG\n" + good + "#endif\n",
+        "#else branch": "#if 1\n#else\n" + good + "#endif\n",
+        "#elif branch": "#if 0\n#elif 1\n" + good + "#endif\n",
+        "#if 0 with spaces": "  #  if 0\n" + good + "  #  endif\n",
+        "unbalanced #if": "#if 0\n" + good,
+        "conditional redefinition": good + "#ifdef X\n#define DEFAULT_DSHOT_BITBANG  DSHOT_BITBANG_ON\n#endif\n",
+        "backslash continuation": "#define DEFAULT_DSHOT_BITBANG \\\n  DSHOT_BITBANG_OFF\n",
     }
     for case, text in bad_cases.items():
         try:
@@ -90,19 +114,25 @@ def self_test(upstream):
     # End to end: the shipped Betaflight config with either DShot define commented out must fail.
     import tempfile
     shipped = (REV_C / "firmware/betaflight/FC01REVC/config.h").read_text(encoding="utf-8-sig")
+    mutations = {
+        "commented out": lambda line: "// " + line,
+        "inside #if 0": lambda line: "#if 0\n" + line + "\n#endif",
+    }
     for name in ("DEFAULT_DSHOT_BITBANG", "DEFAULT_DSHOT_BURST"):
-        mutated, count = re.subn(rf"(?m)^(\s*)#define\s+{name}\b", rf"\1// #define {name}", shipped)
-        require(count == 1, f"self-test: shipped config.h has {count} lines defining {name}")
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "config.h"
-            path.write_text(mutated, encoding="utf-8")
-            try:
-                betaflight(path, upstream)
-            except ValueError:
-                continue
-        raise ValueError(f"self-test: config.h with {name} commented out passed")
-    print("PASS self-test: line-commented, block-commented, inline-block-commented, #undef, redefined, wrong-value, longer-name and absent "
-          "defines are rejected (8 cases); shipped config.h with either DShot define commented out fails (2 cases).")
+        for how, mutate in mutations.items():
+            mutated, count = re.subn(rf"(?m)^[ \t]*#define[ \t]+{name}\b.*$", lambda m: mutate(m[0]), shipped)
+            require(count == 1, f"self-test: shipped config.h has {count} lines defining {name}")
+            with tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / "config.h"
+                path.write_text(mutated, encoding="utf-8")
+                try:
+                    betaflight(path, upstream)
+                except ValueError:
+                    continue
+            raise ValueError(f"self-test: config.h with {name} {how} passed")
+    print(f"PASS self-test: {len(bad_cases)} define mutations are rejected (comments, #undef, redefinition, wrong value, "
+          "longer name, absent, #if 0/#ifdef/#ifndef/#else/#elif blocks, unbalanced #if, continuation); shipped config.h "
+          "with either DShot define commented out or inside #if 0 fails (4 cases).")
 
 
 def stream(option):
