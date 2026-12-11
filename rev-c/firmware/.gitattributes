@@ -1,0 +1,2 @@
+# Keep firmware patches byte-exact (LF) on every checkout, including Windows core.autocrlf=true (WP07-VF-03).
+*.patch text eol=lf

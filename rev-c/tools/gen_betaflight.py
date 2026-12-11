@@ -181,6 +181,7 @@ def main():
 #define DEFAULT_CURRENT_METER_SCALE   2062   // mV per 10 A at PC1: 10 x ESC mV/A x 0.51546. Example: 400 mV/A ESC
 
 #define DEFAULT_DSHOT_BURST           DSHOT_DMAR_OFF  // only channel DMA (DMA1 S0-S7) is mapped; burst needs TIMUP DMA this target lacks
+#define DEFAULT_DSHOT_BITBANG         DSHOT_BITBANG_OFF  // timer DShot (audited channel DMA, check/calc_timers.py); stock AUTO selects bitbang on H7
 #define ESC_SENSOR_UART               SERIAL_PORT_USART7  // BF 4.5.2 io/serial.h names UART7 SERIAL_PORT_USART7
 
 // I2C1 carries TMP117 and MMC5983MA (both 400 kHz max); Betaflight's default is 800 kHz. I2C2 is the external GPS/compass.

@@ -114,7 +114,7 @@ def c_target(name):
             mode = "PWM" if flag != "NONE" else "spare"
             descriptor = f"{mode}; DMA unused (descriptor {descriptor})"
         entries[port] = (pin, function, descriptor)
-        banks[port] = (tim, int(option))
+        banks[port] = (tim, int(option), flag)
     require([usage.get(port) for port in PORTS if port in usage] == EXPECTED_USAGE[name],
             f"{name} timer usage flags changed")
     unique_streams(dma + [(value, key) for key, value in update.items()] + [(adc_stream, "ADC1")])
@@ -211,8 +211,16 @@ def betaflight(config, upstream):
     require(set(rows) == set(PORTS[:-1]), "Betaflight output is missing")
     adc_stream = stream(int(re.search(r"#define ADC1_DMA_OPT\s+(\d+)", text)[1]))
     unique_streams(streams + [(adc_stream, "ADC1")])
+    # Betaflight 024f8e13: pg/motor.c:35-36 defaults DEFAULT_DSHOT_BITBANG to AUTO, and drivers/motor.c:395-402
+    # selects bitbang DShot on non-F4 under AUTO (USE_DSHOT_BITBANG from target/common_pre.h:57). Bitbang DMA
+    # is not audited here, so the shipped config must select timer DShot and burst off.
+    require(bool(re.search(r"#define DEFAULT_DSHOT_BITBANG\s+DSHOT_BITBANG_OFF\b", text)),
+            "Betaflight config must set DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF (audited timer DShot path)")
+    require(bool(re.search(r"#define DEFAULT_DSHOT_BURST\s+DSHOT_DMAR_OFF\b", text)),
+            "Betaflight config must set DEFAULT_DSHOT_BURST DSHOT_DMAR_OFF")
     show_table("Betaflight (read-only comparison)", rows)
-    print("PASS for timer-channel DMA in config.h. The table assumes timer DShot and burst off.")
+    print("PASS for timer-channel DMA in config.h. config.h selects timer DShot (DEFAULT_DSHOT_BITBANG OFF) and")
+    print("burst off, so the Y verdicts cover this channel-DMA path. Bitbang DShot (dshot_bitbang = ON/AUTO) is not checked.")
     return banks
 
 
@@ -231,6 +239,7 @@ CONFIGS = (
     ("Hex DShot M1-M6", "multi", {f"M{i}": "DSHOT" for i in range(1, 7)}, False),
     ("Octo DShot M1-M8", "multi", {f"M{i}": "DSHOT" for i in range(1, 9)}, False),
     ("Quad bidir DShot M1-M4", "multi", {f"M{i}": "DSHOT" for i in range(1, 5)}, True),
+    ("Hex bidir DShot M1-M6", "multi", {f"M{i}": "DSHOT" for i in range(1, 7)}, True),
     ("Octo bidir DShot M1-M8", "multi", {f"M{i}": "DSHOT" for i in range(1, 9)}, True),
 )
 # Firmware capabilities at the pinned upstream commits (sources in firmware/README.md, FIX-029 section).
@@ -245,11 +254,13 @@ CAPS = {
 }
 # Expected verdict letters (Y = YES, C = CONDITIONAL, N = NO), one per configuration, in CONFIGS order.
 EXPECTED_MATRIX = {
-    "Rotorflight": "YYYCNNNNNN",
-    "ArduPilot":   "YYYYCYYYNN",
-    "INAV":        "NNNNNYYYNN",
-    "Betaflight":  "NNNNNYYYYY",
+    "Rotorflight": "YCCCNNNNNNN",
+    "ArduPilot":   "YYYYCYYYNNN",
+    "INAV":        "NNNNNYYYNNN",
+    "Betaflight":  "NNNNNYYYYYY",
 }
+# Timer usage flag a plan rate class needs (checked only where the target fixes TIM_USE flags).
+REQUIRED_USE = {"ESC": "MOTOR", "DSHOT": "MOTOR", "SERVO": "SERVO", "TAIL": "SERVO"}
 
 
 def verdict(name, config, banks, bidir_ports):
@@ -263,6 +274,13 @@ def verdict(name, config, banks, bidir_ports):
         timers[banks[port][0]].add(rate)
     mixed = {timer: rates for timer, rates in timers.items() if len(rates) > 1}
     notes = [] if capability == "YES" else [capability[6:]]
+    # Targets with fixed TIM_USE flags (Rotorflight) derive default MOTOR/SERVO resources from them
+    # (RF 118e9120 pg/motor.c:52, pg/servos.c:39 timerioTagGetByUsage). A plan that needs another use is a remap.
+    remaps = [f"{port} {banks[port][2]}->{REQUIRED_USE[rate]}" for port, rate in plan.items()
+              if len(banks[port]) > 2 and banks[port][2] in ("MOTOR", "SERVO", "NONE")
+              and banks[port][2] != REQUIRED_USE[rate]]
+    if remaps:
+        notes.append("resource remap " + ", ".join(remaps))
     if mixed:
         timer, rates = next(iter(mixed.items()))
         if name == "ArduPilot":

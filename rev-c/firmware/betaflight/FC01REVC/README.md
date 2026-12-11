@@ -57,7 +57,9 @@ Some define names change between Betaflight releases. If the build reports an un
 2. **Receiver:**
    - *On-board CC2500:* Receiver tab → **SPI Rx**, provider **FRSKY_X** (or D/SFHSS/Redpine to match your transmitter). Bind with `bind_rx` in the CLI, with the transmitter in bind mode. The 2.4 GHz antenna goes on u.FL J16.
    - *ELRS/CRSF receiver on J7:* Ports tab → UART6 **Serial Rx**; Receiver tab → **Serial**, **CRSF**.
-3. **Motors (quad):** Motors tab → DShot300/600, and turn on **bidirectional DShot** for RPM filtering. The 4-in-1 ESC connects to J2 (VBAT, GND, current, telemetry, M1–M4). **Check your ESC harness pinout against J2 before connecting.** Then use the Configurator's motor-reordering tool to match your frame.
+3. **Motors (quad):** Motors tab → DShot300/600, and turn on **bidirectional DShot** for RPM filtering. The config uses
+   timer DShot (`DEFAULT_DSHOT_BITBANG DSHOT_BITBANG_OFF`), which is the DMA path checked by `../../check/calc_timers.py`.
+   Leave `dshot_bitbang` at `OFF` in the CLI; the bitbang DMA path is not checked. The 4-in-1 ESC connects to J2 (VBAT, GND, current, telemetry, M1–M4). **Check your ESC harness pinout against J2 before connecting.** Then use the Configurator's motor-reordering tool to match your frame.
 4. **Battery:** VBAT scale 128 with divider 25 gives exactly 5.12 (Betaflight ratio = scale / divider). Calibrate it with a multimeter. Current scale = 10 × the ESC's current-sensor sensitivity in mV/A × 0.51546. For a 400 mV/A output, start at 2062 and calibrate.
 5. **Props off** for all tests until the motor direction and order are confirmed.
 
