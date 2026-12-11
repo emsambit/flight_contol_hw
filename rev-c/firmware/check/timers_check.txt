@@ -68,21 +68,23 @@ M7      PD14   TIM4_CH3     2      Swash 333 Hz   DMA1 S6 / 31 (TIM4_CH3)
 M8      PA15   TIM2_CH1     1      Tail           DMA1 S7 / 18 (TIM2_CH1)
 Beeper  PB0    TIM3_CH3     2      Tone           PWM; DMA unused
 RPM     PA1 TIM5_CH2 AF2 available; stock pulse input absent
-PASS for timer-channel DMA in config.h. The table assumes timer DShot and burst off.
+PASS for timer-channel DMA in config.h. config.h selects timer DShot (DEFAULT_DSHOT_BITBANG OFF) and
+burst off, so the Y verdicts cover this channel-DMA path. Bitbang DShot (dshot_bitbang = ON/AUTO) is not checked.
 
 FIX-029 output/protocol matrix (static; Y = YES, C = CONDITIONAL, N = NO)
 Rule: one rate class per timer. TIM1 = M1-M4, TIM4 = M5-M7, TIM2 = M8 (see tables above).
 
 Rotorflight
   Heli H3 swash + motor tail       YES
-  Heli H3 swash + servo tail       YES
-  Heli H3 + bidir DShot main ESC   YES
-  Heli H4 swash + motor tail       COND: no 4-servo swash type; SWASH_TYPE_THRU + custom mixer rules
+  Heli H3 swash + servo tail       COND: resource remap M8 MOTOR->SERVO
+  Heli H3 + bidir DShot main ESC   COND: resource remap M8 MOTOR->SERVO
+  Heli H4 swash + motor tail       COND: no 4-servo swash type; SWASH_TYPE_THRU + custom mixer rules; resource remap M2 NONE->MOTOR, M8 MOTOR->SERVO
   Heli H4 swash + servo tail       NO: TIM1 would carry ESC+TAIL; one rate per timer
   Quad DShot M1-M4                 NO: helicopter-only mixer
   Hex DShot M1-M6                  NO: helicopter-only mixer
   Octo DShot M1-M8                 NO: helicopter-only mixer
   Quad bidir DShot M1-M4           NO: helicopter-only mixer
+  Hex bidir DShot M1-M6            NO: helicopter-only mixer
   Octo bidir DShot M1-M8           NO: helicopter-only mixer
 
 ArduPilot
@@ -95,6 +97,7 @@ ArduPilot
   Hex DShot M1-M6                  YES
   Octo DShot M1-M8                 YES
   Quad bidir DShot M1-M4           NO: hwdef has BIDIR only on M1 (needs M2, M3, M4)
+  Hex bidir DShot M1-M6            NO: hwdef has BIDIR only on M1 (needs M2, M3, M4, M5, M6)
   Octo bidir DShot M1-M8           NO: hwdef has BIDIR only on M1 (needs M2, M3, M4, M5, M6, M7, M8)
 
 INAV
@@ -107,6 +110,7 @@ INAV
   Hex DShot M1-M6                  YES
   Octo DShot M1-M8                 YES
   Quad bidir DShot M1-M4           NO: 8.0.1 has no bidirectional DShot
+  Hex bidir DShot M1-M6            NO: 8.0.1 has no bidirectional DShot
   Octo bidir DShot M1-M8           NO: 8.0.1 has no bidirectional DShot
 
 Betaflight
@@ -119,6 +123,7 @@ Betaflight
   Hex DShot M1-M6                  YES
   Octo DShot M1-M8                 YES
   Quad bidir DShot M1-M4           YES
+  Hex bidir DShot M1-M6            YES
   Octo bidir DShot M1-M8           YES
 
 PASS: matrix matches the documented FIX-029 table in firmware/README.md.
