@@ -29,9 +29,8 @@
 #include "timer_def.h"
 
 #include "stm32h7xx.h"
-#include "platform/rcc.h"
+#include "drivers/rcc.h"
 #include "drivers/timer.h"
-#include "platform/timer.h"
 
 const timerDef_t timerDefinitions[HARDWARE_TIMER_DEFINITION_COUNT] = {
     { .TIMx = TIM1,  .rcc = RCC_APB2(TIM1),   .inputIrq = TIM1_CC_IRQn},
@@ -72,8 +71,10 @@ const timerHardware_t fullTimerHardware[FULL_TIMER_CHANNEL_COUNT] = {
     DEF_TIM(TIM5, CH4, PA3, 0, 0, 0),
     DEF_TIM(TIM3, CH1, PA6, 0, 0, 0),
     DEF_TIM(TIM3, CH2, PA7, 0, 0, 0),
+
     DEF_TIM(TIM8, CH1N, PA5, 0, 0, 0),
     DEF_TIM(TIM8, CH1N, PA7, 0, 0, 0),
+
     DEF_TIM(TIM13, CH1, PA6, 0, 0, 0),
     DEF_TIM(TIM14, CH1, PA7, 0, 0, 0),
 
@@ -103,19 +104,16 @@ const timerHardware_t fullTimerHardware[FULL_TIMER_CHANNEL_COUNT] = {
     DEF_TIM(TIM4, CH2, PB7, 0, 0, 0),
     DEF_TIM(TIM4, CH3, PB8, 0, 0, 0),
     DEF_TIM(TIM4, CH4, PB9, 0, 0, 0),
+
     DEF_TIM(TIM12, CH1, PB14, 0, 0, 0),
     DEF_TIM(TIM12, CH2, PB15, 0, 0, 0),
-
-    DEF_TIM(TIM8, CH2N, PB0, 0, 0, 0),
-    DEF_TIM(TIM8, CH3N, PB1, 0, 0, 0),
-    DEF_TIM(TIM8, CH2N, PB14, 0, 0, 0),
-    DEF_TIM(TIM8, CH3N, PB15, 0, 0, 0),
 
 // Port C
     DEF_TIM(TIM3, CH1, PC6, 0, 0, 0),
     DEF_TIM(TIM3, CH2, PC7, 0, 0, 0),
     DEF_TIM(TIM3, CH3, PC8, 0, 0, 0),
     DEF_TIM(TIM3, CH4, PC9, 0, 0, 0),
+
     DEF_TIM(TIM8, CH1, PC6, 0, 0, 0),
     DEF_TIM(TIM8, CH2, PC7, 0, 0, 0),
     DEF_TIM(TIM8, CH3, PC8, 0, 0, 0),
@@ -135,6 +133,7 @@ const timerHardware_t fullTimerHardware[FULL_TIMER_CHANNEL_COUNT] = {
     DEF_TIM(TIM1, CH3N, PE12, 0, 0, 0),
     DEF_TIM(TIM1, CH3, PE13, 0, 0, 0),
     DEF_TIM(TIM1, CH4, PE14, 0, 0, 0),
+
     DEF_TIM(TIM15, CH1N, PE4, 0, 0, 0),
     DEF_TIM(TIM15, CH1, PE5, 0, 0, 0),
     DEF_TIM(TIM15, CH2, PE6, 0, 0, 0),
@@ -144,31 +143,26 @@ const timerHardware_t fullTimerHardware[FULL_TIMER_CHANNEL_COUNT] = {
     DEF_TIM(TIM17, CH1, PF7, 0, 0, 0),
     DEF_TIM(TIM16, CH1N, PF8, 0, 0, 0),
     DEF_TIM(TIM17, CH1N, PF9, 0, 0, 0),
-    DEF_TIM(TIM13, CH1,  PF8, 0, 0, 0),
-    DEF_TIM(TIM14, CH1,  PF9, 0, 0, 0),
+
+    DEF_TIM(TIM13, CH1N, PF8, 0, 0, 0),
+    DEF_TIM(TIM14, CH1N, PF9, 0, 0, 0),
 
 // Port H
-    DEF_TIM(TIM5, CH1, PH10, 0, 0, 0),
-    DEF_TIM(TIM5, CH2, PH11, 0, 0, 0),
-    DEF_TIM(TIM5, CH3, PH12, 0, 0, 0),
-    DEF_TIM(TIM8, CH1N, PH13, 0, 0, 0),
-    DEF_TIM(TIM8, CH2N, PH14, 0, 0, 0),
-    DEF_TIM(TIM8, CH3N, PH15, 0, 0, 0),
-    DEF_TIM(TIM12, CH1, PH6, 0, 0, 0),
-    DEF_TIM(TIM12, CH2, PH9, 0, 0, 0),
-
-// Port I
-    DEF_TIM(TIM5, CH4, PI0,  0, 0, 0),
-    DEF_TIM(TIM8, CH4, PI2,  0, 0, 0),
-    DEF_TIM(TIM8, CH1, PI5,  0, 0, 0),
-    DEF_TIM(TIM8, CH2, PI6,  0, 0, 0),
-    DEF_TIM(TIM8, CH3, PI7,  0, 0, 0),
+// Port H is not available for LPQFP-100 or 144 and TFBGA-100 package
+//    DEF_TIM(TIM12, CH1, PH6, 0, 0, 0),
+//    DEF_TIM(TIM12, CH2, PH9, 0, 0, 0),
+//    DEF_TIM(TIM5, CH1, PH10, 0, 0, 0),
+//    DEF_TIM(TIM5, CH2, PH11, 0, 0, 0),
+//    DEF_TIM(TIM5, CH3, PH12, 0, 0, 0),
+//    DEF_TIM(TIM8, CH1N, PH13, 0, 0, 0),
+//    DEF_TIM(TIM8, CH2N, PH14, 0, 0, 0),
+//    DEF_TIM(TIM8, CH3N, PH15, 0, 0, 0),
 };
 #endif
 
-uint32_t timerClockFromInstance(const timerResource_t *tim)
+
+uint32_t timerClock(TIM_TypeDef *tim)
 {
-    const TIM_TypeDef *tim_ptr = (const TIM_TypeDef *)tim;
     int timpre;
     uint32_t pclk;
     uint32_t ppre;
@@ -179,7 +173,7 @@ uint32_t timerClockFromInstance(const timerResource_t *tim)
     // "Ratio between clock timer and pclk"
     // (Tables are the same, just D2 or CD difference)
 
-#if defined(STM32H743xx) || defined(STM32H750xx) || defined(STM32H753xx) || defined(STM32H723xx) || defined(STM32H725xx) || defined(STM32H730xx)  || defined(STM32H735xx) || defined(STM32H757xx)
+#if defined(STM32H743xx) || defined(STM32H750xx) || defined(STM32H723xx) || defined(STM32H725xx) || defined(STM32H730xx)
 #define PERIPH_PRESCALER(bus) ((RCC->D2CFGR & RCC_D2CFGR_D2PPRE ## bus) >> RCC_D2CFGR_D2PPRE ## bus ## _Pos)
 #elif defined(STM32H7A3xx) || defined(STM32H7A3xxQ)
 #define PERIPH_PRESCALER(bus) ((RCC->CDCFGR2 & RCC_CDCFGR2_CDPPRE ## bus) >> RCC_CDCFGR2_CDPPRE ## bus ## _Pos)
@@ -187,7 +181,7 @@ uint32_t timerClockFromInstance(const timerResource_t *tim)
 #error Unknown MCU type
 #endif
 
-    if (tim_ptr == TIM1 || tim_ptr == TIM8 || tim_ptr == TIM15 || tim_ptr == TIM16 || tim_ptr == TIM17) {
+    if (tim == TIM1 || tim == TIM8 || tim == TIM15 || tim == TIM16 || tim == TIM17) {
         // Timers on APB2
         pclk = HAL_RCC_GetPCLK2Freq();
         ppre = PERIPH_PRESCALER(2);
@@ -209,10 +203,5 @@ uint32_t timerClockFromInstance(const timerResource_t *tim)
     return pclk * periphToKernel[index];
 
 #undef PERIPH_PRESCALER
-}
-
-uint32_t timerClock(const timerHardware_t *timHw)
-{
-    return timerClockFromInstance(timHw->tim);
 }
 #endif

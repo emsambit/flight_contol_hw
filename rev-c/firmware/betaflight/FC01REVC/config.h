@@ -108,7 +108,7 @@
     TIMER_PIN_MAP( 6, PD14, 1, 6) \
     TIMER_PIN_MAP( 7, PA15, 1, 7) \
     TIMER_PIN_MAP( 8, PB0 , 2, -1)
-// beeper: PB0 timer occurrences in Betaflight's H7 table are TIM1_CH2N (1), TIM3_CH3 (2), TIM8_CH2N (3); confirm with `timer` in the CLI
+// beeper: PB0 timer occurrences in Betaflight's H7 table are TIM1_CH2N (1) and TIM3_CH3 (2) in 4.5.2; confirm with `timer` in the CLI
 
 #define ADC1_DMA_OPT        8
 

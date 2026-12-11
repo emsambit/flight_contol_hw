@@ -44,10 +44,10 @@ def require(condition, message):
 # No check in this file models every way C source can change a value: a local #include, a nested macro or a compiler
 # macro can make the real build differ from what is read here. So the audited files are pinned: LF-normalised SHA-256
 # of content that was preprocessed with each firmware's own build flags and compared row by row with this check's
-# output (records/WP07/w5r7). To change a pinned file follow "Changing a pinned file" in firmware/README.md.
+# output (records/WP07/w5r7). The ArduPilot definitions are pinned to their audited source bytes. To change a pinned file follow "Changing a pinned file" in firmware/README.md.
 # There is no option or environment variable that skips or updates the pins.
 PINS = {
-    "betaflight/FC01REVC/config.h": "723add123bac922c0887de4158dd246fcbacfc1aa021a7f64f3b8fc97f47b638",
+    "betaflight/FC01REVC/config.h": "5796e4dea58f7fe746dd103cec00e032c3b4902c7768b2bd46145b6b5f85ddb2",
     "rotorflight/FC01REVC/target.h": "12794450eda0862b1c07217305f742f6a4801e4c5a8c9830f370dcc58d05f777",
     "rotorflight/FC01REVC/target.c": "f4a869784aca33f0c2f638e729bc8ea90a11e8bc1eeb5977e4daa2334bd8aaf8",
     "rotorflight/FC01REVC/config.c": "9b5ed3c419f2868359acd38df52cb851e46b5b369396a9c3d7951217a188ec15",
@@ -56,11 +56,13 @@ PINS = {
     "inav/FC01REVC/target.c": "13542cc9971fa7ac9d38069b49e4cc681f0cc100adb2b1f1be150fe126c21601",
     "inav/FC01REVC/config.c": "d55516e85ddc4dae19bee56e33350ba9ee07e0737b8ad0c37ba58dfc10e6b914",
     "inav/FC01REVC/CMakeLists.txt": "ec2a9d5987ddbea67096d6d6ff4f9d468662aa01845741254b1da46640d88946",
-    "check/ref/betaflight-timer_stm32h7xx.c": "b3aa69797fd8e8b8ac5662c4a66c72dc3bfbfd9a5903d63a771e01af8c814ff9",
+    "ardupilot/FC01REVC/hwdef.dat": "9db5659f35a8a00c00464702a0832275d61182ded85cfb07ef6cd9c4812d859c",
+    "ardupilot/FC01REVC/hwdef-bl.dat": "6b74c2ef0a1528103e2d90be564e0f7067f880dc19011a2c689b7671fda5f4a5",
+    "check/ref/betaflight-timer_stm32h7xx.c": "4219553a96e5eb88bfebd87da7cfc1bcb6c4b8b18d3aa295ebda65a17da12b58",
 }
 # Every file in these folders is copied into the firmware tree and is on the compiler's include path, so a file that
 # is not pinned (for example a local platform.h) is refused too. Only this README, which no build reads, is exempt.
-PINNED_FOLDERS = ("betaflight/FC01REVC", "rotorflight/FC01REVC", "inav/FC01REVC")
+PINNED_FOLDERS = ("betaflight/FC01REVC", "rotorflight/FC01REVC", "inav/FC01REVC", "ardupilot/FC01REVC")
 UNPINNED = {"betaflight/FC01REVC/README.md"}
 BETAFLIGHT_CONFIG = "betaflight/FC01REVC/config.h"
 BETAFLIGHT_TIMERS = "check/ref/betaflight-timer_stm32h7xx.c"
