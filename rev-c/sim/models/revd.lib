@@ -1,0 +1,128 @@
+* FC-01 Rev D simulation models for ngspice (KiCad 10.0.8 ngspice-46). NOT vendor models: hand-written from the cited
+* datasheet values. WP08 wave 4, Claude subagent, 2026-12-10. Every assumption is marked ASSUMED.
+* Sources (local copies under fixer_hw_flc/records/WP02/_cache and records/WP04/_cache, not in this repo):
+*   [S70]  TI TPS63070/TPS630701 SLVSC58B (June 2016, rev. March 2019): 7.1, 7.3, 7.5, 8.4.4, 8.4.9
+*   [S2553] TI TPS2553 SLVS841G (Nov 2008, rev. Oct 2026): 6.5 current limit, rDS(on), tIOS; IOS at 56.2 k per CR-WP02-03 r2
+*   [S2051] TI TPS2051C ZHCS443G (= SLVSAU6, rev. July 2013): IOS 0.5 A-rated row 0.65 / 0.85 / 1.05 A
+*   [AOS]  AOS AO3401A Rev 3.1 (Dec 2023): RDS(on) < 50 / 60 / 85 mOhm at VGS -10 / -4.5 / -2.5 V; Crss 55 pF typ
+*   [UMW]  UMW AO3401A (UTD Semiconductor, Nov 2024) p. 2: RDS(on) <= 50 / 65 / 120 mOhm at -10 / -4.5 / -2.5 V,
+*          VGS(th) -0.4..-1.3 V, Ciss 954 / Coss 115 / Crss 77 pF typ
+*   [SB]   Samsung CL31A226KAHNNNE characteristics sheet p. 1 sec. 3(3) (typical DC bias, 120 Hz 0.5 Vrms), as quoted in
+*          CR-WP03-06: about -40 % at 5 V and -68 % at 10 V
+*   [S]    Samsung CL31A226KAHNNNE reference sheet (2024-05-09): 22 uF +-10 %, 25 V, X5R
+*   [FR]   Panasonic FR series (07 Mar. 2016 sheet): EEUFR1C102 1000 uF +-20 %, 16 V, 0.028 ohm max impedance at
+*          100 kHz / 20 C, 1790 mA rms; endurance capacitance change within +-25 %; tan d 0.16 + 0.02 (120 Hz)
+*   [TVS]  Littelfuse SMF series rev. JC 2023-11-02 (SMF9.0CA): see SMF9V0CA in fc01c_power.lib (reused unchanged)
+
+* ------------------------------------------------------------------------------------------------------------------
+* TPS630701 averaged buck-boost, fixed 5.0 V [S70]. Cycle-averaged: no switching ripple.
+*  start-up:  the device starts only when VIN >= vstart (default 3.0 V = [S70] 7.5 "VIN for start-up, Vout < 3.0 V");
+*             once running it keeps running down to the falling UVLO uvlo_f (1.7 / 1.85 / 1.95 V, [S70] 7.5).
+*  soft start: input current limited to iss (typ 1 A, [S70] 8.4.4; max not specified -> swept) until VOUT first
+*             reaches the PG rising threshold (96 %, [S70] 7.5); then IIN,max ilim (3.05 / 3.6 / 4.15 A [S70] 7.5,
+*             specified at VIN 5 V, VOUT 6.5 V: ASSUMED to hold at low VIN).
+*  output capability: IOUT <= eta * IIN,lim * VIN / VOUT (average current limit on the input side).
+*  eta: flat (ASSUMED 0.80, WP02 FIX-003 analysis; the [S70] Fig. 38-40 curves could not be read in this environment).
+*  PI regulation and modulator lag as in TPS63061_AVG (fc01c_power.lib), ASSUMED.
+* Pins: VIN EN VOUT GND ; extra node-free outputs: none
+.subckt TPS630701_AVG VIN EN VOUT GND
++ params: eta=0.80 ilim=3.05 iss=1.0 uvlo_f=1.85 vstart=3.0 vref=5.0 kp=10 fz=5k
+.param ki={kp*6.2832*fz}
+* run latch: threshold vstart while off, uvlo_f while on (RC-filtered state, 1 us)
+B_uv uvr GND V = 0.5*(1+tanh((V(VIN,GND)-({uvlo_f}+({vstart}-{uvlo_f})*(1-V(uvf))))/0.01))
+R_uvf uvr uvf 1k
+C_uvf uvf GND 1n
+B_ok ok GND V = V(uvf)*0.5*(1+tanh((V(EN,GND)-0.8)/0.02))
+* soft-start flag: latches high when VOUT first exceeds 96 % (4.8 V); cleared when the converter is off
+B_pgs pgr GND V = V(ok)>0.5 ? max(V(pgf), 0.5*(1+tanh((V(VOUT,GND)-0.96*{vref})/0.01))) : 0
+R_pgf pgr pgf 1k
+C_pgf pgf GND 1n
+B_il il GND V = {iss}+({ilim}-{iss})*V(pgf)
+B_imax imax GND V = {eta}*V(il)*max(V(VIN,GND),0)/max(V(VOUT,GND),0.5)
+B_e e GND V = {vref}-V(VOUT,GND)
+C_i vi GND 1
+B_int GND vi I = V(ok)*{ki}*V(e)*(V(e)>0 ? (V(vi)<V(imax) ? 1 : 0) : (V(vi)>0 ? 1 : 0)) - (1-V(ok))*V(vi)*1e3
+B_cmd cmd GND V = V(ok)*min(max(V(vi)+{kp}*V(e),0),V(imax))
+R_lag cmd io 1k
+C_lag io GND 1n
+B_out GND VOUT I = max(V(io),0)
+B_in VIN GND I = max(V(VOUT,GND),0)*max(V(io),0)/({eta}*max(V(VIN,GND),0.5)) + 60u*V(ok)
+R_leak VOUT GND 1.5Meg
+.ends TPS630701_AVG
+
+* ------------------------------------------------------------------------------------------------------------------
+* USB-type current-limited switch (TPS2553 / TPS2051C), static model:
+*   I(IN->OUT) = ios * tanh(Vds / (ron * ios)) for Vds > 0 (no reverse current: reverse blocking ASSUMED ideal).
+*   Gives ron at light load and a constant-current limit ios. The short-circuit response transient (tIOS 2 us typ
+*   [S2553]) and thermal cycling are NOT modelled (bounded analytically in RESULTS_revd.md).
+* Pins: IN OUT GND
+.subckt ISW_CL IN OUT GND params: ron=0.1 ios=0.468
+B_sw IN OUT I = {ios}*tanh(max(V(IN,OUT),0)/({ron}*{ios}))
+R_off IN OUT 10Meg
+.ends ISW_CL
+
+* ------------------------------------------------------------------------------------------------------------------
+* AO3401A P-channel MOSFET, VDMOS fits. PAO3401 (= fc01c_power.lib, typical) is kept for reference.
+*   TYP: unchanged archived fit (fc01c_power.lib PAO3401). Check deck (revd_sim.py dccheck): 32.9 / 46.8 / 75.2 mOhm at
+*        VGS -10 / -4.5 / -2.5 V; Ciss 601 pF, Crss 50.8 pF at VDS -15 V, 1 MHz (the old header's "Crss ~ 75 pF" is not what
+*        the fit gives).
+*   CGD55: TYP channel with capacitances refit to [AOS] typ: Ciss 644 pF (645), Crss 54.1 pF (55) at VDS -15 V, 1 MHz.
+*   MAX/HOT capacitances refit to [UMW] typ: Ciss 950 pF (954), Crss 74.3 pF (77).
+*   MAX: fitted to the worse of [AOS]/[UMW] 25 C maxima = [UMW] 65 mOhm at -4.5 V and 120 mOhm at -2.5 V, with
+*        VGS(th) at its maximum magnitude 1.3 V [UMW]: Rfix + 1/(Kp (|VGS| - 1.3)) -> Kp = 9.47, Rfix = 0.032 ohm.
+*        Check deck: 44.3 / 66.4 / 124.7 mOhm at -10 / -4.5 / -2.5 V (targets <= 50 / 65 / 120: +2.1 % and +3.9 %, inside
+*        the CR-WP02-05 +-5 % acceptance).
+*   HOT: MAX x 1.40 for TJ 100 C. ASSUMED factor: the [AOS]/[UMW] normalized RDS(on)-vs-TJ figures could not be read
+*        in this environment (UNKNOWN); 1.40 is a bounding assumption to be replaced by the figure value.
+* Pins: D G S
+.subckt AO3401A_TYP D G S
+M1 D G S PAO3401T
+.model PAO3401T VDMOS(pchan Vto=-0.9 Kp=12.5 Rd=0.012 Rs=0.012 Rg=5 lambda=0.01 Cgs=550p Cgdmax=250p Cgdmin=40p A=0.5
++ Cjo=300p Is=1e-11 N=1.1 Rb=0.02 BV=32)
+.ends AO3401A_TYP
+.subckt AO3401A_CGD55 D G S
+M1 D G S PAO3401C
+.model PAO3401C VDMOS(pchan Vto=-0.9 Kp=12.5 Rd=0.012 Rs=0.012 Rg=6 lambda=0.01 Cgs=590p Cgdmax=250p Cgdmin=43.5p A=0.5
++ Cjo=300p Is=1e-11 N=1.1 Rb=0.02 BV=32)
+.ends AO3401A_CGD55
+.subckt AO3401A_MAX D G S
+M1 D G S PAO3401M
+.model PAO3401M VDMOS(pchan Vto=-1.3 Kp=9.47 Rd=0.016 Rs=0.016 Rg=6 lambda=0.01 Cgs=877p Cgdmax=330p Cgdmin=60.5p A=0.5
++ Cjo=300p Is=1e-11 N=1.1 Rb=0.02 BV=32)
+.ends AO3401A_MAX
+.subckt AO3401A_HOT D G S
+M1 D G S PAO3401H
+.model PAO3401H VDMOS(pchan Vto=-1.3 Kp=6.764 Rd=0.0224 Rs=0.0224 Rg=6 lambda=0.01 Cgs=877p Cgdmax=330p Cgdmin=60.5p A=0.5
++ Cjo=300p Is=1e-11 N=1.1 Rb=0.02 BV=32)
+.ends AO3401A_HOT
+
+* ------------------------------------------------------------------------------------------------------------------
+* CL31A226KAHNNNE 22 uF 25 V X5R 1206 with DC bias, charge-based (Q(V) = integral C(V) dV), [SB]/[S].
+* Fractional change f(u), u = |V| (piecewise-linear through the [SB] anchors, linear extrapolation above 10 V,
+* floor -85 % ASSUMED): 0 at 0 V, -40 % at 5 V, -68 % at 10 V, -85 % from 13.04 V.
+*   C(6 V) = 11.97 uF, C(8.4 V) = 9.01 uF, C(9 V) = 8.27 uF  (CR-WP03-06 table: 12.0 / 9.0 / 8.3 uF)
+* k scales the whole curve: corners in revd_sim.py (typ 1.0, hi 1.10, lo 0.727 = 0.90 tol x 0.85 X5R temp x 0.95 aging
+* ASSUMED). esr / esl: ASSUMED corners (maker data UNKNOWN).
+* Pins: A B
+.subckt MLCC_CL31A226 A B params: k=1 esr=3m esl=1n
+* charge-based: auxiliary node QV carries Q(V)/1uF (V); the current into a linear 1 uF is dQ/dt, mirrored into n2-B by F1
+.param c0={22u*k}
+L1 A n1 {esl}
+R1 n1 n2 {esr}
+BQ QV 0 V = {c0/1u}*(V(n2,B)>=0 ? 1 : -1)*(abs(V(n2,B))<=5 ? abs(V(n2,B))-0.04*abs(V(n2,B))**2 : (abs(V(n2,B))<=10 ? 4+0.6*(abs(V(n2,B))-5)-0.028*(abs(V(n2,B))-5)**2 : (abs(V(n2,B))<=13.0357 ? 6.3+0.32*(abs(V(n2,B))-10)-0.028*(abs(V(n2,B))-10)**2 : 7.01429+0.15*(abs(V(n2,B))-13.0357))))
+VQ QV QS 0
+CQ QS 0 1u
+F1 n2 B VQ 1
+R2 n2 B 100Meg
+.ends MLCC_CL31A226
+
+
+* ------------------------------------------------------------------------------------------------------------------
+* EEUFR1C102 (installer bulk cap across J17) [FR]: C, ESR, lead loop (ESL + lead R) as parameters (corners in revd_sim.py).
+* Pins: A B
+.subckt EEUFR1C102 A B params: c=1000u esr=28m esl=15n rlead=4m
+L1 A n1 {esl}
+R1 n1 n2 {esr+rlead}
+C1 n2 B {c}
+R2 n2 B 1Meg
+.ends EEUFR1C102

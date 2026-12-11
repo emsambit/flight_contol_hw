@@ -5,6 +5,7 @@ FC-01 Rev C simulation reproduction runner (WP08 / FIX-009).
   pwsh -NoProfile -File rev-c/sim/run_repro.ps1 -Case heli -R3 20k               # 7 heli scenarios + analysis, R3 as archived
   pwsh -NoProfile -File rev-c/sim/run_repro.ps1 -Case heli -R3 41.2k             # same with the pinned R3 = 41.2 kOhm
   pwsh -NoProfile -File rev-c/sim/run_repro.ps1 -Case all                        # power + heli(20k) + heli(41.2k)
+  pwsh -NoProfile -File rev-c/sim/run_repro.ps1 -Case revd                       # Rev D corrective cases (revd/revd_sim.py, wave 4)
 
 Optional: -Copper <copper.json> replaces copper_fab.json (FC01_COPPER), -Tag <name> sets the output folder name,
 -Scenarios <name,...> limits the run. Results go to rev-c/sim/out_repro/<tag>/ (git-ignored); each run writes
@@ -13,7 +14,8 @@ Requires KiCad 10.0.8 (kicad-cli.exe, python.exe with numpy, ngspice.dll) at $en
 or the folder given in FC01_KICAD_HOME.
 #>
 param(
-    [ValidateSet('power', 'heli', 'all')] [string] $Case = 'all',
+    [ValidateSet('power', 'heli', 'all', 'revd')] [string] $Case = 'all',
+    [int] $Jobs = 0,
     [ValidateSet('20k', '41.2k')] [string] $R3 = '20k',
     [string] $Copper = '',
     [string] $Tag = '',
@@ -33,7 +35,11 @@ function Invoke-Case([string] $kind, [string] $r3, [string] $tag) {
     $env:FC01_R3 = $r3
     if ($Copper) { $env:FC01_COPPER = (Resolve-Path -LiteralPath $Copper).Path } else { Remove-Item Env:FC01_COPPER -ErrorAction SilentlyContinue }
     $steps = @()
-    if ($kind -eq 'power') {
+    if ($kind -eq 'revd') {
+        $steps += , (@('revd/revd_sim.py', 'all') + $(if ($Jobs -gt 0) { @('--jobs', "$Jobs") } else { @() }) + $(if ($Scenarios) { @('--only', ($Scenarios -join ',')) } else { @() }))
+        $outDir = $root
+        $keys = @('RESULTS_revd.md', 'results_revd.json', 'checks_power.csv', 'checks_heli.csv', 'checks_inrush.csv')
+    } elseif ($kind -eq 'power') {
         $steps += , (@('fc01c_power_sim.py') + $Scenarios)
         $outDir = Join-Path $root 'out_fab'
         $keys = @('results.md', 'results.json')
@@ -72,6 +78,7 @@ function Invoke-Case([string] $kind, [string] $r3, [string] $tag) {
 
 $codes = @()
 if ($Case -in 'power', 'all') { $codes += Invoke-Case 'power' '20k' $(if ($Tag) { $Tag } else { 'power_fab' }) }
+if ($Case -eq 'revd') { $codes += Invoke-Case 'revd' '41.2k' $(if ($Tag) { $Tag } else { 'revd' }) }
 if ($Case -eq 'heli') { $codes += Invoke-Case 'heli' $R3 $(if ($Tag) { $Tag } else { "heli_r3_$R3" }) }
 if ($Case -eq 'all') { foreach ($r in '20k', '41.2k') { $codes += Invoke-Case 'heli' $r "heli_r3_$r" } }
 if ($codes | Where-Object { $_ -ne 0 }) { exit 1 }

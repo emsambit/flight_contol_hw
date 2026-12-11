@@ -94,3 +94,28 @@ None of the device models is a vendor SPICE model. Each is hand-written from the
 | Battery, harness, ESC, BEC, servo, MLCC DC-bias | inline in the scripts (`SCEN`, `LOADS`, `DERATE`) | assumptions with the basis written next to each value; Codex task K `task-k/loads.md` | — |
 
 The UNKNOWN entries are model-provenance gaps for the verifier and WP04/WP05 (datasheet revision per part).
+
+## Rev D corrective simulations (WP08 wave 4, Claude subagent, 2026-12-10)
+
+Run on candidate `rev-d` @ b2ed7c3 (board LF SHA-256 `95de4dc0…e76c4`, netlist WP05 r2 `531b5cbf…`); the copper extraction gives identical pair resistances on the final board 0b1b785 (`c20c5f3a…31b3`, pours refilled; tracks + vias only). One command, from the
+repository root (PowerShell 7, KiCad 10.0.8 as above):
+
+    pwsh -NoProfile -File rev-c/sim/run_repro.ps1 -Case revd [-Jobs 14] [-Scenarios <name-substring,...>]
+
+Output: `rev-c/sim/out_repro/revd/` (git-ignored): `RESULTS_revd.md`, `results_revd.json`, `checks_{power,heli,inrush}.csv`,
+`decks/*.cir` (every ngspice deck as run), `out/*.npz|_extremes.json|.log`, `run.json` (commands, exit codes, SHA-256).
+The committed summary of the run is `revd/RESULTS_revd.md`.
+
+| Path | What it is |
+|---|---|
+| `revd/revd_sim.py` | Rev D case generator and runner: plain ngspice decks (no KiCad schematic step), run in KiCad's `ngspice.dll`. Groups `dccheck`, `power` (CR-WP02-03 r2 P1–P7), `inrush` (CR-WP03-03 r3 source connection), `heli` (CR-WP03-03 r2/r3 H0/H1/H2 and the ENG-04 bank matrix) |
+| `revd/revd_report.py` | Checks against the proposed criteria; reuses `heli_analyse.py` for the signal-side checks |
+| `revd/extract_copper_revd.py` | Rev D pin map for the `extract_copper.py` solver (functions loaded from that file unchanged) |
+| `revd/copper_revd_b2ed7c3.json` | Its output on the b2ed7c3 board (tracks + vias; pours not credited) |
+| `revd/missing_partial.py` | For heli cases that abort ("Timestep too small"): re-runs to 20 us before the abort and reports the J17 excursion (lower bound); run automatically by `revd_sim.py heli/all` |
+| `revd/c12_loop_estimate.py` | Analytic bound of the added U3 input-loop inductance with C12 as built (D-16 option B); not a simulation |
+| `models/revd.lib` | TPS630701 averaged, current-limit switch (TPS2553 / TPS2051C), AO3401A TYP/CGD55/MAX/HOT, CL31A226 charge-based DC-bias model, EEUFR1C102 |
+
+The heli decks reuse `heli_system_sim.py` `build()` (pack, ESC, BEC, servos, harness, signal side) unchanged and replace
+its Rev C board section; the 35d6a54 reproduction commands above are unaffected (no existing script or model changed;
+`run_repro.ps1` only gained the `revd` case). Results are simulation only (GOV-008).
