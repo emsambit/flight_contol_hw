@@ -28,10 +28,13 @@ def cold5(rows, n, c, t, d):
     if ts is not None:
         t3 = first((t > ts) & (p5 >= 3.0), t, t[-1]); vmin = float(vin[(t >= ts) & (t <= t3)].min())
     pg = bool((pgf > 0.5).any()); up = first(m3 >= 3.0, t)
-    tfull = first(d["bt"] >= 0.99, t) if "bt" in d else 0.0
+    full = d["p5v_ports"] >= 4.0  # port load law reaches its requested current at 4 V
+    if "bt" in d:
+        full &= d["bt"] >= 0.99
+    tfull = first(full, t)
     chk(rows, n, "U10 VIN min from start until VOUT >= 3.0 V (V)", vmin, ">=", 3.0, f"{S70} VIN for start-up (Vout < 3.0 V) 3.0 V min")
     chk(rows, n, "U10 PG level 4.8 V reached (1 = yes)", float(pg), ">=", 1, f"{S70} 8.4.4: soft-start limit until PG")
-    chk(rows, n, "full load applied (1 = yes)", float(tfull is not None), ">=", 1, "the boot timer ran out, so the full load was really tested")
+    chk(rows, n, "full load applied (1 = yes)", float(tfull is not None), ">=", 1, "port rail reached full-load voltage after any boot timer expired")
     chk(rows, n, "+5V min 20-25 ms (V)", p5[end].min(), ">=", 4.5, "CR-WP02-03 r2 P1: +5V >= 4.5 V")
     chk(rows, n, "+3V3 min 20-25 ms (V)", m3[end].min(), ">=", 3.0, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
     chk(rows, n, "+3V3 max (V)", m3.max(), "<=", 3.6, "CR-WP02-03 r2 P1: +3V3 3.0-3.6 V")
@@ -93,7 +96,7 @@ def cold_matrix(meas, g):
 def cold_cases(meas):
     """Report every planned cold-start case, including cases without complete output."""
     rows = []
-    for name, case in rs.power_cases().items():
+    for name in rs.power_cases():
         if not name.startswith(rs.P1_W5):
             continue
         m = meas.get(name)
