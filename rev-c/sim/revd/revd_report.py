@@ -24,9 +24,15 @@ def cold5(rows, n, c, t, d):
     vin, p5, m3, ok, pgf = d["vbat_u10"], d["p5v"], d["mcu3v3"], d["xu10.ok"] > 0.5, d["xu10.pgf"]
     end = t >= 20e-3; ts = first(ok, t)
     m = dict(started=ts is not None)
-    vmin = None
+    vmin = battery_min = None
     if ts is not None:
-        t3 = first((t > ts) & (p5 >= 3.0), t, t[-1]); vmin = float(vin[(t >= ts) & (t <= t3)].min())
+        t3 = first((t > ts) & (p5 >= 3.0), t, t[-1])
+        startup = (t >= ts) & (t <= t3)
+        vmin = float(vin[startup].min())
+        # In the cold deck, R101 is the only element between the ideal source and the battery terminal.
+        # Current continuing through L101 is therefore the same branch current.
+        emf = np.interp(t[startup], [0.0, 10e-6, 11e-6], [0.0, 0.0, c["vb"]])
+        battery_min = float((emf - c["rint"] * d["ll101#branch"][startup]).min())
     pg = bool((pgf > 0.5).any()); up = first(m3 >= 3.0, t)
     full = d["p5v_ports"] >= 4.0  # port load law reaches its requested current at 4 V
     if "bt" in d:
@@ -43,7 +49,7 @@ def cold5(rows, n, c, t, d):
     r = rows[-7:]
     m.update(pg=pg, vin_start_ok=r[0]["result"] == "PASS", starts=all(x["result"] == "PASS" for x in r[1:]),
              t_pg_ms=None if not pg else round(first(pgf > 0.5, t) * 1e3, 3), t_3v3_ms=None if up is None else round(up * 1e3, 3),
-             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, p5v_min_end=float(p5[end].min()))
+             t_full_ms=None if tfull is None else round(tfull * 1e3, 3), vin_min_start=vmin, battery_min_start=battery_min, p5v_min_end=float(p5[end].min()))
     return m
 
 SRC_NAME = {"F25C": "25 C curve", "Fm40C": "-40 C curve", "F125C": "125 C curve", "ASSUMED": "0.8 A x 0.80 (ASSUMED)"}
@@ -102,8 +108,10 @@ def cold_cases(meas):
         m = meas.get(name)
         vin = None if m is None else m["vin_min_start"]
         vin_result = "UNKNOWN" if vin is None else ("YES" if vin < 3.0 else "NO")
+        battery = None if m is None else m["battery_min_start"]
         rows.append(dict(case=name, start="NO OUTPUT" if m is None else ("PASS" if m["starts"] else "FAIL"),
                          vin_below_3V0=vin_result, vin_min_V=None if vin is None else f"{vin:.6f}",
+                         battery_terminal_min_V=None if battery is None else f"{battery:.6f}",
                          pg_ms=None if m is None else m["t_pg_ms"],
                          full_load_ms=None if m is None else m["t_full_ms"]))
     return rows
@@ -329,7 +337,7 @@ def main(group="all"):
             md += [
                 "Wave-5 P1 start results cover PG, full-load application and rail checks. U10 VIN compliance is reported separately.",
                 "Legacy P1 results retain the immediate load ramp for comparison and do not establish the Rev D cold-start outcome.",
-                "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up.",
+                "Case voltages are source EMF ahead of Rint, so these are sensitivity runs. Rev D SPEC defines the 3.3 V floor at the battery under load at power-up. The case table gives the minimum loaded battery-terminal voltage over the same startup window as U10 VIN.",
                 "The wave-5 verifier's gated runs included 360 mA of port load. The 5/25/50% settings applied to the board-side load.",
                 "",
             ]
