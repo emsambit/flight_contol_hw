@@ -395,7 +395,7 @@ def design():
     # PS/SYNC polarity is inverted against the TPS63061 (low = forced PWM). Extra VIN/VOUT capacitors (C60-C62) and the EN
     # resistor (R41) are appended at the end of design() so existing references keep their numbers.
     part("U10", "TPS630701", "TPS630701RNMR", "FC01C_Packages:TI_RNM0015A_VQFN-HR-15_2.5x3mm", "TPS630701RNMR",
-         {"1": G, "2": None, "3": "BB_VAUX", "4": G, "5": "+5V", "6": None, "7": "+5V", "8": "+5V", "9": "BB_L2", "10": G,
+         {"1": G, "2": "PORT_EN", "3": "BB_VAUX", "4": G, "5": "+5V", "6": None, "7": "+5V", "8": "+5V", "9": "BB_L2", "10": G,
           "11": "BB_L1", "12": "VBAT", "13": "VBAT", "14": "BB_EN", "15": G}, "5v")
     part("L1", "L", "1.0 uH", "Inductor_SMD:L_Coilcraft_XxL4020", "XFL4020-102MEC", {"1": "BB_L1", "2": "BB_L2"}, "5v")   # kept: SLVSC58B Table 5 (CR-WP02-01 r2)
     for _ in range(2): cap("VBAT", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "5v")   # U10 input: 0805 22 uF/25 V keeps ~2x the 10 uF part's capacitance at 8.4 V bias (same land)
@@ -554,9 +554,9 @@ def design():
     # ---- fabrication review 2026-12-05 (new parts last so existing C/R references keep their numbers)
     # 5 V peripheral ports (J7 RX, J8 GPS, J9 UART8) behind a current-limited switch: a shorted port cable can no longer pull down
     # +5V and brown out the 3.3 V domain. CR-WP02-01 r2 (D-03 a): TPS2553 constant-current, RILIM 56.2 k -> 417-526 mA
-    # (SLVS841G Eq. 1-3); R_ILIM is R42 (appended at the end of design()). EN (active high) tied to +5V (always on); /FAULT unused.
+    # (SLVS841G Eq. 1-3); R_ILIM is R42 (appended at the end of design()). EN (active high) driven by U10 PG via PORT_EN (ENG-01 option B); /FAULT unused.
     part("U13", "TPS2553DBV", "TPS2553DBVR", "Package_TO_SOT_SMD:SOT-23-6", "TPS2553DBVR",
-         {"1": "+5V", "2": G, "3": "+5V", "4": None, "5": "BB_ILIM", "6": "+5V_PORTS"}, "ports")
+         {"1": "+5V", "2": G, "3": "PORT_EN", "4": None, "5": "BB_ILIM", "6": "+5V_PORTS"}, "ports")   # EN from U10 PG (ENG-01 option B)
     cap("+5V", G, *C100N, "ports")                     # C57: IN bypass at U13 (kept, CR-WP02-01 r2)
     cap("+5V_PORTS", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "ports")   # C58: port bulk (kept, CR-WP02-01 r2), inside the switch's current limit at turn-on
     # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
@@ -590,6 +590,11 @@ def design():
     # on the as-integrated bank (CR-WP03-03 r3, WP08). C15/C16 and D6 (SMF9.0CA, CR-WP03-01 r2 section 2) are unchanged.
     cap("SERVO_V", G, *C22U_16, "outputs")   # C63 = J17 MLCC spot A (CR-WP03-06)
     cap("SERVO_V", G, *C22U_16, "outputs")   # C64 = J17 MLCC spot B (CR-WP03-06)
+    # ENG-01 option B (2026-12-12, owner delegated the choice to WP00 per small-UAV practice: peripheral rails stay off until
+    # the main regulator reports power good). U13 EN (active high, VIH 1.1 V / VIL 0.66 V, max 6.5 V, TI SLVS841G) was tied to
+    # +5V; it now follows U10 PG (open drain, held low until VOUT is regulated, VOL <= 0.4 V at 1 mA, leakage 0.2 uA, pull-up to
+    # any voltage up to the VOUT rating, TI SLVSC58B 8.4.3). 100 k to +5V: 50 uA when PG is low.
+    res("+5V", "PORT_EN", "100 k", "R0402", "RC0402FR-07100KL", "ports")   # R_PG pull-up
     # ---- test points
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")

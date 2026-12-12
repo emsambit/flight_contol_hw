@@ -1711,6 +1711,18 @@
   "value": "56.2 k 1%",
   "variant": ""
  },
+ "R43": {
+  "dnp": false,
+  "fp": "Resistor_SMD:R_0402_1005Metric",
+  "manufacturer": "YAGEO",
+  "mpn": "RC0402FR-07100KL",
+  "pins": {
+   "1": "+5V",
+   "2": "PORT_EN"
+  },
+  "value": "100 k",
+  "variant": ""
+ },
  "R5": {
   "dnp": false,
   "fp": "Resistor_SMD:R_0402_1005Metric",
@@ -1950,7 +1962,7 @@
    "13": "VBAT",
    "14": "BB_EN",
    "15": "GND",
-   "2": null,
+   "2": "PORT_EN",
    "3": "BB_VAUX",
    "4": "GND",
    "5": "+5V",
@@ -2017,7 +2029,7 @@
   "pins": {
    "1": "+5V",
    "2": "GND",
-   "3": "+5V",
+   "3": "PORT_EN",
    "4": null,
    "5": "BB_ILIM",
    "6": "+5V_PORTS"
