@@ -1,8 +1,8 @@
-FC-01 flight controller, revision D (board marking "FC-01 D 2026-12"). Board file FC01-RevC.kicad_pcb, LF SHA-256 c20c5f3af8aec687d485dded4123fe4b86fbd8dab6c33db5f6b8bf5349a631b3
+FC-01 flight controller, revision D (board marking "FC-01 D 2026-12"). Board file FC01-RevC.kicad_pcb, LF SHA-256 7188e5b4d7437c4f02093a36f89c96c9e8c1a3f1acca35c2f75e417b1add607d
 Plotted with all zones refilled (KiCad 10.0.8 zone filler); DRC on the plotted copy: 0 violations, 0 unconnected, 0 parity.
 Layers 6, 40 x 40 mm, 1.6 mm, ENIG, outer 1 oz / inner 0.5 oz, impedance control ON.
 Stackup: JLC06161H-3313 exactly (see FC01-RevC-stackup.csv and the job file MaterialStackup). Centre prepreg 2116 0.1088 mm.
-VIAS: ALL 358 vias are through vias (335 x 0.40/0.20, 19 x 0.50/0.25, 4 x 0.60/0.30 mm land/drill) and ALL must be epoxy filled and capped
-(IPC-4761 Type VII, JLC "Epoxy Filled & Capped" / POFV). 125 of them touch SMD lands (via_in_pad.csv).
+VIAS: ALL 361 vias are through vias (335 x 0.40/0.20, 22 x 0.50/0.25, 4 x 0.60/0.30 mm land/drill) and ALL must be epoxy filled and capped
+(IPC-4761 Type VII, JLC "Epoxy Filled & Capped" / POFV). 127 of them touch SMD lands (via_in_pad.csv).
 Via filling and capping layers: FC01-RevC-filling-front-back.gbr and FC01-RevC-capping-front-back.gbr list every via.
 Mounting holes: 4 x 3.2 mm NPTH. Do not add a panel, rails or fiducials without written agreement (FIX-034 open).
