@@ -1,4 +1,4 @@
-FC-01 flight controller, revision D (board marking "FC-01 D 2026-12"). Board file FC01-RevC.kicad_pcb, LF SHA-256 7188e5b4d7437c4f02093a36f89c96c9e8c1a3f1acca35c2f75e417b1add607d
+FC-01 flight controller, revision D (board marking "FC-01 D 2026-12"). Board file FC01-RevC.kicad_pcb, LF SHA-256 754727a5fbe2a09594c5d933090fc31c77a6313c1bb240f4e68657901637741d
 Plotted with all zones refilled (KiCad 10.0.8 zone filler); DRC on the plotted copy: 0 violations, 0 unconnected, 0 parity.
 Layers 6, 40 x 40 mm, 1.6 mm, ENIG, outer 1 oz / inner 0.5 oz, impedance control ON.
 Stackup: JLC06161H-3313 exactly (see FC01-RevC-stackup.csv and the job file MaterialStackup). Centre prepreg 2116 0.1088 mm.
