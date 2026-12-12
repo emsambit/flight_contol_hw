@@ -91,7 +91,34 @@ FLAT = {   # local symbol -> {"pins": ((number, name, type, x, y, angle), ...), 
                            (4, "GND", "power_in", -2.54, -15.24, 90), (10, "PGND", "power_in", 2.54, -15.24, 90)),
                   "box": (-10.16, 12.7, 10.16, -12.7), "ref_y": 15.24, "value_y": -17.78},
 }
+# Sprint 1 Fix A (owner decision D-18, 2026-12-12; fixer_hw_flc records/SPRINT1/FINDINGS.md): pin electrical types
+# corrected to the manufacturer pin tables. Names, numbers, positions and nets are unchanged.
+PIN_FIX = {
+    "STM32H743VIT6": {"13": "bidirectional",   # PH1-OSC_OUT, I/O (F-U1-1)
+                      "14": "bidirectional",   # NRST, I/O (F-U1-2)
+                      "17": "input", "18": "input"},   # PC2_C / PC3_C, ANA analog-only input (F-U1-3)
+    "W25Q128JVSIQ": {"3": "bidirectional", "7": "bidirectional"},   # /WP (IO2), /HOLD (IO3) (F-U6-1)
+    "ICM-42688-P": {"1": "bidirectional"},     # AP_SDO (SPI output) / AP_AD0 (I2C input) (F-U7-1)
+    "MMC5983MA": {"5": "output", "10": "power_in", "15": "output"},   # SDO O, CAP P, INT O (F-U8-1/2/3)
+    "BMP390": {"7": "output"},                 # INT output, push-pull after reset (F-U9-1)
+    "CC2500": {"2": "tri_state", "3": "tri_state"},   # SO (GDO1), GDO2: digital outputs, 3-state (F-U11-1)
+    "TPS2553DBV": {"5": "output"},             # ILIM (F-U13-1)
+}
+def apply_pin_fix(local, b):
+    fx = PIN_FIX.get(local)
+    if not fx: return b
+    out = []; i = 0
+    for m in re.finditer(r'\(pin (\w+) (\w+)', b):
+        if m.start() < i: continue
+        pb = block(b, m.start()); num = re.search(r'\(number "([^"]*)"', pb).group(1)
+        out.append(b[i:m.start()])
+        out.append(pb.replace("(pin %s " % m.group(1), "(pin %s " % fx[num], 1) if num in fx else pb)
+        i = m.start() + len(pb)
+    out.append(b[i:])
+    return "".join(out)
 def flat_symbol(local):
+    return apply_pin_fix(local, _flat_symbol(local))
+def _flat_symbol(local):
     if local in FLAT:
         spec = FLAT[local]; x0, y0, x1, y1 = spec.get("box", (-7.62, 5.08, 7.62, -5.08))
         effects = '(effects (font (size 1.27 1.27)))'
@@ -539,7 +566,7 @@ def design():
     # series R -> Zener clamp + filter C at U1.23. PA1 internal pull-up serves open-collector sensors. Values from the Codex
     # H/I SPICE debate (review/codex-H.md, codex-I.md): 8.4 V on the pad (powered or not) and the 4 kV pad ESD model; limits in FAB-NOTES.
     part("J18", "Conn_01x02", "RPM: SIG GND", "FC01C_Pads:SolderPads_1x02_P1.5mm_1.0x1.8mm", "", {"1": "RPM_IN", "2": G}, "rpm")
-    part("D11", "D_TVS", "SD09-7", "Diode_SMD:D_SOD-323", "SD09-7", {"1": "RPM_IN", "2": G}, "rpm")
+    part("D11", "D_Zener", "SD09-7", "Diode_SMD:D_SOD-323", "SD09-7", {"1": "RPM_IN", "2": G}, "rpm")   # Fix A (D-18, F-D11-1): SD09-7 is unidirectional, pin 1 cathode on RPM_IN; KiCad Device has no unidirectional TVS symbol
     res("RPM_IN", "RPM", "10 k", "R0402", "RC0402FR-0710KL", "rpm")
     # D12 3.0 V +/-2 % low-current Zener: B3V3/B3V6 clamp an 8.4 V pad fault above PA1's 4.0 V limit with the FC off (Codex I sweep).
     part("D12", "D_Zener", "BZX38450-B3V0", "Diode_SMD:D_SOD-323", "BZX38450-B3V0X", {"1": "RPM", "2": G}, "rpm")
@@ -567,7 +594,7 @@ def design():
     for i, n in enumerate(("GND", "VBAT", "+5V", "+3V3")):
         part(f"TP{i + 1}", "TestPoint", n, "TestPoint:TestPoint_Pad_D1.0mm", "", {"1": n}, "test")
     # ---- power flags (ERC: nets fed only by passive/power_in pins)
-    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3", "REG3V3_IN")):   # VCORE is driven by the MCU VCAP pins
+    for i, n in enumerate(("GND", "VBAT", "+3V3", "VDDA", "SERVO_V", "RF_3V3", "REG3V3_IN", "MAG_CAP")):   # VCORE is driven by the MCU VCAP pins; MAG_CAP: U8.10 CAP is power_in, internally shorted to VDD (Fix A, F-U8-2)
         part(f"#FLG0{i + 1}", "PWR_FLAG", "PWR_FLAG", "", "", {"1": n}, "flags")
 
 # ----------------------------------------------------------------------------------------------- schematic writer
