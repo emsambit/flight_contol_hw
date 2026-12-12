@@ -559,7 +559,7 @@ def design():
          {"1": "+5V", "2": G, "3": "+5V", "4": None, "5": "BB_ILIM", "6": "+5V_PORTS"}, "ports")
     cap("+5V", G, *C100N, "ports")                     # C57: IN bypass at U13 (kept, CR-WP02-01 r2)
     cap("+5V_PORTS", G, "22 uF 25 V", "C0805", "GRM21BR61E226ME44L", "ports")   # C58: port bulk (kept, CR-WP02-01 r2), inside the switch's current limit at turn-on
-    # Raw-battery TVS ahead of Q1: also covers J2 pin 1, which bypasses Q1. Bidirectional, so a reversed 2S pack (-8.4 V)
+    # Raw-battery TVS ahead of Q1: J2 pin 1 shares VBAT_IN with J3, so both inputs pass Q1 (comment corrected 2026-12-12, power-section review). Bidirectional, so a reversed 2S pack (-8.4 V)
     # stays inside its 9 V stand-off.
     part("D10", "D_TVS", "SMF9.0CA", "Diode_SMD:D_SOD-123F", "SMF9.0CA", {"1": "VBAT_IN", "2": G}, "power")
     # Governor RPM / frequency input on PA1 (TIM5_CH2, AF2; Rotorflight FREQ 1, ArduPilot RPM GPIO). Pad -> TVS at the pad ->
